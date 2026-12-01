@@ -2,6 +2,8 @@
 
 Usage:  python portfolio/dashboard-glass/build.py <helpers.txt>
 Writes portfolio/dashboard-glass/index.html
+Bank logos are a data source (bank_logos): logos/process.py and logos/make_dataset.py write
+logos/bank_logos.dataset.json from the images listed in logos/sources.txt (the list of banks on cbu.uz).
 """
 import re
 import sys

@@ -9,6 +9,11 @@
   --c-blue: #60a5fa; --c-blue-deep: #3b82f6; --c-green: #4ade80; --c-red: #f87171; --c-amber: #fbbf24; --c-violet: #a78bfa; --c-orange: #ff7a45; --c-white: #f3f4f6; --c-grey: rgba(255,255,255,0.35);
   --gx-font: Inter, "SF Pro Display", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
   position: relative; isolation: isolate; color-scheme: dark; color: var(--gx-text);
+  font-family: var(--gx-font); font-size: 14px; line-height: 1.45; min-height: 100vh; overflow: hidden;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+/* page background: soft colour glows on deep blue, no pattern */
+.gx { --gx-tint: rgba(10,12,34,0.40); --gx-th: rgba(18,20,46,0.96); --gx-tip: rgba(16,18,44,0.92);
   background:
     radial-gradient(ellipse 900px 640px at 0% 0%, rgba(255,90,44,0.50), transparent 68%),
     radial-gradient(ellipse 860px 680px at 100% 12%, rgba(139,92,246,0.46), transparent 68%),
@@ -16,15 +21,12 @@
     radial-gradient(ellipse 900px 720px at 98% 74%, rgba(236,72,153,0.26), transparent 68%),
     radial-gradient(ellipse 1000px 760px at 30% 100%, rgba(37,99,235,0.40), transparent 68%),
     linear-gradient(165deg, #0b1030 0%, #140c2e 45%, #0a1732 100%);
-  font-family: var(--gx-font); font-size: 14px; line-height: 1.45; min-height: 100vh; overflow: hidden;
-  -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
-.gx-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; background-repeat: repeat-y; background-position: top center; mix-blend-mode: overlay; opacity: 0.62; }
 .gx-shell { position: relative; max-width: 1440px; margin: 0 auto; padding: 22px max(16px, 2.2vw) 40px; display: grid; gap: 18px; }
 .glass {
   position: relative; border-radius: 18px; border: 1px solid var(--gx-line);
   border-color: rgba(255,255,255,0.13);
-  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.035)), rgba(10,12,34,0.40);
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.035)), var(--gx-tint);
   -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%);
   box-shadow: 0 20px 44px rgba(3,4,20,0.45), inset 0 1px 0 rgba(255,255,255,0.10);
 }
@@ -113,13 +115,17 @@
 .gx-chip.is-on { background: rgba(34,197,94,0.15); border-color: rgba(34,197,94,0.35); color: var(--c-green); }
 .gx-table-wrap { overflow: auto; max-height: 470px; margin: 0 -4px; min-height: 120px; }
 .gx-table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
-.gx-table th { position: sticky; top: 0; z-index: 1; background: rgba(18,20,46,0.96); text-align: left; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gx-faint); padding: 8px 10px; border-bottom: 1px solid var(--gx-line); white-space: nowrap; }
+.gx-table th { position: sticky; top: 0; z-index: 1; background: var(--gx-th); text-align: left; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gx-faint); padding: 8px 10px; border-bottom: 1px solid var(--gx-line); white-space: nowrap; }
 .gx-table td { padding: 10px 10px; border-bottom: 1px solid var(--gx-line); white-space: nowrap; color: var(--gx-muted); }
 .gx-table tr:last-child td { border-bottom: 0; }
 .gx-table td.num, .gx-table th.num { text-align: right; }
 .gx-table td.up { color: var(--c-orange); } .gx-table td.down { color: var(--c-blue); }
 .gx-who { display: flex; align-items: center; gap: 11px; color: var(--gx-text); font-weight: 600; }
 .gx-who small { display: block; font-weight: 450; color: var(--gx-faint); font-size: 11.5px; }
+.gx-logo-tile { width: 104px; height: 36px; border-radius: 9px; padding: 3px 7px; display: block; flex: none; box-sizing: border-box; overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25), inset 0 0 0 1px rgba(255,255,255,0.12); }
+.gx-logo-tile img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 620px) { .gx-logo-tile { width: 72px; height: 27px; padding: 2px 5px; } }
 .gx-ava { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-size: 11.5px; font-weight: 700; color: #fff; flex: none; }
 .gx-bar { width: 72px; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.08); overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 8px; }
 .gx-bar i { display: block; height: 100%; border-radius: 3px; }
@@ -131,7 +137,7 @@
 .gx-foot details[open] { flex-basis: 100%; }
 .gx-foot ul { margin: 10px 0 0; padding-left: 1.1em; display: grid; gap: 4px; max-width: 110ch; }
 .ui-tip { position: absolute; z-index: 5; pointer-events: none; width: max-content; max-width: min(300px, 90%); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.5; font-variant-numeric: tabular-nums;
-  color: var(--gx-text); background: rgba(16,18,44,0.92); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 30px rgba(0,0,0,0.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  color: var(--gx-text); background: var(--gx-tip); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 30px rgba(0,0,0,0.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .ui-tip-title { font-weight: 650; margin-bottom: 4px; }
 .ui-tip-row { display: flex; justify-content: space-between; gap: 18px; }
 .ui-tip-row span:first-child { display: inline-flex; align-items: center; gap: 6px; color: var(--gx-muted); }
@@ -150,7 +156,7 @@
   .gx-table-wrap { max-height: 420px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .gx-page:not([hidden]) > * { animation: gx-rise .5s cubic-bezier(.2,.7,.2,1) both; }
+  .gx-page:not([hidden]) > * { animation: gx-rise .5s cubic-bezier(.2,.7,.2,1) backwards; }
   .gx-page:not([hidden]) > *:nth-child(2) { animation-delay: .05s; }
   .gx-page:not([hidden]) > *:nth-child(3) { animation-delay: .1s; }
   .gx-page:not([hidden]) > *:nth-child(4) { animation-delay: .15s; }
@@ -167,7 +173,6 @@
 </style>
 
 <div class="gx" id="app">
-  <div class="gx-bg" data-draw="bg" aria-hidden="true"></div>
   <div class="gx-shell">
     <header class="glass gx-top" id="top">
       <div class="gx-brand">
@@ -739,44 +744,6 @@
   }
 
 
-  /* ---------------- background: faceted shards in grey, laid over the colour glows with an overlay blend; one tile and its mirror image repeat without a seam ---------------- */
-  dash.draw("bg", (el) => {
-    const w = Math.max(320, Math.round(el.clientWidth || 0));
-    const H = 900, dpr = Math.min(1.5, window.devicePixelRatio || 1);
-    const half = document.createElement("canvas");
-    half.width = Math.round(w * dpr); half.height = Math.round(H * dpr);
-    const ctx = half.getContext("2d");
-    if (!ctx) return;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = "rgb(128,128,128)"; ctx.fillRect(0, 0, w, H);
-    let seed = 20261201;
-    const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
-    const step = Math.max(95, Math.min(160, w / 10));
-    const pts = [];
-    for (let y = -step; y < H + step; y += step * 0.8) for (let x = -step; x < w + step; x += step) pts.push([x + (rnd() - 0.5) * step * 0.95, y + (rnd() - 0.5) * step * 0.9]);
-    const tri = d3.Delaunay.from(pts).triangles;
-    const L = [-0.45, -0.7, 0.55];
-    for (let i = 0; i < tri.length; i += 3) {
-      const a = pts[tri[i]], b = pts[tri[i + 1]], c = pts[tri[i + 2]];
-      const nx = (rnd() - 0.5) * 1.6, ny = (rnd() - 0.5) * 1.6, nz = 0.6 + rnd() * 0.6;
-      const lum = Math.max(0, (nx * L[0] + ny * L[1] + nz * L[2]) / Math.hypot(nx, ny, nz));
-      const v = Math.round(92 + lum * 86);
-      const g = ctx.createLinearGradient(a[0], a[1], c[0], c[1]);
-      g.addColorStop(0, `rgb(${v + 10},${v + 10},${v + 10})`);
-      g.addColorStop(1, `rgb(${v - 16},${v - 16},${v - 16})`);
-      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.closePath();
-      ctx.fillStyle = g; ctx.fill();
-      ctx.strokeStyle = `rgba(255,255,255,${0.10 + lum * 0.18})`; ctx.lineWidth = 1; ctx.stroke();
-    }
-    const tile = document.createElement("canvas");
-    tile.width = half.width; tile.height = half.height * 2;
-    const t = tile.getContext("2d");
-    t.drawImage(half, 0, 0);
-    t.save(); t.translate(0, tile.height); t.scale(1, -1); t.drawImage(half, 0, 0); t.restore();
-    el.style.backgroundImage = `url(${tile.toDataURL("image/jpeg", 0.86)})`;
-    el.style.backgroundSize = `${w}px ${H * 2}px`;
-  });
-
   /* ---------------- small drawings ---------------- */
   const L0 = (r) => r[0] || {};
   function pill(name, ids, value, cls) {
@@ -1060,10 +1027,26 @@
   const LEVEL = { high: ["Высокий", "red", "#ef4444"], mid: ["Выше медианы", "amber", "#f59e0b"], low: ["Ниже медианы", "green", "#22c55e"] };
   const AVA = ["#f97316", "#0ea5e9", "#8b5cf6", "#22c55e", "#ef4444", "#eab308", "#14b8a6", "#ec4899"];
   const initials = (name) => name.replace(/[«»"()]/g, "").split(/[\s-]+/).filter((p) => /[А-ЯЁA-Z]/i.test(p)).slice(0, 2).map((p) => p[0].toUpperCase()).join("");
+  /* bank logos come from the bank_logos source (images from the list of banks on cbu.uz); until it loads, or if it fails, initials stand in */
+  function bankCell(r, i, sub, logos) {
+    const logo = logos.get(r.bank_id);
+    if (!logo) return who(initials(r.bank), AVA[i % AVA.length], r.bank, sub);
+    const td = document.createElement("td");
+    const box = document.createElement("div"); box.className = "gx-who";
+    const tile = document.createElement("span"); tile.className = "gx-logo-tile"; tile.style.background = logo.bg;
+    const img = document.createElement("img"); img.src = logo.logo; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
+    tile.appendChild(img);
+    const nm = document.createElement("div"); nm.textContent = r.bank;
+    const sm = document.createElement("small"); sm.textContent = sub; nm.appendChild(sm);
+    box.append(tile, nm); td.appendChild(box);
+    return td;
+  }
   dash.draw("bank-rows", (tbody) => {
     const data = ready(tbody, ["risk_ranking"], tbody.closest(".gx-table-wrap"));
     if (!data) return;
     const ranked = data[0].slice().sort((a, b) => b.risk_score - a.risk_score);
+    const lg = status(["bank_logos"]);
+    const logos = new Map(lg.state === "ok" ? lg.data[0].map((x) => [x.bank_id, x]) : []);
     tbody.replaceChildren(...ranked.filter((r) => S.level === "all" || level(r.risk_score) === S.level).map((r) => {
       const i = ranked.indexOf(r);
       const tr = document.createElement("tr");
@@ -1073,7 +1056,7 @@
       const bar = document.createElement("span"); bar.className = "gx-bar";
       const fill = document.createElement("i"); fill.style.width = Math.round(Math.max(0, Math.min(1, r.risk_score)) * 100) + "%"; fill.style.background = col; bar.appendChild(fill);
       sc.append(bar, document.createTextNode(f2(r.risk_score)));
-      tr.append(who(initials(r.bank), AVA[i % AVA.length], r.bank, `место ${i + 1} · физлица ${f0(r.retail_share)}%`), sc,
+      tr.append(bankCell(r, i, `место ${i + 1} · физлица ${f0(r.retail_share)}%`, logos), sc,
         cell(f1(r.npl_ratio), "num"), cell(fs1(r.npl_chg_3), "num"), pillCell(lab, cls));
       return tr;
     }));
