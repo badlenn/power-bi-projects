@@ -163,7 +163,8 @@ __CSS__
 <script>
 (() => {
   const ru = d3.formatLocale({ decimal: ",", thousands: " ", grouping: [3], currency: ["", ""], minus: "−" });
-  const f0 = ru.format(",.0f"), f1 = ru.format(".1f"), f2 = ru.format(".2f"), fs1 = ru.format("+.1f");
+  const f0 = ru.format(",.0f"), f1 = ru.format(".1f"), f2 = ru.format(".2f");
+  const fs1 = (v) => (Math.abs(v) < 0.05 ? "0,0" : ru.format("+.1f")(v));
   const pct = (v) => (v == null ? "—" : f1(v) + "%");
   const MON = ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
   const MON_NOM = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"];

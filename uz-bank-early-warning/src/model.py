@@ -138,7 +138,7 @@ def evaluate(X: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
                 f"precision_top{TOP_K}": top.event.mean(),
                 f"recall_top{TOP_K}": top.event.sum() / max(g.event.sum(), 1),
             })
-    return P, pd.DataFrame(rows).round(3)
+    return P, pd.DataFrame(rows).round(4)
 
 
 def current_ranking(X: pd.DataFrame, model: str) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -230,7 +230,7 @@ def evaluate_b(X: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFram
         test[f"score_{kind}"] = fit_predict_b(kind, train, test)
     M = pd.DataFrame([metrics_row(m, test, f"score_{m}") for m in ("npl_trend", "scorecard", "logit", "lightgbm")])
     M["n_train"] = len(train.dropna(subset=BANK_FEATURES))
-    return test, M.round(3), sel.round(3)
+    return test, M.round(4), sel.round(4)
 
 
 def current_ranking_b(X: pd.DataFrame, sel: pd.DataFrame) -> pd.DataFrame:
