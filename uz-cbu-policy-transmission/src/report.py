@@ -83,20 +83,20 @@ def write_json(name: str, df: pd.DataFrame, meta: list[dict]) -> None:
 
 def fig_tone(dec: pd.DataFrame) -> None:
     d = dec.assign(meeting_date=pd.to_datetime(dec.meeting_date))
+    if "guidance" not in d or d.guidance.isna().all():
+        return
     fig, ax = plt.subplots(figsize=(9.5, 4.2))
-    has_llm = "guidance" in d and d.guidance.notna().any()
-    if has_llm:
-        ax.bar(d.meeting_date, d.guidance, width=20, color=[ORANGE if g > 0 else BLUE if g < 0 else "#bdbdbd" for g in d.guidance], label="Сигнал о будущей ставке (LLM), −2…+2")
-    ax.plot(d.meeting_date, d.tone * 2, color=INK, lw=1.4, label="Тон по словарю, ×2")
-    ch = d[d.change != 0]
-    for _, r in ch.iterrows():
-        ax.annotate(("▲" if r.change > 0 else "▼") + f"{abs(r.change):g}", (r.meeting_date, 2.35), ha="center", fontsize=9,
-                    color=ORANGE if r.change > 0 else BLUE)
-    ax.set_ylim(-2.4, 2.7)
+    colors = [ORANGE if g > 0 else BLUE if g < 0 else "#bdbdbd" for g in d.guidance]
+    ax.bar(d.meeting_date, d.guidance.where(d.guidance != 0, 0.06), width=22, color=colors)
+    for _, r in d[d.change != 0].iterrows():
+        ax.text(r.meeting_date, 2.45, "▲" if r.change > 0 else "▼", ha="center", fontsize=10, color=ORANGE if r.change > 0 else BLUE)
+    ax.set_ylim(-2.3, 2.8)
+    ax.set_yticks([-2, -1, 0, 1, 2], ["−2", "−1", "0", "+1", "+2"])
     ax.axhline(0, color="#c2c2c2", lw=1)
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
-    ax.legend(loc="lower left", fontsize=9)
-    title(ax, "Тон пресс-релизов ЦБ и решения по ставке", "Каждое заседание 2020–2026; ▲/▼ — повышение или снижение ставки, п.п.")
+    ax.text(0.995, 0.02, "оранжевый — к ужесточению, синий — к смягчению", transform=ax.transAxes, ha="right", fontsize=9, color=INK2)
+    title(ax, "Сигнал ЦБ о будущей ставке на каждом заседании",
+          "Оценка LLM по тексту пресс-релиза, −2…+2; ▲/▼ — повышение или снижение ставки на этом заседании")
     fig.savefig(FIG / "03_tone.png")
     plt.close(fig)
 

@@ -1,0 +1,379 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+__CSS__
+<style>
+.ui-sw.bar { width: 10px; height: 12px; border: 0; border-radius: 2px; }
+.ui-table td.ui-quote { white-space: normal; min-width: 280px; text-align: left; font-weight: 400; color: var(--color-fg-muted); }
+#decisions-table .ui-table td:nth-child(2) { font-weight: 400; min-width: 0; }
+#events-table .ui-table td:nth-child(2), #tone-table .ui-table td:nth-child(2) { font-weight: 400; min-width: 0; text-align: right; }
+#events-table .ui-table th:nth-child(2), #tone-table .ui-table th:nth-child(2) { text-align: right; }
+@media (max-width: 560px) { #events-table .ui-table th, #events-table .ui-table td, #tone-table .ui-table th, #tone-table .ui-table td, #decisions-table .ui-table th, #decisions-table .ui-table td { display: table-cell; } }
+.ui-details-inline summary { cursor: pointer; width: fit-content; font-size: 14px; color: var(--color-fg-muted); }
+.ui-details-inline[open] summary { margin-bottom: 10px; }
+</style>
+
+<div class="ui">
+  <header class="ui-top-bar" id="overview">
+    <h1 class="ui-title">Передача ставки ЦБ Узбекистана</h1>
+    <div class="ui-meta">Данные ЦБ Республики Узбекистан · <b data-draw="meta-month">—</b></div>
+  </header>
+
+  <div class="ui-kpis" id="kpis">
+    <div class="ui-card" id="kpi-policy">
+      <span class="ui-card-label">Основная ставка ЦБ</span>
+      <span class="ui-card-value dash-skeleton" data-draw="kpi-policy" data-source="latest_rates" data-field="policy_rate" data-row="0">—</span>
+    </div>
+    <div class="ui-card" id="kpi-uzonia">
+      <span class="ui-card-label">UZONIA</span>
+      <span class="ui-card-value dash-skeleton" data-draw="kpi-uzonia" data-source="latest_rates" data-field="uzonia" data-row="0">—</span>
+      <span class="ui-card-sub"><span data-draw="kpi-uzonia-spread" data-source="latest_rates" data-field="uzonia_spread" data-row="0">—</span> п.п. к ставке ЦБ</span>
+    </div>
+    <div class="ui-card" id="kpi-loan">
+      <span class="ui-card-label">Ставка по кредитам в сумах</span>
+      <span class="ui-card-value dash-skeleton" data-draw="kpi-loan" data-source="latest_rates" data-field="loan_rate" data-row="0">—</span>
+      <span class="ui-card-sub"><span data-draw="kpi-loan-spread" data-source="latest_rates" data-field="loan_spread" data-row="0">—</span> п.п. к ставке ЦБ</span>
+    </div>
+    <div class="ui-card" id="kpi-deposit">
+      <span class="ui-card-label">Ставка по депозитам в сумах</span>
+      <span class="ui-card-value dash-skeleton" data-draw="kpi-deposit" data-source="latest_rates" data-field="deposit_rate" data-row="0">—</span>
+      <span class="ui-card-sub"><span data-draw="kpi-deposit-spread" data-source="latest_rates" data-field="deposit_spread" data-row="0">—</span> п.п. к ставке ЦБ</span>
+    </div>
+  </div>
+
+  <section class="ui-panel" id="uzonia">
+    <div class="ui-panel-head">
+      <h2 class="ui-h2">UZONIA и основная ставка, %</h2>
+      <div class="ui-legend">
+        <span><i class="ui-sw"></i>Основная ставка</span>
+        <span><i class="ui-sw" data-swatch="0"></i>UZONIA</span>
+      </div>
+    </div>
+    <div class="ui-chart dash-skeleton" id="uzonia-chart" data-draw="uzonia-chart" data-source="uzonia_daily"></div>
+  </section>
+
+  <div class="ui-row ui-half">
+    <section class="ui-panel" id="passthrough">
+      <div class="ui-panel-head">
+        <h2 class="ui-h2">Реакция рыночных ставок</h2>
+        <label class="ui-controls" for="lp-series">
+          <select class="dash-select" id="lp-series" aria-label="Ставка">
+            <option value="loan_rate">Кредиты, все</option>
+            <option value="loan_rate_individuals">Кредиты физлицам</option>
+            <option value="loan_rate_legal">Кредиты юрлицам</option>
+            <option value="deposit_rate">Депозиты, все</option>
+            <option value="deposit_rate_individuals">Депозиты физлиц</option>
+            <option value="deposit_rate_legal">Депозиты юрлиц</option>
+          </select>
+        </label>
+      </div>
+      <div class="ui-legend">
+        <span><i class="ui-sw" data-swatch="0"></i>Накопленная реакция на 1 п.п. ставки ЦБ</span>
+        <span><i class="ui-sw bar" data-swatch="0" style="opacity:.25"></i>90% интервал</span>
+      </div>
+      <div class="ui-chart dash-skeleton" id="lp-chart" data-draw="lp-chart" data-source="passthrough"></div>
+    </section>
+
+    <section class="ui-panel" id="events-table">
+      <div class="ui-panel-head">
+        <h2 class="ui-h2">UZONIA после изменений ставки</h2>
+      </div>
+      <div class="ui-table-wrap">
+        <table class="ui-table" data-source="uzonia_events" data-row-key="effective_date">
+          <thead><tr>
+            <th data-field="effective_date">Дата</th>
+            <th data-field="change">Ставка, п.п.</th>
+            <th data-field="uzonia_before">UZONIA до</th>
+            <th data-field="uzonia_d5">Через 5 дней</th>
+            <th data-field="uzonia_d20">Через 20 дней</th>
+            <th data-field="passthrough_d20">Передача</th>
+          </tr></thead>
+          <tbody data-draw="events-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="ui-row ui-split">
+    <section class="ui-panel" id="tone">
+      <div class="ui-panel-head">
+        <h2 class="ui-h2">Сигнал ЦБ о будущей ставке</h2>
+        <div class="ui-legend">
+          <span><i class="ui-sw bar" data-swatch="1"></i>К ужесточению</span>
+          <span><i class="ui-sw bar" data-swatch="0"></i>К смягчению</span>
+          <span>▲▼ изменение ставки</span>
+        </div>
+      </div>
+      <div class="ui-chart dash-skeleton" id="tone-chart" data-draw="tone-chart" data-source="decisions"></div>
+    </section>
+
+    <section class="ui-panel" id="tone-table">
+      <div class="ui-panel-head">
+        <h2 class="ui-h2">Сигнал и следующее решение</h2>
+      </div>
+      <div class="ui-table-wrap">
+        <table class="ui-table" data-source="tone_by_next" data-row-key="next_decision">
+          <thead><tr>
+            <th data-field="next_decision">Следующее решение</th>
+            <th data-field="n">Заседаний</th>
+            <th data-field="guidance">Сигнал LLM</th>
+            <th data-field="tone">Тон по словарю</th>
+          </tr></thead>
+          <tbody data-draw="tone-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section class="ui-panel" id="decisions-table">
+    <div class="ui-panel-head">
+      <h2 class="ui-h2">Решения по ставке</h2>
+    </div>
+    <details class="ui-details-inline">
+      <summary>Все решения 2020–2026</summary>
+      <div class="ui-table-wrap">
+        <table class="ui-table" data-source="decisions" data-row-key="meeting_date">
+          <thead><tr>
+            <th data-field="meeting_date">Заседание</th>
+            <th data-field="decision">Решение</th>
+            <th data-field="rate_after">Ставка, %</th>
+            <th data-field="guidance">Сигнал LLM</th>
+            <th data-field="tone">Тон</th>
+            <th data-field="evidence">Цитата</th>
+          </tr></thead>
+          <tbody data-draw="decision-rows"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <footer class="ui-foot">
+    <span>Источник: Центральный банк Республики Узбекистан, cbu.uz.</span>
+    <details class="ui-details" id="method">
+      <summary>Методика</summary>
+      <div class="ui-method">
+        <div>
+          <h4>Данные</h4>
+          <ul>
+            <li>UZONIA по дням с 2022 года, рыночные ставки по кредитам и депозитам в сумах по месяцам с 2019 года, без льготных кредитов.</li>
+            <li>54 пресс-релиза о ставке, 2020–2026.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Передача ставки</h4>
+          <ul>
+            <li>UZONIA: изменение после каждого изменения основной ставки, в рабочих днях.</li>
+            <li>Кредиты и депозиты: локальные проекции на месячных данных, ошибки HAC.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Тон</h4>
+          <ul>
+            <li>Сигнал о будущей ставке −2…+2 оценён LLM (Claude) по единой инструкции; даты в текстах скрыты, порядок перемешан.</li>
+            <li>Тон по словарю: доля «жёстких» и «мягких» формулировок, без предложений о самом решении.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const ru = d3.formatLocale({ decimal: ",", thousands: " ", grouping: [3], currency: ["", ""], minus: "−" });
+  const f0 = ru.format(",.0f"), f1 = ru.format(".1f"), f2 = ru.format(".2f");
+  const fs1 = (v) => (Math.abs(v) < 0.05 ? "0,0" : ru.format("+.1f")(v));
+  const fs2 = (v) => (Math.abs(v) < 0.005 ? "0,00" : ru.format("+.2f")(v));
+  const pct = (v, d = 1) => (v == null ? "—" : ru.format(`.${d}f`)(v) + "%");
+  const MON_NOM = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"];
+  const parse = d3.utcParse("%Y-%m-%d");
+  const monthNom = (s) => { const d = parse(s); return `${MON_NOM[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+  const dateRu = (s) => { const [y, m, d] = s.split("-"); return `${d}.${m}.${y}`; };
+  const color = (k) => (k === "muted" ? "var(--cds-chart-muted)" : dash.colors[+k % dash.colors.length]);
+
+  document.querySelectorAll("[data-swatch]").forEach((s) => {
+    if (s.classList.contains("bar")) s.style.background = color(s.dataset.swatch);
+    else s.style.borderTopColor = color(s.dataset.swatch);
+  });
+
+  /* ---------- calculations ---------- */
+  dash.calc("latest_rates", {
+    inputs: ["monthly_rates", "uzonia_daily"],
+    title: "Последние значения ставок",
+    description: "Последний месяц рыночных ставок, последний день UZONIA и их разница с основной ставкой, п.п.",
+    fn: (monthly, uzonia) => {
+      const m = monthly.filter((r) => r.loan_rate != null).sort((a, b) => (a.month < b.month ? -1 : 1)).pop();
+      const u = uzonia.slice().sort((a, b) => (a.date < b.date ? -1 : 1)).pop();
+      const r2 = (x) => Math.round(x * 100) / 100;
+      return [{ month: m.month, day: u.date, policy_rate: u.policy_rate, uzonia: u.uzonia, uzonia_spread: r2(u.uzonia - u.policy_rate),
+        loan_rate: m.loan_rate, loan_spread: r2(m.loan_rate - m.policy_rate), deposit_rate: m.deposit_rate, deposit_spread: r2(m.deposit_rate - m.policy_rate) }];
+    },
+  });
+
+  dash.calc("tone_by_next", {
+    inputs: ["decisions"],
+    title: "Сигнал перед следующим решением",
+    description: "Средний сигнал LLM и средний тон по словарю на заседании, за которым последовало повышение, сохранение или снижение ставки.",
+    fn: (decisions) => {
+      const rows = decisions.slice().sort((a, b) => (a.meeting_date < b.meeting_date ? -1 : 1));
+      const pairs = rows.slice(0, -1).map((r, i) => ({ ...r, next: rows[i + 1].change }));
+      const group = (label, test) => {
+        const g = pairs.filter((p) => test(p.next));
+        const avg = (k) => (g.length ? Math.round(d3.mean(g, (p) => p[k]) * 100) / 100 : null);
+        return { next_decision: label, n: g.length, guidance: avg("guidance"), tone: avg("tone") };
+      };
+      return [group("Повышение", (c) => c > 0), group("Без изменений", (c) => c === 0), group("Снижение", (c) => c < 0)];
+    },
+  });
+
+__HELPERS__
+  /* ---------- text ---------- */
+  const L = (r) => r[0] || {};
+  text("meta-month", ["latest_rates"], (l) => (L(l).month ? monthNom(L(l).month) : null));
+  text("kpi-policy", ["latest_rates"], (l) => pct(L(l).policy_rate));
+  text("kpi-uzonia", ["latest_rates"], (l) => pct(L(l).uzonia, 2));
+  text("kpi-uzonia-spread", ["latest_rates"], (l) => (L(l).uzonia_spread == null ? null : fs2(L(l).uzonia_spread)));
+  text("kpi-loan", ["latest_rates"], (l) => pct(L(l).loan_rate));
+  text("kpi-loan-spread", ["latest_rates"], (l) => (L(l).loan_spread == null ? null : fs1(L(l).loan_spread)));
+  text("kpi-deposit", ["latest_rates"], (l) => pct(L(l).deposit_rate));
+  text("kpi-deposit-spread", ["latest_rates"], (l) => (L(l).deposit_spread == null ? null : fs1(L(l).deposit_spread)));
+
+  /* ---------- UZONIA vs policy rate ---------- */
+  dash.draw("uzonia-chart", (el) => {
+    const data = chartState(el, ["uzonia_daily"]);
+    if (!data) return;
+    const rows = data[0].slice().sort((a, b) => (a.date < b.date ? -1 : 1)).map((r) => ({ ...r, d: parse(r.date) }));
+    const xs = rows.map((r) => r.d);
+    const lo = Math.floor(d3.min(rows, (r) => Math.min(r.uzonia, r.policy_rate))) - 1;
+    const hi = Math.ceil(d3.max(rows, (r) => Math.max(r.uzonia, r.policy_rate))) + 1;
+    lineChart(el, {
+      label: "UZONIA и основная ставка ЦБ по дням",
+      height: (w) => Math.round(Math.max(280, Math.min(380, w * 0.32))),
+      time: true, x: d3.extent(xs), y: [lo, hi], yTicks: d3.range(Math.ceil(lo / 2) * 2, hi + 0.01, 2), yFmt: (v) => v + "%",
+      xTicks: (w) => { const out = []; const st = w < 480 ? 2 : 1; for (let y = xs[0].getUTCFullYear() + 1; y <= xs[xs.length - 1].getUTCFullYear(); y += st) out.push(new Date(Date.UTC(y, 0, 1))); return out; },
+      xFmt: (d) => String(d.getUTCFullYear()),
+      series: [
+        { color: color(0), points: rows.map((r) => ({ x: r.d, y: r.uzonia })), endFmt: (v) => pct(v, 2), dy: 10 },
+        { color: "var(--color-fg)", step: true, points: rows.map((r) => ({ x: r.d, y: r.policy_rate })), endFmt: pct, dy: -6 },
+      ],
+      xs,
+      tip: (d) => { const r = rows.find((q) => +q.d === +d); return { title: dateRu(r.date), rows: [
+        ["Основная ставка", pct(r.policy_rate), "var(--color-fg)"], ["UZONIA", pct(r.uzonia, 2), color(0)], ["Разница", fs2(r.uzonia - r.policy_rate) + " п.п."]] }; },
+    });
+  });
+
+  /* ---------- local projections ---------- */
+  let lpSeries = "loan_rate";
+  document.querySelectorAll("#lp-series").forEach((sel) => {
+    sel.value = lpSeries;
+    sel.addEventListener("change", () => { lpSeries = sel.value; dash.draw("lp-chart"); });
+  });
+  dash.draw("lp-chart", (el) => {
+    const data = chartState(el, ["passthrough"]);
+    if (!data) return;
+    const rows = data[0].filter((r) => r.series === lpSeries).sort((a, b) => a.h - b.h);
+    if (!rows.length) { el.replaceChildren(); return; }
+    const name = rows[0].series_name;
+    const lo = Math.min(-0.5, Math.floor(d3.min(rows, (r) => r.lo90) * 2) / 2);
+    const hi = Math.max(1.25, Math.ceil(d3.max(rows, (r) => r.hi90) * 2) / 2);
+    lineChart(el, {
+      label: `Накопленная реакция ставки «${name}» на изменение основной ставки на 1 п.п., 0–12 месяцев`,
+      height: (w) => Math.round(Math.max(260, Math.min(340, w * 0.6))),
+      x: [-0.3, 12.3], y: [lo, hi], yTicks: d3.range(Math.ceil(lo * 2) / 2, hi + 0.01, 0.5), yFmt: (v) => ru.format(".1f")(v),
+      xTicks: (w) => d3.range(0, 13).filter((h) => w >= 420 || h % 3 === 0), xFmt: (v) => (v === 12 ? "12 мес." : String(v)),
+      refs: [{ y: 1, label: "полная передача" }],
+      band: { color: color(0), points: rows.map((r) => ({ x: r.h, lo: r.lo90, hi: r.hi90 })) },
+      series: [{ color: color(0), points: rows.map((r) => ({ x: r.h, y: r.beta })), endFmt: f2 }],
+      xs: d3.range(0, 13),
+      tip: (h) => { const r = rows.find((q) => q.h === h); return { title: `${name}, ${h} мес.`, rows: [
+        ["Реакция", f2(r.beta) + " п.п.", color(0)], ["90% интервал", `${f2(r.lo90)} … ${f2(r.hi90)}`], ["Наблюдений", String(r.n)]] }; },
+    });
+  });
+
+  /* ---------- UZONIA events table ---------- */
+  dash.draw("events-rows", (tbody) => {
+    const s = status(["uzonia_events"]);
+    if (s.state !== "ok") { tbody.replaceChildren(); return; }
+    tbody.replaceChildren(...s.data[0].map((r) => {
+      const tr = document.createElement("tr");
+      tr.dataset.key = encodeURIComponent(r.effective_date);
+      const cells = [dateRu(r.effective_date), fs1(r.change), f2(r.uzonia_before), f2(r.uzonia_d5), f2(r.uzonia_d20), f0(r.passthrough_d20 * 100) + "%"];
+      cells.forEach((c, i) => { const td = document.createElement("td"); td.textContent = c; if (i === 1) td.style.color = r.change > 0 ? color(1) : color(0); tr.appendChild(td); });
+      return tr;
+    }));
+  });
+
+  /* ---------- tone chart ---------- */
+  dash.draw("tone-chart", (el) => {
+    const data = chartState(el, ["decisions"]);
+    if (!data) return;
+    const rows = data[0].slice().sort((a, b) => (a.meeting_date < b.meeting_date ? -1 : 1)).map((r) => ({ ...r, d: parse(r.meeting_date) }));
+    const w = el.clientWidth;
+    if (!w) return;
+    el.replaceChildren();
+    const h = Math.round(Math.max(260, Math.min(340, w * 0.45)));
+    const m = { t: 26, r: 14, b: 26, l: 30 };
+    const svg = d3.select(el).append("svg").attr("width", w).attr("height", h).attr("viewBox", `0 0 ${w} ${h}`)
+      .attr("role", "img").attr("aria-label", "Сигнал ЦБ о будущей ставке по каждому заседанию, от −2 (к смягчению) до +2 (к ужесточению)");
+    const x = d3.scaleUtc().domain([d3.utcMonth.offset(rows[0].d, -2), d3.utcMonth.offset(rows[rows.length - 1].d, 2)]).range([m.l, w - m.r]);
+    const y = d3.scaleLinear().domain([-2, 2]).range([h - m.b, m.t]);
+    svg.append("g").selectAll("line").data([-2, -1, 0, 1, 2]).join("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", (d) => y(d)).attr("y2", (d) => y(d))
+      .style("stroke", (d) => (d === 0 ? "var(--cds-chart-axis)" : "var(--cds-chart-grid)"));
+    svg.append("g").selectAll("text").data([-2, -1, 0, 1, 2]).join("text").attr("x", m.l - 8).attr("y", (d) => y(d) + 4).attr("text-anchor", "end").text((d) => (d > 0 ? "+" + d : d === 0 ? "0" : "−" + Math.abs(d)));
+    const years = d3.utcYear.range(d3.utcYear.ceil(x.domain()[0]), x.domain()[1]).filter((d, i) => w >= 480 || i % 2 === 0);
+    svg.append("g").selectAll("text").data(years).join("text").attr("x", (d) => x(d)).attr("y", h - 6).attr("text-anchor", "middle").text((d) => d.getUTCFullYear());
+    const bw = Math.max(3, Math.min(12, (w - m.l - m.r) / rows.length * 0.6));
+    svg.append("g").selectAll("rect").data(rows.filter((r) => r.guidance != null)).join("rect")
+      .attr("x", (r) => x(r.d) - bw / 2).attr("width", bw)
+      .attr("y", (r) => (r.guidance >= 0 ? y(r.guidance) : y(0))).attr("height", (r) => Math.max(1.5, Math.abs(y(r.guidance) - y(0))))
+      .attr("rx", 2).style("fill", (r) => (r.guidance > 0 ? color(1) : r.guidance < 0 ? color(0) : "var(--cds-chart-muted)"));
+    svg.append("g").selectAll("text").data(rows.filter((r) => r.change !== 0)).join("text")
+      .attr("x", (r) => x(r.d)).attr("y", m.t - 8).attr("text-anchor", "middle").attr("class", "ui-end")
+      .style("fill", (r) => (r.change > 0 ? color(1) : color(0))).text((r) => (r.change > 0 ? "▲" : "▼"));
+    const tip = makeTip(el);
+    svg.append("rect").attr("x", m.l).attr("y", 0).attr("width", w - m.l - m.r).attr("height", h - m.b).style("fill", "transparent")
+      .on("pointermove pointerdown", (ev) => {
+        const [px, py] = d3.pointer(ev, svg.node());
+        const t = x.invert(px);
+        const r = rows.reduce((a, b) => (Math.abs(b.d - t) < Math.abs(a.d - t) ? b : a));
+        tip.show(dateRu(r.meeting_date), [["Решение", r.decision + (r.change ? ` (${fs1(r.change)})` : "")], ["Ставка", pct(r.rate_after)],
+          ["Сигнал LLM", r.guidance == null ? "—" : (r.guidance > 0 ? "+" : "") + r.guidance], ["Тон по словарю", f2(r.tone)]], x(r.d), py);
+      })
+      .on("pointerleave", () => tip.hide());
+  });
+
+  dash.draw("tone-rows", (tbody) => {
+    const s = status(["tone_by_next"]);
+    if (s.state !== "ok") { tbody.replaceChildren(); return; }
+    tbody.replaceChildren(...s.data[0].map((r) => {
+      const tr = document.createElement("tr");
+      [r.next_decision, String(r.n), r.guidance == null ? "—" : fs2(r.guidance), r.tone == null ? "—" : f2(r.tone)].forEach((c) => {
+        const td = document.createElement("td"); td.textContent = c; tr.appendChild(td);
+      });
+      return tr;
+    }));
+  });
+
+  dash.draw("decision-rows", (tbody) => {
+    const s = status(["decisions"]);
+    if (s.state !== "ok") { tbody.replaceChildren(); return; }
+    const rows = s.data[0].slice().sort((a, b) => (a.meeting_date < b.meeting_date ? 1 : -1));
+    tbody.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement("tr");
+      tr.dataset.key = encodeURIComponent(r.meeting_date);
+      [dateRu(r.meeting_date), r.decision, f1(r.rate_after), r.guidance == null ? "—" : (r.guidance > 0 ? "+" : "") + r.guidance, f2(r.tone)].forEach((c) => {
+        const td = document.createElement("td"); td.textContent = c; tr.appendChild(td);
+      });
+      const q = document.createElement("td");
+      q.className = "ui-quote";
+      if (typeof r.url === "string" && r.url.startsWith("https://")) {
+        const a = document.createElement("a");
+        a.href = r.url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = r.evidence || "пресс-релиз";
+        q.appendChild(a);
+      } else q.textContent = r.evidence || "";
+      tr.appendChild(q);
+      return tr;
+    }));
+  });
+})();
+</script>
