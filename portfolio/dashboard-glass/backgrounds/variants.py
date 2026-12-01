@@ -114,3 +114,119 @@ VARIANTS = {
     "aurora": (AURORA_CSS, AURORA_JS),
     "graphite": (GRAPHITE_CSS, GRAPHITE_JS),
 }
+
+FLOW_CSS = """/* bg:start */
+.gx { --gx-tint: rgba(10,9,34,0.44); --gx-th: rgba(16,13,44,0.97); --gx-tip: rgba(16,13,44,0.94);
+  background:
+    radial-gradient(ellipse 900px 680px at 0% 8%, rgba(59,130,246,0.36), transparent 68%),
+    radial-gradient(ellipse 900px 700px at 100% 30%, rgba(217,70,239,0.30), transparent 68%),
+    radial-gradient(ellipse 1000px 760px at 40% 100%, rgba(255,106,61,0.26), transparent 68%),
+    linear-gradient(170deg, #0a0a24 0%, #120d33 55%, #0b0b26 100%);
+}
+.gx-bg { mix-blend-mode: screen; opacity: 1; }
+/* bg:end */"""
+
+FLOW_JS = """  /* bg-draw:start */
+  /* flowing bundles of thin lines that gather and spread, coloured blue to violet to pink; drawn on black and added with a screen blend */
+  const BG_BASE = "#000";
+  function bgPattern(ctx, w, H, rnd) {
+    const groups = [{ y: 0.22, n: 34, gap: 7 }, { y: 0.68, n: 30, gap: 8 }];
+    for (const gp of groups) {
+      const f1 = 1 / (240 + rnd() * 140), f2 = 1 / (110 + rnd() * 60), f3 = 1 / (300 + rnd() * 200);
+      const q1 = rnd() * 6, q2 = rnd() * 6, q3 = rnd() * 6;
+      const grad = ctx.createLinearGradient(0, 0, w, 0);
+      grad.addColorStop(0, "rgba(56,189,248,0.85)");
+      grad.addColorStop(0.5, "rgba(167,139,250,0.85)");
+      grad.addColorStop(1, "rgba(244,114,182,0.85)");
+      for (let i = 0; i < gp.n; i++) {
+        const k = i - gp.n / 2;
+        ctx.beginPath();
+        for (let x = -20; x <= w + 20; x += 6) {
+          const spread = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(x * f3 + q3));
+          const y = gp.y * H + 90 * Math.sin(x * f1 + q1 + i * 0.035) + 34 * Math.sin(x * f2 + q2) + k * gp.gap * spread;
+          if (x === -20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.globalAlpha = 0.25 + 0.75 * (1 - Math.abs(k) / (gp.n / 2));
+        ctx.strokeStyle = grad; ctx.lineWidth = 1; ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+  /* bg-draw:end */"""
+
+NET_CSS = """/* bg:start */
+.gx { --gx-tint: rgba(5,14,32,0.44); --gx-th: rgba(9,20,42,0.97); --gx-tip: rgba(9,20,42,0.94);
+  background:
+    radial-gradient(ellipse 900px 640px at 0% 0%, rgba(255,106,61,0.28), transparent 68%),
+    radial-gradient(ellipse 900px 700px at 100% 10%, rgba(34,211,238,0.24), transparent 68%),
+    radial-gradient(ellipse 1000px 760px at 50% 100%, rgba(37,99,235,0.30), transparent 68%),
+    linear-gradient(175deg, #071226 0%, #0a1733 55%, #06101f 100%);
+}
+.gx-bg { mix-blend-mode: screen; opacity: 1; }
+/* bg:end */"""
+
+NET_JS = """  /* bg-draw:start */
+  /* a network: random nodes joined to their near neighbours, a few glowing hubs; drawn on black and added with a screen blend */
+  const BG_BASE = "#000";
+  function bgPattern(ctx, w, H, rnd) {
+    const pts = d3.range(Math.round(w * H / 7000)).map(() => [rnd() * (w + 80) - 40, rnd() * (H + 80) - 40]);
+    const del = d3.Delaunay.from(pts);
+    const { halfedges, triangles } = del;
+    ctx.lineWidth = 1;
+    for (let e = 0; e < halfedges.length; e++) {
+      if (e < halfedges[e]) continue;
+      const a = pts[triangles[e]], b = pts[triangles[e % 3 === 2 ? e - 2 : e + 1]];
+      const len = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (len > 150) continue;
+      ctx.strokeStyle = `rgba(125,211,252,${(0.26 * (1 - len / 150) + 0.03).toFixed(3)})`;
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+    for (const [x, y] of pts) {
+      const hub = rnd() < 0.06;
+      if (hub) {
+        const g = ctx.createRadialGradient(x, y, 0, x, y, 14);
+        g.addColorStop(0, "rgba(255,138,90,0.55)"); g.addColorStop(1, "rgba(255,138,90,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = hub ? "rgba(255,170,130,0.95)" : "rgba(186,230,253,0.55)";
+      ctx.beginPath(); ctx.arc(x, y, hub ? 2.2 : 1.3, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  /* bg-draw:end */"""
+
+HEX_CSS = """/* bg:start */
+.gx { --gx-tint: rgba(12,14,26,0.48); --gx-th: rgba(17,19,34,0.97); --gx-tip: rgba(17,19,34,0.95);
+  background:
+    radial-gradient(ellipse 950px 680px at 0% 0%, rgba(255,106,61,0.30), transparent 66%),
+    radial-gradient(ellipse 900px 700px at 100% 40%, rgba(45,212,191,0.16), transparent 66%),
+    radial-gradient(ellipse 1000px 760px at 30% 100%, rgba(99,102,241,0.22), transparent 66%),
+    linear-gradient(175deg, #0e1020 0%, #111427 55%, #0b0d1a 100%);
+}
+.gx-bg { mix-blend-mode: screen; opacity: 1; }
+/* bg:end */"""
+
+HEX_JS = """  /* bg-draw:start */
+  /* honeycomb heat map: hexagon outlines, cells lit by a smooth random field (warm high, cool low); drawn on black and added with a screen blend.
+     30 rows fit the 900px tile exactly, so the mirrored copy continues the honeycomb */
+  const BG_BASE = "#000";
+  function bgPattern(ctx, w, H, rnd) {
+    const r = H / 45, dx = Math.sqrt(3) * r, dy = 1.5 * r;
+    const blobs = d3.range(Math.round(6 + w / 200)).map(() => ({ x: rnd() * w, y: rnd() * H, s: 70 + rnd() * 150, a: (rnd() - 0.45) * 2.2 }));
+    const field = (x, y) => blobs.reduce((v, b) => v + b.a * Math.exp(-((x - b.x) ** 2 + (y - b.y) ** 2) / (2 * b.s * b.s)), 0);
+    const hex = (cx, cy) => { ctx.beginPath(); for (let k = 0; k < 6; k++) { const a = Math.PI / 3 * k + Math.PI / 6; const px = cx + (r - 1.2) * Math.cos(a), py = cy + (r - 1.2) * Math.sin(a); if (k) ctx.lineTo(px, py); else ctx.moveTo(px, py); } ctx.closePath(); };
+    ctx.lineWidth = 1;
+    for (let row = 0; row * dy <= H + r; row++) {
+      const cy = row * dy;
+      for (let cx = (row % 2 ? dx / 2 : 0) - dx; cx < w + dx; cx += dx) {
+        const v = field(cx, cy) + (rnd() - 0.5) * 0.25;
+        hex(cx, cy);
+        if (v > 0.45) { ctx.fillStyle = `rgba(255,122,69,${Math.min(0.5, (v - 0.45) * 0.7).toFixed(3)})`; ctx.fill(); }
+        else if (v < -0.45) { ctx.fillStyle = `rgba(45,212,191,${Math.min(0.32, (-v - 0.45) * 0.5).toFixed(3)})`; ctx.fill(); }
+        ctx.strokeStyle = v > 0.45 ? "rgba(255,160,120,0.36)" : v < -0.45 ? "rgba(94,234,212,0.28)" : "rgba(255,255,255,0.11)";
+        ctx.stroke();
+      }
+    }
+  }
+  /* bg-draw:end */"""
+
+VARIANTS.update({"flow": (FLOW_CSS, FLOW_JS), "network": (NET_CSS, NET_JS), "hex": (HEX_CSS, HEX_JS)})
