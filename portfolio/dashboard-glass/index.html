@@ -1,0 +1,1171 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+#dash-root { --dash-gutter: 0; }
+.gx {
+  --gx-bg: #07080a; --gx-text: #f3f4f6; --gx-muted: rgba(255,255,255,0.62); --gx-faint: rgba(255,255,255,0.42);
+  --gx-line: rgba(255,255,255,0.08);
+  --gx-accent: #f2552c; --gx-accent-2: #ff7a45;
+  --c-blue: #60a5fa; --c-blue-deep: #3b82f6; --c-green: #4ade80; --c-red: #f87171; --c-amber: #fbbf24; --c-violet: #a78bfa; --c-orange: #ff7a45; --c-white: #f3f4f6; --c-grey: rgba(255,255,255,0.35);
+  --gx-font: Inter, "SF Pro Display", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+  position: relative; isolation: isolate; color-scheme: dark; color: var(--gx-text); background: var(--gx-bg);
+  font-family: var(--gx-font); font-size: 14px; line-height: 1.45; min-height: 100vh; overflow: hidden;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.gx-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; background-color: var(--gx-bg); background-repeat: repeat-y; background-position: top center; }
+.gx-bg::after { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 520px at 6% 0%, rgba(242,85,44,0.13), transparent 70%),
+              radial-gradient(ellipse 50% 420px at 96% 8%, rgba(59,130,246,0.07), transparent 70%),
+              linear-gradient(180deg, rgba(7,8,10,0.05), rgba(7,8,10,0.45)); }
+.gx-shell { position: relative; max-width: 1440px; margin: 0 auto; padding: 22px max(16px, 2.2vw) 40px; display: grid; gap: 18px; }
+.glass {
+  position: relative; border-radius: 18px; border: 1px solid var(--gx-line);
+  background: linear-gradient(180deg, rgba(255,255,255,0.075), rgba(255,255,255,0.025));
+  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.gx-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; padding: 12px 14px; border-radius: 16px; }
+.gx-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.gx-logo { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; flex: none;
+  background: linear-gradient(145deg, var(--gx-accent-2), var(--gx-accent)); box-shadow: 0 6px 18px rgba(242,85,44,0.45); }
+.gx-logo svg { width: 20px; height: 20px; color: #fff; }
+.gx-brand b { display: block; font-size: 15px; font-weight: 650; letter-spacing: 0.01em; }
+.gx-brand small { display: block; font-size: 11.5px; color: var(--gx-faint); letter-spacing: 0.06em; text-transform: uppercase; }
+.gx-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(0,0,0,0.35); border: 1px solid var(--gx-line); }
+.gx-seg button { appearance: none; border: 0; background: transparent; color: var(--gx-muted); font: 550 14px var(--gx-font); padding: 8px 16px; border-radius: 9px; cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
+.gx-seg button:hover { color: var(--gx-text); }
+.gx-seg button.is-on { background: rgba(255,255,255,0.12); color: var(--gx-text); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
+.gx-seg button:focus-visible, .gx-cta:focus-visible, .gx-chip:focus-visible { outline: 2px solid var(--gx-accent); outline-offset: 2px; }
+#topics button { font-size: 15px; padding: 9px 20px; }
+#topics button.is-on { background: linear-gradient(145deg, rgba(242,85,44,0.95), rgba(255,122,69,0.9)); color: #fff; box-shadow: 0 6px 18px rgba(242,85,44,0.35); }
+.gx-seg-sm button { font-size: 12.5px; padding: 6px 11px; }
+.gx-top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.gx-cta { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px; text-decoration: none; color: #fff; font: 600 13px var(--gx-font);
+  background: linear-gradient(145deg, var(--gx-accent-2), var(--gx-accent)); box-shadow: 0 6px 18px rgba(242,85,44,0.35); }
+.gx-cta svg { width: 15px; height: 15px; }
+.gx-page { display: grid; gap: 18px; min-width: 0; }
+.gx-page[hidden] { display: none; }
+.gx-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 18px; padding: 4px 4px 0; }
+.gx-head h1 { margin: 0; font-size: clamp(22px, 1.2vw + 16px, 30px); font-weight: 700; letter-spacing: -0.015em; }
+.gx-meta { font-size: 13px; color: var(--gx-faint); }
+.gx-meta b { color: var(--gx-muted); font-weight: 550; }
+.gx-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.gx-kpi { padding: 18px 20px; display: grid; gap: 10px; align-content: start; transition: transform .25s ease, border-color .25s ease; }
+.gx-kpi:hover, .gx-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.14); }
+.gx-kpi-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.gx-kpi-label { font-size: 13px; color: var(--gx-muted); }
+.gx-ico { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; flex: none; }
+.gx-ico svg { width: 17px; height: 17px; }
+.gx-ico.green { background: rgba(34,197,94,0.14); color: var(--c-green); }
+.gx-ico.blue { background: rgba(59,130,246,0.16); color: var(--c-blue); }
+.gx-ico.violet { background: rgba(139,92,246,0.16); color: var(--c-violet); }
+.gx-ico.amber { background: rgba(245,158,11,0.16); color: var(--c-amber); }
+.gx-ico.red { background: rgba(239,68,68,0.15); color: var(--c-red); }
+.gx-kpi-value { font-size: clamp(26px, 1vw + 20px, 32px); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gx-kpi-value small { font-size: 15px; font-weight: 500; color: var(--gx-muted); margin-left: 6px; letter-spacing: 0; }
+.gx-kpi-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--gx-faint); }
+.gx-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+  background: rgba(255,255,255,0.08); color: var(--gx-muted); white-space: nowrap; }
+.gx-pill.red { background: rgba(239,68,68,0.15); color: var(--c-red); }
+.gx-pill.green { background: rgba(34,197,94,0.15); color: var(--c-green); }
+.gx-pill.amber { background: rgba(245,158,11,0.16); color: var(--c-amber); }
+.gx-pill.blue { background: rgba(59,130,246,0.16); color: var(--c-blue); }
+.gx-pill.violet { background: rgba(139,92,246,0.16); color: var(--c-violet); }
+.gx-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.gx-row > .gx-card { align-content: start; }
+.gx-card { padding: 18px 20px 16px; display: grid; gap: 14px; min-width: 0; transition: transform .25s ease, border-color .25s ease; }
+.gx-card-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 14px; }
+.gx-card-head h2 { margin: 0; font-size: 15.5px; font-weight: 650; }
+.gx-card-head h2 small { font-weight: 450; color: var(--gx-faint); font-size: 13px; margin-left: 6px; }
+.gx-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--gx-muted); }
+.gx-legend[hidden] { display: none; }
+.gx-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.gx-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
+.gx-legend i.band { height: 9px; border-radius: 2px; }
+.c-blue { background: var(--c-blue); } .c-blue-deep { background: var(--c-blue-deep); } .c-green { background: var(--c-green); } .c-violet { background: var(--c-violet); }
+.c-amber { background: var(--c-amber); } .c-orange { background: var(--c-orange); } .c-white { background: var(--c-white); } .c-grey { background: var(--c-grey); }
+.c-orange-dash { background: repeating-linear-gradient(90deg, var(--c-orange) 0 5px, transparent 5px 8px); }
+.c-orange-band { background: rgba(255,122,69,0.3); }
+.c-blue-1 { background: rgba(96,165,250,0.35); } .c-blue-2 { background: rgba(96,165,250,0.55); } .c-blue-3 { background: rgba(96,165,250,0.8); }
+.gx-chart { position: relative; min-height: 290px; touch-action: pan-y; }
+.gx-chart svg, .gx-ring svg { display: block; overflow: visible; }
+.gx-chart svg text { fill: var(--gx-faint); font: 12px var(--gx-font); font-variant-numeric: tabular-nums; }
+.gx-chart svg text.end { fill: var(--gx-text); font-weight: 600; }
+.gx-ring { position: relative; min-height: 200px; display: grid; place-items: center; }
+.gx-side { display: grid; gap: 14px; }
+.gx-cap { margin: 0; font-size: 12.5px; color: var(--gx-faint); }
+.gx-list { display: grid; margin: 0; padding: 0; list-style: none; min-height: 40px; }
+.gx-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 4px; border-bottom: 1px solid var(--gx-line); }
+.gx-list li:last-child { border-bottom: 0; }
+.gx-list li.ui-fail { display: block; }
+.gx-list .t { display: block; font-size: 13.5px; color: var(--gx-text); }
+.gx-list .s { display: block; font-size: 12px; color: var(--gx-faint); margin-top: 1px; }
+.gx-list .v { font-size: 13.5px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gx-list .v.good { color: var(--c-green); } .gx-list .v.bad { color: var(--c-red); } .gx-list .v.mid { color: var(--c-amber); }
+.gx-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.gx-chips { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.gx-chip { appearance: none; border: 1px solid var(--gx-line); background: rgba(255,255,255,0.04); color: var(--gx-muted); font: 550 12px var(--gx-font); padding: 5px 11px; border-radius: 999px; cursor: pointer; }
+.gx-chip.is-on { background: rgba(34,197,94,0.15); border-color: rgba(34,197,94,0.35); color: var(--c-green); }
+.gx-table-wrap { overflow: auto; max-height: 470px; margin: 0 -4px; min-height: 120px; }
+.gx-table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.gx-table th { position: sticky; top: 0; z-index: 1; background: #15161a; text-align: left; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gx-faint); padding: 8px 10px; border-bottom: 1px solid var(--gx-line); white-space: nowrap; }
+.gx-table td { padding: 10px 10px; border-bottom: 1px solid var(--gx-line); white-space: nowrap; color: var(--gx-muted); }
+.gx-table tr:last-child td { border-bottom: 0; }
+.gx-table td.num, .gx-table th.num { text-align: right; }
+.gx-table td.up { color: var(--c-orange); } .gx-table td.down { color: var(--c-blue); }
+.gx-who { display: flex; align-items: center; gap: 11px; color: var(--gx-text); font-weight: 600; }
+.gx-who small { display: block; font-weight: 450; color: var(--gx-faint); font-size: 11.5px; }
+.gx-ava { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-size: 11.5px; font-weight: 700; color: #fff; flex: none; }
+.gx-bar { width: 72px; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.08); overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 8px; }
+.gx-bar i { display: block; height: 100%; border-radius: 3px; }
+.gx-quote { white-space: normal; color: var(--gx-muted); font-size: 12.5px; line-height: 1.45; }
+.gx-quote a { color: var(--gx-muted); text-decoration: none; }
+.gx-quote a:hover, .gx-quote a:focus-visible { color: var(--gx-text); text-decoration: underline; text-underline-offset: 3px; }
+.gx-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 18px; padding: 6px 4px 0; font-size: 12.5px; color: var(--gx-faint); }
+.gx-foot details summary { cursor: pointer; color: var(--gx-muted); }
+.gx-foot details[open] { flex-basis: 100%; }
+.gx-foot ul { margin: 10px 0 0; padding-left: 1.1em; display: grid; gap: 4px; max-width: 110ch; }
+.ui-tip { position: absolute; z-index: 5; pointer-events: none; width: max-content; max-width: min(300px, 90%); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.5; font-variant-numeric: tabular-nums;
+  color: var(--gx-text); background: rgba(16,17,20,0.9); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 12px 30px rgba(0,0,0,0.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.ui-tip-title { font-weight: 650; margin-bottom: 4px; }
+.ui-tip-row { display: flex; justify-content: space-between; gap: 18px; }
+.ui-tip-row span:first-child { display: inline-flex; align-items: center; gap: 6px; color: var(--gx-muted); }
+.ui-tip .ui-sw { display: inline-block; width: 12px; height: 0; border-top: 2.5px solid currentColor; }
+.ui-tip .ui-sw.dashed { border-top-style: dashed; }
+.ui-fail { margin: 0; padding: 16px 4px; color: var(--gx-faint); font-size: 13px; }
+.gx .dash-skeleton { border-radius: 8px; }
+@media (max-width: 1100px) { .gx-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gx-row { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) {
+  .gx-shell { padding-top: 14px; gap: 14px; }
+  .gx-top { padding: 10px; }
+  #topics { width: 100%; } #topics button { flex: 1; padding: 9px 6px; font-size: 14px; }
+  .gx-kpis { gap: 10px; } .gx-kpi { padding: 14px; } .gx-kpi-value { font-size: 23px; } .gx-kpi-value small { font-size: 13px; margin-left: 4px; }
+  .gx-ico { width: 28px; height: 28px; } .gx-ico svg { width: 15px; height: 15px; }
+  .gx-card { padding: 15px 14px 13px; }
+  .gx-table-wrap { max-height: 420px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gx-page:not([hidden]) > * { animation: gx-rise .5s cubic-bezier(.2,.7,.2,1) both; }
+  .gx-page:not([hidden]) > *:nth-child(2) { animation-delay: .05s; }
+  .gx-page:not([hidden]) > *:nth-child(3) { animation-delay: .1s; }
+  .gx-page:not([hidden]) > *:nth-child(4) { animation-delay: .15s; }
+  @keyframes gx-rise { from { opacity: .3; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) { .gx-kpi, .gx-card { transition: none; } .gx-kpi:hover, .gx-card:hover { transform: none; } }
+@media print {
+  .gx-page[hidden] { display: grid; }
+  #banks, #rates { break-before: page; }
+  #topics, #ranges, .gx-cta { display: none; }
+  .gx-table-wrap { max-height: none; overflow: visible; }
+  .gx-page > * { animation: none !important; }
+}
+</style>
+
+<div class="gx" id="app">
+  <div class="gx-bg" data-draw="bg" aria-hidden="true"></div>
+  <div class="gx-shell">
+    <header class="glass gx-top" id="top">
+      <div class="gx-brand">
+        <span class="gx-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg></span>
+        <div><b>Финансовый монитор</b><small>Узбекистан · данные ЦБ</small></div>
+      </div>
+      <nav class="gx-seg" id="topics" role="tablist" aria-label="Темы">
+        <button type="button" role="tab" class="is-on" data-topic="inflation" aria-selected="true" aria-controls="inflation">Инфляция</button>
+        <button type="button" role="tab" data-topic="banks" aria-selected="false" aria-controls="banks" tabindex="-1">Банки</button>
+        <button type="button" role="tab" data-topic="rates" aria-selected="false" aria-controls="rates" tabindex="-1">Ставка ЦБ</button>
+      </nav>
+      <div class="gx-top-right">
+        <div class="gx-seg gx-seg-sm" id="ranges" role="group" aria-label="Период графиков">
+          <button type="button" data-range="1">1Г</button>
+          <button type="button" data-range="3">3Г</button>
+          <button type="button" data-range="5">5Г</button>
+          <button type="button" data-range="0" class="is-on">Всё</button>
+        </div>
+        <a class="gx-cta" href="https://cbu.uz/ru/statistics/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M2 10l10-6 10 6z"/></svg>cbu.uz</a>
+      </div>
+    </header>
+
+    <!-- ===================== INFLATION ===================== -->
+    <section class="gx-page" id="inflation" role="tabpanel">
+      <div class="gx-head"><h1>Инфляция и прогнозы</h1><span class="gx-meta">Данные за <b data-draw="infl-month" data-source="latest" data-field="month" data-row="0">—</b></span></div>
+      <div class="gx-kpis">
+        <div class="glass gx-kpi" id="k-cpi">
+          <div class="gx-kpi-top"><span class="gx-kpi-label">Инфляция, г/г</span><span class="gx-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span></div>
+          <div class="gx-kpi-value dash-skeleton" data-draw="k-cpi" data-source="latest" data-field="cpi_yoy" data-row="0">—</div>
+          <div class="gx-kpi-foot"><span class="gx-pill" data-draw="k-cpi-chg" data-source="latest" data-field="cpi_change" data-row="0">—</span><span>п.п. за месяц</span></div>
+        </div>
+        <div class="glass gx-kpi" id="k-core">
+          <div class="gx-kpi-top"><span class="gx-kpi-label">Базовая инфляция, г/г</span><span class="gx-ico blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 12 6 12 9 5 15 19 18 12 22 12"/></svg></span></div>
+          <div class="gx-kpi-value dash-skeleton" data-draw="k-core" data-source="latest" data-field="core_yoy" data-row="0">—</div>
+          <div class="gx-kpi-foot"><span class="gx-pill" data-draw="k-core-chg" data-source="latest" data-field="core_change" data-row="0">—</span><span>п.п. за месяц</span></div>
+        </div>
+        <div class="glass gx-kpi" id="k-rate">
+          <div class="gx-kpi-top"><span class="gx-kpi-label">Основная ставка ЦБ</span><span class="gx-ico violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M2 10l10-6 10 6z"/></svg></span></div>
+          <div class="gx-kpi-value dash-skeleton" data-draw="k-rate" data-source="latest" data-field="policy_rate" data-row="0">—</div>
+          <div class="gx-kpi-foot"><span class="gx-pill blue">цель 5%</span><span>по инфляции</span></div>
+        </div>
+        <div class="glass gx-kpi" id="k-ye">
+          <div class="gx-kpi-top"><span class="gx-kpi-label">Прогноз на <span data-draw="k-ye-month" data-source="year_end" data-field="month" data-row="0">—</span></span><span class="gx-ico amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span></div>
+          <div class="gx-kpi-value dash-skeleton" data-draw="k-ye" data-source="year_end" data-field="forecast" data-row="0">—</div>
+          <div class="gx-kpi-foot"><span class="gx-pill amber" data-draw="k-ye-cbu" data-source="year_end" data-field="cbu_point" data-row="0">—</span><span>прогноз ЦБ</span></div>
+        </div>
+      </div>
+      <div class="gx-row">
+        <article class="glass gx-card" id="infl-chart-card">
+          <div class="gx-card-head">
+            <h2>Динамика инфляции <small>% г/г</small></h2>
+            <div class="gx-seg gx-seg-sm" id="infl-view" role="group" aria-label="Ряд">
+              <button type="button" data-view="cpi" class="is-on">Прогноз</button>
+              <button type="button" data-view="exp">Ожидания</button>
+              <button type="button" data-view="rate">Ставка</button>
+            </div>
+          </div>
+          <div class="gx-legend" data-legend="infl" data-legend-view="cpi"><span><i class="c-blue"></i>Инфляция</span><span><i class="c-orange-dash"></i>Прогноз модели</span><span><i class="band c-orange-band"></i>Интервал 80%</span></div>
+          <div class="gx-legend" data-legend="infl" data-legend-view="exp" hidden><span><i class="c-blue"></i>Инфляция</span><span><i class="c-green"></i>Ожидания населения</span><span><i class="c-violet"></i>Ожидания бизнеса</span></div>
+          <div class="gx-legend" data-legend="infl" data-legend-view="rate" hidden><span><i class="c-blue"></i>Инфляция</span><span><i class="c-white"></i>Основная ставка</span><span><i class="c-amber"></i>Базовая инфляция</span></div>
+          <div class="gx-chart dash-skeleton" data-draw="infl-chart" data-source="monthly forecast"></div>
+        </article>
+        <article class="glass gx-card" id="infl-ring-card">
+          <div class="gx-card-head"><h2>ЦБ против модели <small>прогноз на декабрь</small></h2></div>
+          <div class="gx-side">
+            <div class="gx-ring dash-skeleton" data-draw="infl-ring" data-source="cbu_accuracy"></div>
+            <p class="gx-cap">Средняя ошибка прогноза инфляции на конец года, п.п.</p>
+            <ul class="gx-list">
+              <li><span class="gx-dot c-blue-deep"></span><span><span class="t">ЦБ</span><span class="s">ближе к факту в <span data-draw="infl-cbu-closer" data-source="cbu_accuracy" data-field="cbu_closer" data-row="0">—</span> из <span data-draw="infl-n1" data-source="cbu_accuracy" data-field="n" data-row="0">—</span></span></span><span class="v" data-draw="infl-mae-cbu" data-source="cbu_accuracy" data-field="mae_cbu" data-row="0">—</span></li>
+              <li><span class="gx-dot c-orange"></span><span><span class="t">Модель</span><span class="s">ближе к факту в <span data-draw="infl-model-closer" data-source="cbu_accuracy" data-field="model_closer" data-row="0">—</span> из <span data-draw="infl-n2" data-source="cbu_accuracy" data-field="n" data-row="0">—</span></span></span><span class="v" data-draw="infl-mae-model" data-source="cbu_accuracy" data-field="mae_model" data-row="0">—</span></li>
+              <li><span class="gx-dot c-grey"></span><span><span class="t">Без изменений</span><span class="s">инфляция останется как сейчас</span></span><span class="v" data-draw="infl-mae-naive" data-source="cbu_accuracy" data-field="mae_naive" data-row="0">—</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      <div class="gx-row">
+        <article class="glass gx-card" id="infl-table-card">
+          <div class="gx-card-head">
+            <h2>Прогнозы ЦБ на конец года</h2>
+            <div class="gx-chips" id="infl-filter">
+              <button type="button" class="gx-chip is-on" data-year="all">Все</button>
+              <button type="button" class="gx-chip" data-year="2023">2023</button>
+              <button type="button" class="gx-chip" data-year="2024">2024</button>
+              <button type="button" class="gx-chip" data-year="2025">2025</button>
+            </div>
+          </div>
+          <div class="gx-table-wrap dash-skeleton">
+            <table class="gx-table" data-source="cbu_vs_model" data-row-key="meeting_date,target_year">
+              <thead><tr><th data-field="meeting_date">Заседание</th><th class="num" data-field="cbu_point">ЦБ</th><th class="num" data-field="model">Модель</th><th class="num" data-field="actual">Факт</th><th>Ближе к факту</th></tr></thead>
+              <tbody data-draw="infl-rows"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="glass gx-card" id="infl-models-card">
+          <div class="gx-card-head"><h2>Точность моделей <small>RMSE на 1 месяц, п.п.</small></h2></div>
+          <ul class="gx-list" data-draw="infl-models" data-source="accuracy_table"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== BANKS ===================== -->
+    <section class="gx-page" id="banks" role="tabpanel" hidden>
+      <div class="gx-head"><h1>Проблемные кредиты банков</h1><span class="gx-meta">Данные за <b data-draw="bank-month" data-source="sector_latest" data-field="date" data-row="0">—</b></span></div>
+      <div class="gx-kpis">
+        <div class="glass gx-kpi" id="k-npl">
+          <div class="gx-kpi-top"><span class="gx-kpi-label">Доля NPL в системе</span><span class="gx-ico red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg></span></div>
+          <div class="gx-kpi-value dash-skeleton" data-draw="k-npl" data-source="sector_latest" data-field="npl_ratio_all" data-row="0">—</div>
+          <div class="gx-kpi-foot"><span class="gx-pill" data-draw="k-npl-chg" data-source="sector_latest" data-field="npl_change_12" data-row="0">—</span><span>п.п. за год</span></div>
+        </div>
+        <div class="glass gx-kpi" id="k-npl-amt">
+          <div class="gx-kpi-top"><span class="gx-kpi-label">Проблемные кредиты</span><span class="gx-ico amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/></svg></span></div>
+          <div class="gx-kpi-value dash-skeleton" data-skel="sector_latest"><span data-draw="k-npl-amt" data-source="sector_latest" data-field="npl_trln" data-row="0">—</span><small>трлн сум</small></div>
+          <div class="gx-kpi-foot"><span class="gx-pill blue">все банки</span><span>на конец месяца</span></div>
+        </div>
+        <div class="glass gx-kpi" id="k-loans">
+          <div class="gx-kpi-top"><span class="gx-kpi-label">Кредитный портфель</span><span class="gx-ico blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M2 10l10-6 10 6z"/></svg></span></div>
+          <div class="gx-kpi-value dash-skeleton" data-skel="sector_latest"><span data-draw="k-loans" data-source="sector_latest" data-field="loans_trln" data-row="0">—</span><small>трлн сум</small></div>
+          <div class="gx-kpi-foot"><span class="gx-pill violet" data-draw="k-state-share" data-source="loan_structure" data-field="state_pct" data-row="0">—</span><span>у банков с гос. долей</span></div>
+        </div>
+        <div class="glass gx-kpi" id="k-over5">
+          <div class="gx-kpi-top"><span class="gx-kpi-label">Банков с NPL выше 5%</span><span class="gx-ico violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16 14.6c2.9 0 5 1.9 5 4.9"/></svg></span></div>
+          <div class="gx-kpi-value dash-skeleton" data-skel="sector_latest"><span data-draw="k-over5" data-source="sector_latest" data-field="banks_over5" data-row="0">—</span><small>из <span data-draw="k-banks" data-source="sector_latest" data-field="banks_total" data-row="0">—</span></small></div>
+          <div class="gx-kpi-foot"><span class="gx-pill">портфель от 500 млрд сум</span></div>
+        </div>
+      </div>
+      <div class="gx-row">
+        <article class="glass gx-card" id="bank-chart-card">
+          <div class="gx-card-head">
+            <h2>Доля проблемных кредитов <small>%</small></h2>
+            <div class="gx-seg gx-seg-sm" id="bank-view" role="group" aria-label="Ряд">
+              <button type="button" data-view="all" class="is-on">Система</button>
+              <button type="button" data-view="groups">Группы банков</button>
+            </div>
+          </div>
+          <div class="gx-legend" data-legend="bank" data-legend-view="all"><span><i class="c-blue"></i>Все банки</span></div>
+          <div class="gx-legend" data-legend="bank" data-legend-view="groups" hidden><span><i class="c-blue"></i>Все банки</span><span><i class="c-violet"></i>С гос. долей</span><span><i class="c-orange"></i>Другие банки</span></div>
+          <div class="gx-chart dash-skeleton" data-draw="bank-chart" data-source="sector"></div>
+        </article>
+        <article class="glass gx-card" id="bank-ring-card">
+          <div class="gx-card-head"><h2>Кто выдаёт кредиты</h2></div>
+          <div class="gx-side">
+            <div class="gx-ring dash-skeleton" data-draw="bank-ring" data-source="loan_structure"></div>
+            <p class="gx-cap">Доля в кредитном портфеле банков</p>
+            <ul class="gx-list">
+              <li><span class="gx-dot c-violet"></span><span><span class="t">Банки с гос. долей</span><span class="s"><span data-draw="bank-state-trln" data-source="loan_structure" data-field="state_trln" data-row="0">—</span> трлн сум</span></span><span class="v" data-draw="bank-state-pct" data-source="loan_structure" data-field="state_pct" data-row="0">—</span></li>
+              <li><span class="gx-dot c-orange"></span><span><span class="t">Другие банки</span><span class="s"><span data-draw="bank-other-trln" data-source="loan_structure" data-field="other_trln" data-row="0">—</span> трлн сум</span></span><span class="v" data-draw="bank-other-pct" data-source="loan_structure" data-field="other_pct" data-row="0">—</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      <div class="gx-row">
+        <article class="glass gx-card" id="bank-table-card">
+          <div class="gx-card-head">
+            <h2>Риск роста NPL за 12 месяцев</h2>
+            <div class="gx-chips" id="bank-filter">
+              <button type="button" class="gx-chip is-on" data-level="all">Все</button>
+              <button type="button" class="gx-chip" data-level="high">Высокий</button>
+              <button type="button" class="gx-chip" data-level="mid">Выше медианы</button>
+              <button type="button" class="gx-chip" data-level="low">Ниже медианы</button>
+            </div>
+          </div>
+          <div class="gx-table-wrap dash-skeleton">
+            <table class="gx-table" data-source="risk_ranking" data-row-key="bank_id">
+              <thead><tr><th data-field="bank">Банк</th><th data-field="risk_score">Оценка</th><th class="num" data-field="npl_ratio">NPL, %</th><th class="num" data-field="npl_chg_3">За 3 мес.</th><th>Уровень</th></tr></thead>
+              <tbody data-draw="bank-rows"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="glass gx-card" id="bank-eval-card">
+          <div class="gx-card-head"><h2>Проверка на 2025 году <small>AUC внутри месяца</small></h2></div>
+          <ul class="gx-list" data-draw="bank-eval" data-source="evaluation"></ul>
+          <p class="gx-cap">0,5 — случайный порядок банков, 1 — идеальный.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== RATES ===================== -->
+    <section class="gx-page" id="rates" role="tabpanel" hidden>
+      <div class="gx-head"><h1>Передача ставки ЦБ</h1><span class="gx-meta">Данные за <b data-draw="rate-month" data-source="latest_rates" data-field="month" data-row="0">—</b></span></div>
+      <div class="gx-kpis">
+        <div class="glass gx-kpi" id="k-policy">
+          <div class="gx-kpi-top"><span class="gx-kpi-label">Основная ставка</span><span class="gx-ico violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M2 10l10-6 10 6z"/></svg></span></div>
+          <div class="gx-kpi-value dash-skeleton" data-draw="k-policy" data-source="latest_rates" data-field="policy_rate" data-row="0">—</div>
+          <div class="gx-kpi-foot"><span class="gx-pill violet">годовых</span><span>на <span data-draw="k-policy-day" data-source="latest_rates" data-field="day" data-row="0">—</span></span></div>
+        </div>
+        <div class="glass gx-kpi" id="k-uzonia">
+          <div class="gx-kpi-top"><span class="gx-kpi-label">UZONIA</span><span class="gx-ico blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 12 6 12 9 5 15 19 18 12 22 12"/></svg></span></div>
+          <div class="gx-kpi-value dash-skeleton" data-draw="k-uzonia" data-source="latest_rates" data-field="uzonia" data-row="0">—</div>
+          <div class="gx-kpi-foot"><span class="gx-pill blue" data-draw="k-uzonia-spread" data-source="latest_rates" data-field="uzonia_spread" data-row="0">—</span><span>п.п. к ставке ЦБ</span></div>
+        </div>
+        <div class="glass gx-kpi" id="k-loan">
+          <div class="gx-kpi-top"><span class="gx-kpi-label">Ставка по кредитам в сумах</span><span class="gx-ico amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></span></div>
+          <div class="gx-kpi-value dash-skeleton" data-draw="k-loan" data-source="latest_rates" data-field="loan_rate" data-row="0">—</div>
+          <div class="gx-kpi-foot"><span class="gx-pill amber" data-draw="k-loan-spread" data-source="latest_rates" data-field="loan_spread" data-row="0">—</span><span>п.п. к ставке ЦБ</span></div>
+        </div>
+        <div class="glass gx-kpi" id="k-deposit">
+          <div class="gx-kpi-top"><span class="gx-kpi-label">Ставка по депозитам в сумах</span><span class="gx-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M4 19h16"/></svg></span></div>
+          <div class="gx-kpi-value dash-skeleton" data-draw="k-deposit" data-source="latest_rates" data-field="deposit_rate" data-row="0">—</div>
+          <div class="gx-kpi-foot"><span class="gx-pill green" data-draw="k-deposit-spread" data-source="latest_rates" data-field="deposit_spread" data-row="0">—</span><span>п.п. к ставке ЦБ</span></div>
+        </div>
+      </div>
+      <div class="gx-row">
+        <article class="glass gx-card" id="rate-chart-card">
+          <div class="gx-card-head">
+            <h2>Рыночные ставки и ставка ЦБ <small>%</small></h2>
+            <div class="gx-seg gx-seg-sm" id="rate-view" role="group" aria-label="Ряд">
+              <button type="button" data-view="uzonia" class="is-on">UZONIA</button>
+              <button type="button" data-view="loans">Кредиты</button>
+              <button type="button" data-view="deposits">Депозиты</button>
+            </div>
+          </div>
+          <div class="gx-legend" data-legend="rate" data-legend-view="uzonia"><span><i class="c-blue"></i>UZONIA, по дням</span><span><i class="c-white"></i>Основная ставка</span></div>
+          <div class="gx-legend" data-legend="rate" data-legend-view="loans" hidden><span><i class="c-blue"></i>Кредиты, все</span><span><i class="c-amber"></i>Физлицам</span><span><i class="c-violet"></i>Юрлицам</span><span><i class="c-white"></i>Основная ставка</span></div>
+          <div class="gx-legend" data-legend="rate" data-legend-view="deposits" hidden><span><i class="c-blue"></i>Депозиты, все</span><span><i class="c-green"></i>Физлиц</span><span><i class="c-violet"></i>Юрлиц</span><span><i class="c-white"></i>Основная ставка</span></div>
+          <div class="gx-chart dash-skeleton" data-draw="rate-chart" data-source="uzonia_daily monthly_rates"></div>
+        </article>
+        <article class="glass gx-card" id="rate-ring-card">
+          <div class="gx-card-head"><h2>Передача в UZONIA</h2></div>
+          <div class="gx-side">
+            <div class="gx-ring dash-skeleton" data-draw="rate-ring" data-source="uzonia_passthrough"></div>
+            <p class="gx-cap">Доля изменения ставки ЦБ, дошедшая до UZONIA, в среднем по <span data-draw="rate-events" data-source="uzonia_passthrough" data-field="events" data-row="0">—</span> изменениям с 2022 года</p>
+            <ul class="gx-list">
+              <li><span class="gx-dot c-blue-1"></span><span class="t">Через 1 рабочий день</span><span class="v" data-draw="rate-d1" data-source="uzonia_passthrough" data-field="d1_pct" data-row="0">—</span></li>
+              <li><span class="gx-dot c-blue-2"></span><span class="t">Через 5 рабочих дней</span><span class="v" data-draw="rate-d5" data-source="uzonia_passthrough" data-field="d5_pct" data-row="0">—</span></li>
+              <li><span class="gx-dot c-blue-3"></span><span class="t">Через 10 рабочих дней</span><span class="v" data-draw="rate-d10" data-source="uzonia_passthrough" data-field="d10_pct" data-row="0">—</span></li>
+              <li><span class="gx-dot c-blue-deep"></span><span class="t">Через 20 рабочих дней</span><span class="v" data-draw="rate-d20" data-source="uzonia_passthrough" data-field="d20_pct" data-row="0">—</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      <div class="gx-row">
+        <article class="glass gx-card" id="rate-table-card">
+          <div class="gx-card-head">
+            <h2>Решения по ставке</h2>
+            <div class="gx-chips" id="rate-filter">
+              <button type="button" class="gx-chip is-on" data-kind="all">Все</button>
+              <button type="button" class="gx-chip" data-kind="change">Изменения</button>
+            </div>
+          </div>
+          <div class="gx-table-wrap dash-skeleton">
+            <table class="gx-table" data-source="decisions" data-row-key="meeting_date">
+              <thead><tr><th data-field="meeting_date">Заседание</th><th data-field="decision">Решение</th><th class="num" data-field="rate_after">Ставка</th><th class="num" data-field="guidance">Сигнал</th></tr></thead>
+              <tbody data-draw="rate-rows"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="glass gx-card" id="rate-signal-card">
+          <div class="gx-card-head"><h2>Сигналы ЦБ <small>последние заседания</small></h2></div>
+          <ul class="gx-list" data-draw="rate-signals" data-source="decisions"></ul>
+          <p class="gx-cap">Сигнал о будущей ставке по тексту пресс-релиза: от −2 (к снижению) до +2 (к повышению).</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="gx-foot">
+      <span>Источник: Центральный банк Республики Узбекистан, cbu.uz</span>
+      <details id="method">
+        <summary>Методика</summary>
+        <ul>
+          <li>Инфляция: модели SARIMA, Ridge, LightGBM и их комбинация. Каждый прогноз построен только по данным, известным на его дату, с 2021 года. RMSE — среднеквадратичная ошибка прогноза годовой инфляции.</li>
+          <li>Прогнозы ЦБ взяты из пресс-релизов о ставке; если ЦБ давал диапазон, берётся его середина.</li>
+          <li>Банки: оценка риска — средний перцентиль банка среди всех банков в том же месяце по доле кредитов физлицам и изменению доли NPL за 3 месяца. Уровень: от 0,75 — высокий, от 0,5 — выше медианы. Это сравнение банков между собой, а не оценка надёжности банка.</li>
+          <li>Признаки отобраны на 2023–2024 годах, проверка один раз на 2025 годе. Событие — рост доли NPL банка на 2 п.п. и больше за 12 месяцев.</li>
+          <li>Ставка: передача в UZONIA посчитана по дневным данным с 2022 года, ставки по кредитам и депозитам в сумах — без льготных кредитов. Сигнал о будущей ставке оценён языковой моделью по тексту пресс-релизов без дат.</li>
+        </ul>
+      </details>
+    </footer>
+  </div>
+</div>
+
+<script>
+(() => {
+  const ru = d3.formatLocale({ decimal: ",", thousands: " ", grouping: [3], currency: ["", ""], minus: "−" });
+  const f0 = ru.format(",.0f"), f1 = ru.format(".1f"), f2 = ru.format(".2f");
+  const fs1 = (v) => (Math.abs(v) < 0.05 ? "0,0" : ru.format("+.1f")(v));
+  const fs2 = (v) => (Math.abs(v) < 0.005 ? "0,00" : ru.format("+.2f")(v));
+  const sgn = (v) => (v > 0 ? "+" + v : v < 0 ? "−" + Math.abs(v) : "0");
+  const pct = (v, d = 1) => (v == null ? "—" : ru.format(`.${d}f`)(v) + "%");
+  const MON_NOM = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"];
+  const MON_S = ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+  const parse = d3.utcParse("%Y-%m-%d");
+  const monthNom = (s) => { const d = parse(s); return `${MON_NOM[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+  const dateRu = (s) => { const [y, m, d] = s.split("-"); return `${d}.${m}.${y}`; };
+  const C = { blue: "#60a5fa", blueDeep: "#3b82f6", green: "#4ade80", red: "#f87171", amber: "#fbbf24", violet: "#a78bfa", orange: "#ff7a45", white: "#f3f4f6", grey: "rgba(255,255,255,0.35)" };
+
+  /* ---------------- controls ---------------- */
+  const S = { topic: "inflation", range: 0, infl: "cpi", bank: "all", rate: "uzonia", year: "all", level: "all", kind: "all" };
+  const TOPICS = ["inflation", "banks", "rates"];
+  function setOn(groupSel, attr, value) {
+    document.querySelectorAll(`${groupSel} [data-${attr}]`).forEach((b) => {
+      const on = b.dataset[attr] === String(value);
+      b.classList.toggle("is-on", on);
+      if (b.getAttribute("role") === "tab") { b.setAttribute("aria-selected", on ? "true" : "false"); b.setAttribute("tabindex", on ? "0" : "-1"); }
+    });
+  }
+  function openTopic(t) {
+    S.topic = t;
+    document.querySelectorAll(".gx-page").forEach((p) => { p.hidden = p.id !== t; });
+    setOn("#topics", "topic", t);
+    dash.setLink(t);
+  }
+  document.querySelectorAll("#topics [data-topic]").forEach((b) => {
+    b.addEventListener("click", () => openTopic(b.dataset.topic));
+    b.addEventListener("keydown", (ev) => {
+      if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+      const i = (TOPICS.indexOf(b.dataset.topic) + (ev.key === "ArrowRight" ? 1 : -1) + TOPICS.length) % TOPICS.length;
+      openTopic(TOPICS[i]);
+      document.querySelectorAll(`#topics [data-topic="${TOPICS[i]}"]`).forEach((n) => n.focus());
+    });
+  });
+  document.querySelectorAll("#ranges [data-range]").forEach((b) => b.addEventListener("click", () => {
+    S.range = +b.dataset.range; setOn("#ranges", "range", S.range);
+    ["infl-chart", "bank-chart", "rate-chart"].forEach((n) => dash.draw(n));
+  }));
+  const bind = (sel, key, attr, draw, legend) => document.querySelectorAll(`${sel} [data-${attr}]`).forEach((b) => b.addEventListener("click", () => {
+    S[key] = b.dataset[attr]; setOn(sel, attr, S[key]);
+    if (legend) document.querySelectorAll(`[data-legend="${legend}"]`).forEach((l) => { l.hidden = l.dataset.legendView !== S[key]; });
+    dash.draw(draw);
+  }));
+  bind("#infl-view", "infl", "view", "infl-chart", "infl");
+  bind("#bank-view", "bank", "view", "bank-chart", "bank");
+  bind("#rate-view", "rate", "view", "rate-chart", "rate");
+  bind("#infl-filter", "year", "year", "infl-rows");
+  bind("#bank-filter", "level", "level", "bank-rows");
+  bind("#rate-filter", "kind", "kind", "rate-rows");
+  const initial = (location.hash || "").slice(1);
+  if (TOPICS.includes(initial) && initial !== "inflation") openTopic(initial);
+  let printTopic = null;
+  window.addEventListener("beforeprint", () => { if (printTopic) return; printTopic = S.topic; document.querySelectorAll(".gx-page").forEach((p) => { p.hidden = false; }); });
+  window.addEventListener("afterprint", () => { if (printTopic) { openTopic(printTopic); printTopic = null; } });
+
+  /* ---------------- calculations ---------------- */
+  const round = (x, d = 2) => (x == null || Number.isNaN(x) ? null : Math.round(x * 10 ** d) / 10 ** d);
+  dash.calc("latest", {
+    inputs: ["monthly"], title: "Инфляция: последний месяц",
+    description: "Последний месяц с данными по инфляции, изменение к предыдущему месяцу, п.п., и основная ставка.",
+    fn: (monthly) => {
+      const rows = monthly.filter((r) => r.cpi_yoy != null).sort((a, b) => (a.date < b.date ? -1 : 1));
+      const last = rows[rows.length - 1], prev = rows[rows.length - 2];
+      return [{ month: last.date, cpi_yoy: last.cpi_yoy, cpi_change: round(last.cpi_yoy - prev.cpi_yoy, 4),
+        core_yoy: last.core_yoy, core_change: round(last.core_yoy - prev.core_yoy, 4), policy_rate: last.policy_rate }];
+    },
+  });
+  dash.calc("year_end", {
+    inputs: ["forecast", "cbu_vs_model"], title: "Прогноз на конец года",
+    description: "Прогноз модели на ближайший декабрь и последний прогноз ЦБ на тот же декабрь.",
+    fn: (forecast, cbuVsModel) => {
+      const dec = forecast.slice().sort((a, b) => (a.target_month < b.target_month ? -1 : 1)).find((r) => r.target_month.slice(5, 7) === "12");
+      if (!dec) return [];
+      const year = +dec.target_month.slice(0, 4);
+      const cbu = cbuVsModel.filter((r) => r.target_year === year).sort((a, b) => (a.meeting_date < b.meeting_date ? -1 : 1)).pop();
+      return [{ month: dec.target_month, forecast: dec.forecast, cbu_point: cbu ? cbu.cbu_point : null }];
+    },
+  });
+  dash.calc("cbu_accuracy", {
+    inputs: ["cbu_vs_model"], title: "Точность прогнозов на конец года",
+    description: "Средняя абсолютная ошибка прогнозов ЦБ, модели и прогноза «без изменений», п.п., и число прогнозов, где ЦБ или модель ближе к факту; только годы с известным фактом.",
+    fn: (forecasts) => {
+      const done = forecasts.filter((r) => r.actual != null);
+      const mae = (k) => round(d3.mean(done, (r) => Math.abs(r[k] - r.actual)));
+      const gap = (r) => Math.abs(r.cbu_point - r.actual) - Math.abs(r.model - r.actual);
+      const cbu = done.filter((r) => gap(r) < 0).length, model = done.filter((r) => gap(r) > 0).length;
+      return [{ n: done.length, cbu_closer: cbu, model_closer: model, cbu_closer_pct: Math.round(cbu / done.length * 100),
+        mae_cbu: mae("cbu_point"), mae_model: mae("model"), mae_naive: mae("naive") }];
+    },
+  });
+  const MODEL_ORDER = ["combo", "sarima", "ridge", "seasonal_level", "lightgbm", "naive"];
+  dash.calc("accuracy_table", {
+    inputs: ["accuracy"], title: "RMSE по моделям", description: "RMSE каждой модели на горизонтах 1 и 12 месяцев, п.п.",
+    fn: (accuracy) => MODEL_ORDER.filter((m) => accuracy.some((x) => x.model === m)).map((m) => {
+      const get = (h) => { const r = accuracy.find((x) => x.model === m && x.h === h); return r ? r.rmse : null; };
+      return { model: m, model_name: accuracy.find((x) => x.model === m).model_name, rmse_1: get(1), rmse_12: get(12) };
+    }),
+  });
+  dash.calc("sector", {
+    inputs: ["banks_monthly"], title: "Доля NPL по системе",
+    description: "Доля проблемных кредитов по всем банкам, банкам с гос. долей и другим банкам, %; сумма NPL и кредитов, трлн сум; число банков с портфелем от 500 млрд сум и долей NPL выше 5%.",
+    fn: (banks) => {
+      const rows = banks.filter((r) => r.npl != null && r.loans_npl_base != null);
+      const ratio = (rs) => { const l = d3.sum(rs, (r) => r.loans_npl_base); return l > 0 ? Math.round(d3.sum(rs, (r) => r.npl) / l * 10000) / 100 : null; };
+      return d3.groups(rows, (r) => r.date).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([date, rs]) => {
+        const big = rs.filter((r) => r.loans_npl_base >= 500);
+        return { date, npl_ratio_all: ratio(rs), npl_ratio_state: ratio(rs.filter((r) => r.state_owned === true)), npl_ratio_other: ratio(rs.filter((r) => r.state_owned === false)),
+          npl_trln: Math.round(d3.sum(rs, (r) => r.npl) / 100) / 10, loans_trln: Math.round(d3.sum(rs, (r) => r.loans_npl_base) / 1000),
+          banks_total: big.length, banks_over5: big.filter((r) => r.npl / r.loans_npl_base > 0.05).length };
+      });
+    },
+  });
+  dash.calc("sector_latest", {
+    inputs: ["sector"], title: "Система: последний месяц", description: "Последний месяц ряда по системе и изменение доли NPL за 12 месяцев, п.п.",
+    fn: (sector) => {
+      const last = sector[sector.length - 1];
+      const prev = sector.find((r) => r.date === d3.utcFormat("%Y-%m-%d")(d3.utcMonth.offset(parse(last.date), -12)));
+      return [{ ...last, npl_change_12: prev ? Math.round((last.npl_ratio_all - prev.npl_ratio_all) * 100) / 100 : null }];
+    },
+  });
+  dash.calc("loan_structure", {
+    inputs: ["banks_monthly"], title: "Структура кредитного портфеля",
+    description: "Кредиты банков с государственной долей и других банков в последнем месяце: трлн сум и доля, %.",
+    fn: (banks) => {
+      const rs0 = banks.filter((r) => r.loans_npl_base != null);
+      const last = d3.max(rs0, (r) => r.date);
+      const rs = rs0.filter((r) => r.date === last);
+      const total = d3.sum(rs, (r) => r.loans_npl_base), state = d3.sum(rs.filter((r) => r.state_owned === true), (r) => r.loans_npl_base);
+      return [{ month: last, state_pct: Math.round(state / total * 1000) / 10, other_pct: Math.round((total - state) / total * 1000) / 10,
+        state_trln: Math.round(state / 100) / 10, other_trln: Math.round((total - state) / 100) / 10 }];
+    },
+  });
+  dash.calc("latest_rates", {
+    inputs: ["monthly_rates", "uzonia_daily"], title: "Последние значения ставок",
+    description: "Последний месяц рыночных ставок, последний день UZONIA и их разница с основной ставкой, п.п.",
+    fn: (monthly, uzonia) => {
+      const m = monthly.filter((r) => r.loan_rate != null).sort((a, b) => (a.month < b.month ? -1 : 1)).pop();
+      const u = uzonia.filter((r) => r.uzonia != null).sort((a, b) => (a.date < b.date ? -1 : 1)).pop();
+      return [{ month: m.month, day: u.date, policy_rate: u.policy_rate, uzonia: u.uzonia, uzonia_spread: round(u.uzonia - u.policy_rate),
+        loan_rate: m.loan_rate, loan_spread: round(m.loan_rate - m.policy_rate), deposit_rate: m.deposit_rate, deposit_spread: round(m.deposit_rate - m.policy_rate) }];
+    },
+  });
+  dash.calc("uzonia_passthrough", {
+    inputs: ["uzonia_events"], title: "Передача ставки в UZONIA",
+    description: "Средняя доля изменения основной ставки, дошедшая до UZONIA через 1, 5, 10 и 20 рабочих дней, %.",
+    fn: (events) => [{ d1_pct: Math.round(d3.mean(events, (e) => e.passthrough_d1) * 100), d5_pct: Math.round(d3.mean(events, (e) => e.passthrough_d5) * 100),
+      d10_pct: Math.round(d3.mean(events, (e) => e.passthrough_d10) * 100), d20_pct: Math.round(d3.mean(events, (e) => e.passthrough_d20) * 100), events: events.length }],
+  });
+
+  /* ---------- helpers ---------- */
+  function status(ids) {
+    const ds = ids.map((id) => dash.data(id));
+    if (ds.some((d) => d.status === "loading")) return { state: "loading" };
+    if (ds.some((d) => d.status === "error" || d.status === "missing")) return { state: "error" };
+    if (ds.some((d) => d.status !== "ok")) return { state: "wait" };
+    return { state: "ok", data: ds.map((d) => d.data) };
+  }
+
+  function text(name, ids, value, cls) {
+    dash.draw(name, (el) => {
+      const s = status(ids);
+      if (s.state === "loading") { el.textContent = "—"; return; }
+      el.classList.remove("dash-skeleton");
+      if (s.state !== "ok") { el.textContent = "—"; return; }
+      const v = value(...s.data);
+      el.textContent = v == null ? "—" : v;
+      if (cls) { el.classList.remove("ui-good", "ui-bad"); const c = cls(...s.data); if (c) el.classList.add(c); }
+    });
+  }
+
+  function chartState(el, ids) {
+    const s = status(ids);
+    if (s.state === "loading") { el.classList.add("dash-skeleton"); el.replaceChildren(); return null; }
+    el.classList.remove("dash-skeleton");
+    if (s.state !== "ok") {
+      const p = document.createElement("p");
+      p.className = "ui-fail";
+      p.textContent = s.state === "error" ? "Не удалось загрузить данные для графика." : "—";
+      el.replaceChildren(p);
+      return null;
+    }
+    return s.data;
+  }
+
+  function makeTip(box) {
+    const tip = document.createElement("div");
+    tip.className = "ui-tip";
+    tip.hidden = true;
+    box.appendChild(tip);
+    return {
+      show(title, rows, x, y) {
+        const head = document.createElement("div");
+        head.className = "ui-tip-title";
+        head.textContent = title;
+        const lines = rows.map(([label, value, col, shape]) => {
+          const line = document.createElement("div");
+          line.className = "ui-tip-row";
+          const a = document.createElement("span");
+          if (col) { const sw = document.createElement("i"); sw.className = "ui-sw " + (shape || ""); if (shape === "dot" || shape === "diamond" || shape === "area") sw.style.background = col; else sw.style.borderTopColor = col; a.appendChild(sw); }
+          a.appendChild(document.createTextNode(label));
+          const b = document.createElement("b");
+          b.textContent = value;
+          line.append(a, b);
+          return line;
+        });
+        tip.replaceChildren(head, ...lines);
+        tip.hidden = false;
+        const W = box.clientWidth, w = tip.offsetWidth, h = tip.offsetHeight;
+        let left = x + 14;
+        if (left + w > W) left = x - 14 - w;
+        tip.style.left = Math.max(0, Math.min(left, W - w)) + "px";
+        tip.style.top = Math.max(0, y - h - 8) + "px";
+      },
+      hide() { tip.hidden = true; },
+    };
+  }
+
+  const chartHeight = (w) => Math.round(Math.max(230, Math.min(330, w * 0.55)));
+
+  /* generic line chart: x is a Date or a number */
+  function lineChart(el, cfg) {
+    const w = el.clientWidth;
+    if (!w) return;
+    const h = cfg.height ? cfg.height(w) : chartHeight(w);
+    el.replaceChildren();
+    const svg = d3.select(el).append("svg").attr("width", w).attr("height", h).attr("viewBox", `0 0 ${w} ${h}`)
+      .attr("role", "img").attr("aria-label", cfg.label);
+    const m = { t: 10, r: 12, b: 26, l: 12 };
+    const y = d3.scaleLinear().domain(cfg.y).range([h - m.b, m.t]);
+    const yTicks = cfg.yTicks;
+    const gy = svg.append("g");
+    const ylab = gy.selectAll("text").data(yTicks).join("text").attr("y", (d) => y(d) + 4).text(cfg.yFmt);
+    let lw = 0; ylab.each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
+    m.l = Math.ceil(lw) + 8;
+    ylab.attr("x", m.l - 6).attr("text-anchor", "end");
+    // right margin from end labels
+    const probe = svg.append("text").attr("class", "ui-end");
+    let rw = 0;
+    cfg.series.filter((s) => s.end !== false).forEach((s) => {
+      const p = s.points.filter((q) => q.y != null).pop();
+      if (p) { probe.text((s.endFmt || cfg.yFmt)(p.y)); rw = Math.max(rw, probe.node().getComputedTextLength()); }
+    });
+    probe.remove();
+    m.r = Math.max(12, Math.ceil(rw) + 14);
+    const x = (cfg.time ? d3.scaleUtc() : d3.scaleLinear()).domain(cfg.x).range([m.l, w - m.r]);
+    gy.selectAll("line").data(yTicks).join("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", (d) => y(d)).attr("y2", (d) => y(d))
+      .style("stroke", "var(--cds-chart-grid)");
+    svg.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", h - m.b).attr("y2", h - m.b).style("stroke", "var(--cds-chart-axis)");
+    const xt = cfg.xTicks(w);
+    svg.append("g").selectAll("text").data(xt).join("text").attr("x", (d) => x(d)).attr("y", h - m.b + 17).attr("text-anchor", "middle").text(cfg.xFmt);
+    (cfg.refs || []).forEach((r) => {
+      svg.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y(r.y)).attr("y2", y(r.y))
+        .style("stroke", "var(--cds-chart-reference)").style("stroke-dasharray", "4 4");
+      svg.append("text").attr("x", m.l + 4).attr("y", y(r.y) - 5).text(r.label);
+    });
+    if (cfg.band) {
+      svg.append("path").datum(cfg.band.points)
+        .attr("d", d3.area().x((d) => x(d.x)).y0((d) => y(d.lo)).y1((d) => y(d.hi)))
+        .style("fill", cfg.band.color).style("opacity", 0.16);
+    }
+    cfg.series.forEach((s) => {
+      const pts = s.points.filter((p) => p.y != null);
+      svg.append("path").datum(pts)
+        .attr("d", d3.line().x((d) => x(d.x)).y((d) => y(d.y)).curve(s.step ? d3.curveStepAfter : d3.curveLinear))
+        .style("fill", "none").style("stroke", s.color).style("stroke-width", 2)
+        .style("stroke-linejoin", "round").style("stroke-dasharray", s.dashed ? "6 4" : null);
+      if (s.end !== false && pts.length) {
+        const p = pts[pts.length - 1];
+        svg.append("circle").attr("cx", x(p.x)).attr("cy", y(p.y)).attr("r", 3.5).style("fill", s.color)
+          .style("stroke", "var(--color-panel)").style("stroke-width", 2);
+        svg.append("text").attr("class", "ui-end").attr("x", x(p.x) + 7).attr("y", y(p.y) + 4 + (s.dy || 0)).text((s.endFmt || cfg.yFmt)(p.y));
+      }
+    });
+    if (cfg.extra) cfg.extra(svg, x, y);
+    const tip = makeTip(el);
+    const cross = svg.append("line").attr("y1", m.t).attr("y2", h - m.b).style("stroke", "var(--cds-chart-axis)").attr("visibility", "hidden");
+    const xs = cfg.xs;
+    const near = (px) => {
+      const v = x.invert(px);
+      return xs.reduce((a, b) => (Math.abs(+b - +v) < Math.abs(+a - +v) ? b : a));
+    };
+    const move = (ev) => {
+      const [px, py] = d3.pointer(ev, svg.node());
+      const xv = near(px);
+      cross.attr("x1", x(xv)).attr("x2", x(xv)).attr("visibility", "visible");
+      const t = cfg.tip(xv);
+      tip.show(t.title, t.rows, x(xv), py);
+    };
+    svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", Math.max(0, w - m.l - m.r)).attr("height", h - m.t - m.b)
+      .style("fill", "transparent").style("cursor", "crosshair")
+      .on("pointermove", move).on("pointerdown", move)
+      .on("pointerleave", () => { cross.attr("visibility", "hidden"); tip.hide(); });
+  }
+
+
+  /* ---------------- background: faceted dark shards; one tile and its mirror image repeat without a seam ---------------- */
+  dash.draw("bg", (el) => {
+    const w = Math.max(320, Math.round(el.clientWidth || 0));
+    const H = 900, dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    const half = document.createElement("canvas");
+    half.width = Math.round(w * dpr); half.height = Math.round(H * dpr);
+    const ctx = half.getContext("2d");
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = "#07080a"; ctx.fillRect(0, 0, w, H);
+    let seed = 20261201;
+    const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+    const step = Math.max(95, Math.min(160, w / 10));
+    const pts = [];
+    for (let y = -step; y < H + step; y += step * 0.8) for (let x = -step; x < w + step; x += step) pts.push([x + (rnd() - 0.5) * step * 0.95, y + (rnd() - 0.5) * step * 0.9]);
+    const tri = d3.Delaunay.from(pts).triangles;
+    const L = [-0.45, -0.7, 0.55];
+    for (let i = 0; i < tri.length; i += 3) {
+      const a = pts[tri[i]], b = pts[tri[i + 1]], c = pts[tri[i + 2]];
+      const nx = (rnd() - 0.5) * 1.6, ny = (rnd() - 0.5) * 1.6, nz = 0.6 + rnd() * 0.6;
+      const lum = Math.max(0, (nx * L[0] + ny * L[1] + nz * L[2]) / Math.hypot(nx, ny, nz));
+      const v = Math.round(9 + lum * 30);
+      const g = ctx.createLinearGradient(a[0], a[1], c[0], c[1]);
+      g.addColorStop(0, `rgb(${v + 4},${v + 4},${v + 6})`);
+      g.addColorStop(1, `rgb(${Math.max(6, v - 8)},${Math.max(6, v - 8)},${Math.max(7, v - 7)})`);
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.closePath();
+      ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = `rgba(255,255,255,${0.02 + lum * 0.05})`; ctx.lineWidth = 1; ctx.stroke();
+    }
+    const tile = document.createElement("canvas");
+    tile.width = half.width; tile.height = half.height * 2;
+    const t = tile.getContext("2d");
+    t.drawImage(half, 0, 0);
+    t.save(); t.translate(0, tile.height); t.scale(1, -1); t.drawImage(half, 0, 0); t.restore();
+    el.style.backgroundImage = `url(${tile.toDataURL("image/jpeg", 0.86)})`;
+    el.style.backgroundSize = `${w}px ${H * 2}px`;
+  });
+
+  /* ---------------- small drawings ---------------- */
+  const L0 = (r) => r[0] || {};
+  function pill(name, ids, value, cls) {
+    dash.draw(name, (el) => {
+      const s = status(ids);
+      if (s.state === "loading") { el.textContent = "—"; return; }
+      el.classList.remove("dash-skeleton");
+      const v = s.state === "ok" ? value(...s.data) : null;
+      el.textContent = v == null ? "—" : v;
+      el.className = "gx-pill" + (s.state === "ok" && cls ? " " + (cls(...s.data) || "") : "");
+    });
+  }
+  const tone = (v, upBad = true) => (v == null || Math.abs(v) < 0.05 ? "" : (v > 0) === upBad ? "red" : "green");
+  dash.onData(() => {
+    document.querySelectorAll("[data-skel]").forEach((n) => { if (status(n.dataset.skel.split(" ")).state !== "loading") n.classList.remove("dash-skeleton"); });
+  });
+
+  text("infl-month", ["latest"], (l) => (L0(l).month ? monthNom(L0(l).month) : null));
+  text("k-cpi", ["latest"], (l) => pct(L0(l).cpi_yoy));
+  pill("k-cpi-chg", ["latest"], (l) => (L0(l).cpi_change == null ? null : fs1(L0(l).cpi_change)), (l) => tone(L0(l).cpi_change));
+  text("k-core", ["latest"], (l) => pct(L0(l).core_yoy));
+  pill("k-core-chg", ["latest"], (l) => (L0(l).core_change == null ? null : fs1(L0(l).core_change)), (l) => tone(L0(l).core_change));
+  text("k-rate", ["latest"], (l) => pct(L0(l).policy_rate));
+  text("k-ye-month", ["year_end"], (y) => (L0(y).month ? monthNom(L0(y).month) : null));
+  text("k-ye", ["year_end"], (y) => pct(L0(y).forecast));
+  pill("k-ye-cbu", ["year_end"], (y) => (L0(y).cbu_point == null ? null : "≈" + pct(L0(y).cbu_point)), () => "amber");
+  text("infl-cbu-closer", ["cbu_accuracy"], (a) => String(L0(a).cbu_closer));
+  text("infl-model-closer", ["cbu_accuracy"], (a) => String(L0(a).model_closer));
+  text("infl-n1", ["cbu_accuracy"], (a) => String(L0(a).n));
+  text("infl-n2", ["cbu_accuracy"], (a) => String(L0(a).n));
+  text("infl-mae-cbu", ["cbu_accuracy"], (a) => f2(L0(a).mae_cbu));
+  text("infl-mae-model", ["cbu_accuracy"], (a) => f2(L0(a).mae_model));
+  text("infl-mae-naive", ["cbu_accuracy"], (a) => f2(L0(a).mae_naive));
+
+  text("bank-month", ["sector_latest"], (l) => (L0(l).date ? monthNom(L0(l).date) : null));
+  text("k-npl", ["sector_latest"], (l) => pct(L0(l).npl_ratio_all));
+  pill("k-npl-chg", ["sector_latest"], (l) => (L0(l).npl_change_12 == null ? null : fs1(L0(l).npl_change_12)), (l) => tone(L0(l).npl_change_12));
+  text("k-npl-amt", ["sector_latest"], (l) => (L0(l).npl_trln == null ? null : f1(L0(l).npl_trln)));
+  text("k-loans", ["sector_latest"], (l) => (L0(l).loans_trln == null ? null : f0(L0(l).loans_trln)));
+  pill("k-state-share", ["loan_structure"], (s) => (L0(s).state_pct == null ? null : pct(L0(s).state_pct)), () => "violet");
+  text("k-over5", ["sector_latest"], (l) => (L0(l).banks_over5 == null ? null : String(L0(l).banks_over5)));
+  text("k-banks", ["sector_latest"], (l) => (L0(l).banks_total == null ? null : String(L0(l).banks_total)));
+  text("bank-state-trln", ["loan_structure"], (s) => f1(L0(s).state_trln));
+  text("bank-other-trln", ["loan_structure"], (s) => f1(L0(s).other_trln));
+  text("bank-state-pct", ["loan_structure"], (s) => pct(L0(s).state_pct));
+  text("bank-other-pct", ["loan_structure"], (s) => pct(L0(s).other_pct));
+
+  text("rate-month", ["latest_rates"], (l) => (L0(l).month ? monthNom(L0(l).month) : null));
+  text("k-policy", ["latest_rates"], (l) => pct(L0(l).policy_rate));
+  text("k-policy-day", ["latest_rates"], (l) => (L0(l).day ? dateRu(L0(l).day) : null));
+  text("k-uzonia", ["latest_rates"], (l) => pct(L0(l).uzonia, 2));
+  pill("k-uzonia-spread", ["latest_rates"], (l) => (L0(l).uzonia_spread == null ? null : fs2(L0(l).uzonia_spread)), () => "blue");
+  text("k-loan", ["latest_rates"], (l) => pct(L0(l).loan_rate));
+  pill("k-loan-spread", ["latest_rates"], (l) => (L0(l).loan_spread == null ? null : fs1(L0(l).loan_spread)), () => "amber");
+  text("k-deposit", ["latest_rates"], (l) => pct(L0(l).deposit_rate));
+  pill("k-deposit-spread", ["latest_rates"], (l) => (L0(l).deposit_spread == null ? null : fs1(L0(l).deposit_spread)), () => "green");
+  text("rate-events", ["uzonia_passthrough"], (p) => String(L0(p).events));
+  ["d1", "d5", "d10", "d20"].forEach((k) => text("rate-" + k, ["uzonia_passthrough"], (p) => (L0(p)[k + "_pct"] == null ? null : L0(p)[k + "_pct"] + "%")));
+
+  /* ---------------- shared pieces ---------------- */
+  function fail(el) {
+    const msg = "Не удалось загрузить данные.";
+    if (el.tagName === "UL") { const li = document.createElement("li"); li.className = "ui-fail"; li.textContent = msg; el.replaceChildren(li); return; }
+    if (el.tagName === "TBODY") { const tr = document.createElement("tr"); const td = document.createElement("td"); td.colSpan = 6; td.className = "ui-fail"; td.textContent = msg; tr.appendChild(td); el.replaceChildren(tr); return; }
+    const p = document.createElement("p"); p.className = "ui-fail"; p.textContent = msg; el.replaceChildren(p);
+  }
+  function ready(el, ids, skelEl) {
+    const s = status(ids);
+    const box = skelEl || el;
+    if (s.state === "loading") { box.classList.add("dash-skeleton"); el.replaceChildren(); return null; }
+    box.classList.remove("dash-skeleton");
+    if (s.state !== "ok") { fail(el); return null; }
+    return s.data;
+  }
+  const sinceRange = (dates) => {
+    if (!S.range || !dates.length) return () => true;
+    const start = d3.utcYear.offset(d3.max(dates), -S.range);
+    return (d) => d >= start;
+  };
+  function cell(text, cls) { const td = document.createElement("td"); if (cls) td.className = cls; td.textContent = text; return td; }
+  function who(avaText, avaBg, name, sub) {
+    const td = document.createElement("td");
+    const box = document.createElement("div"); box.className = "gx-who";
+    const ava = document.createElement("span"); ava.className = "gx-ava"; ava.style.background = avaBg; ava.textContent = avaText;
+    const nm = document.createElement("div"); nm.textContent = name;
+    const sm = document.createElement("small"); sm.textContent = sub; nm.appendChild(sm);
+    box.append(ava, nm); td.appendChild(box);
+    return td;
+  }
+  function pillCell(label, cls) { const td = document.createElement("td"); const p = document.createElement("span"); p.className = "gx-pill " + cls; p.textContent = label; td.appendChild(p); return td; }
+
+  /* ---------------- area chart ---------------- */
+  let gradId = 0;
+  function areaChart(el, cfg) {
+    const w = el.clientWidth;
+    if (!w) return;
+    el.replaceChildren();
+    const h = Math.round(Math.max(260, Math.min(330, w * 0.42)));
+    const m = { t: 14, r: 56, b: 28, l: 40 };
+    const svg = d3.select(el).append("svg").attr("width", w).attr("height", h).attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", cfg.label);
+    const vals = cfg.series.flatMap((s) => s.points.filter((p) => p.y != null).flatMap((p) => [p.y, p.lo ?? p.y, p.hi ?? p.y]));
+    const lo = cfg.y0 ?? Math.floor(d3.min(vals) - 0.5), hi = Math.ceil(d3.max(vals) + 0.5);
+    const xs = cfg.xs;
+    const x = d3.scaleUtc().domain(d3.extent(xs)).range([m.l, w - m.r]);
+    const narrow = w < 520;
+    const y = d3.scaleLinear().domain([lo, hi]).nice(narrow ? 4 : 5).range([h - m.b, m.t]);
+    const yt = y.ticks(narrow ? 4 : 5);
+    const defs = svg.append("defs");
+    svg.append("g").selectAll("line").data(yt).join("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", (d) => y(d)).attr("y2", (d) => y(d)).style("stroke", "rgba(255,255,255,0.06)");
+    svg.append("g").selectAll("text").data(yt).join("text").attr("x", m.l - 8).attr("y", (d) => y(d) + 4).attr("text-anchor", "end").text((d) => f0(d) + "%");
+    const years = (xs[xs.length - 1] - xs[0]) / (365.25 * 864e5);
+    const xt = years > 3.5 ? x.ticks(d3.utcYear.every(years > 6 && narrow ? 2 : 1))
+      : x.ticks(d3.utcMonth.every(years > 1.5 ? (narrow ? 6 : 3) : (narrow ? 3 : 2)));
+    svg.append("g").selectAll("text").data(xt.filter((d) => x(d) > m.l + 12 && x(d) < w - m.r - 12)).join("text").attr("x", (d) => x(d)).attr("y", h - 8).attr("text-anchor", "middle")
+      .text((d) => (years > 3.5 ? d.getUTCFullYear() : `${MON_S[d.getUTCMonth()]} ${String(d.getUTCFullYear()).slice(2)}`));
+    if (cfg.ref != null && cfg.ref > y.domain()[0] && cfg.ref < y.domain()[1]) {
+      svg.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y(cfg.ref)).attr("y2", y(cfg.ref)).style("stroke", "rgba(255,255,255,0.3)").style("stroke-dasharray", "4 5");
+      svg.append("text").attr("x", m.l + 6).attr("y", y(cfg.ref) - 6).text(cfg.refLabel);
+    }
+    const ends = [];
+    cfg.series.forEach((s) => {
+      const pts = s.points.filter((p) => p.y != null);
+      if (!pts.length) return;
+      const curve = s.step ? d3.curveStepAfter : d3.curveLinear;
+      const grad = (top, bottom) => {
+        const id = `gx-g${++gradId}`;
+        const g = defs.append("linearGradient").attr("id", id).attr("x1", 0).attr("x2", 0).attr("y1", 0).attr("y2", 1);
+        g.append("stop").attr("offset", "0%").attr("stop-color", s.color).attr("stop-opacity", top);
+        g.append("stop").attr("offset", "100%").attr("stop-color", s.color).attr("stop-opacity", bottom);
+        return `url(#${id})`;
+      };
+      if (s.band) svg.append("path").datum(pts).attr("d", d3.area().x((p) => x(p.x)).y0((p) => y(p.lo)).y1((p) => y(p.hi))).style("fill", grad(0.3, 0.1));
+      if (s.area) svg.append("path").datum(pts).attr("d", d3.area().x((p) => x(p.x)).y0(y(y.domain()[0])).y1((p) => y(p.y)).curve(curve)).style("fill", grad(0.42, 0));
+      svg.append("path").datum(pts).attr("d", d3.line().x((p) => x(p.x)).y((p) => y(p.y)).curve(curve))
+        .style("fill", "none").style("stroke", s.color).style("stroke-width", s.width || 2.2).style("stroke-linejoin", "round")
+        .style("stroke-dasharray", s.dashed ? "6 5" : null).style("filter", s.glow ? "drop-shadow(0 0 6px rgba(96,165,250,0.45))" : null);
+      if (s.dots) {
+        const every = Math.max(1, Math.ceil(pts.length / (narrow ? 7 : 12)));
+        const dp = pts.filter((p, i) => (pts.length - 1 - i) % every === 0);
+        svg.append("g").selectAll("circle").data(dp).join("circle").attr("cx", (p) => x(p.x)).attr("cy", (p) => y(p.y)).attr("r", 3.6)
+          .style("fill", "#fff").style("stroke", s.color).style("stroke-width", 2);
+      }
+      if (s.end !== false) { const p = pts[pts.length - 1]; ends.push({ x: x(p.x) + 8, y: y(p.y) + 4, text: pct(p.y, s.digits ?? 1), color: s.color }); }
+    });
+    ends.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
+    const over = ends.length ? ends[ends.length - 1].y - (h - m.b + 4) : 0;
+    if (over > 0) ends.forEach((e) => { e.y -= over; });
+    svg.append("g").selectAll("text").data(ends).join("text").attr("class", "end").attr("x", (e) => e.x).attr("y", (e) => e.y).style("fill", (e) => e.color).text((e) => e.text);
+    const tip = makeTip(el);
+    const cross = svg.append("line").attr("y1", m.t).attr("y2", h - m.b).style("stroke", "rgba(255,255,255,0.25)").attr("visibility", "hidden");
+    const bis = d3.bisector((d) => d).center;
+    svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", Math.max(0, w - m.l - m.r)).attr("height", h - m.t - m.b).style("fill", "transparent")
+      .on("pointermove pointerdown", (ev) => {
+        const [px, py] = d3.pointer(ev, svg.node());
+        const d = xs[bis(xs, x.invert(px))];
+        cross.attr("x1", x(d)).attr("x2", x(d)).attr("visibility", "visible");
+        const r = cfg.tip(d);
+        if (r) tip.show(r.title, r.rows, x(d), py);
+      })
+      .on("pointerleave", () => { cross.attr("visibility", "hidden"); tip.hide(); });
+  }
+
+  /* ---------------- ring ---------------- */
+  function ring(el, cfg) {
+    const w = el.clientWidth;
+    if (!w) return;
+    el.replaceChildren();
+    const size = Math.min(200, w), r = size / 2;
+    const svg = d3.select(el).append("svg").attr("width", size).attr("height", size).attr("viewBox", `${-r} ${-r} ${size} ${size}`).attr("role", "img").attr("aria-label", cfg.label);
+    svg.append("circle").attr("r", r * 0.825).style("fill", "none").style("stroke", "rgba(255,255,255,0.06)").style("stroke-width", r * 0.21);
+    const arc = d3.arc().innerRadius(r * 0.72).outerRadius(r * 0.93).cornerRadius(8).padAngle(0.03);
+    const pie = d3.pie().sort(null).value((d) => d.value)(cfg.segments.filter((s) => s.value > 0));
+    svg.append("g").selectAll("path").data(pie).join("path").attr("d", arc).style("fill", (d) => d.data.color);
+    svg.append("text").attr("text-anchor", "middle").attr("y", r * 0.08).style("fill", "#fff").style("font", `700 ${Math.round(r * 0.34)}px var(--gx-font)`).style("font-variant-numeric", "tabular-nums").text(cfg.big);
+    svg.append("text").attr("text-anchor", "middle").attr("y", r * 0.32).style("fill", "rgba(255,255,255,0.55)").style("font", "12.5px var(--gx-font)").text(cfg.small);
+  }
+
+  /* ================= INFLATION ================= */
+  dash.draw("infl-chart", (el) => {
+    const data = chartState(el, ["monthly", "forecast"]);
+    if (!data) return;
+    const [monthly, forecast] = data;
+    const all = monthly.filter((r) => r.date >= "2018-01-01" && r.cpi_yoy != null).sort((a, b) => (a.date < b.date ? -1 : 1)).map((r) => ({ ...r, d: parse(r.date) }));
+    const fc = forecast.slice().sort((a, b) => (a.target_month < b.target_month ? -1 : 1)).map((r) => ({ ...r, d: parse(r.target_month) }));
+    const v = S.infl;
+    const last = all[all.length - 1];
+    const keep = sinceRange(all.map((r) => r.d));
+    const rows = all.filter((r) => keep(r.d));
+    const series = [{ color: C.blue, area: true, dots: true, glow: true, points: rows.map((r) => ({ x: r.d, y: r.cpi_yoy })), end: v !== "cpi" }];
+    let xs = rows.map((r) => r.d);
+    if (v === "cpi") {
+      series.push({ color: C.orange, dashed: true, band: true, points: [{ x: last.d, y: last.cpi_yoy, lo: last.cpi_yoy, hi: last.cpi_yoy }].concat(fc.map((r) => ({ x: r.d, y: r.forecast, lo: r.lo80, hi: r.hi80 }))) });
+      xs = xs.concat(fc.map((r) => r.d));
+    } else if (v === "exp") {
+      series.push({ color: C.green, points: rows.map((r) => ({ x: r.d, y: r.exp_households })) }, { color: C.violet, points: rows.map((r) => ({ x: r.d, y: r.exp_business })) });
+    } else {
+      series.push({ color: C.white, step: true, width: 1.8, points: rows.map((r) => ({ x: r.d, y: r.policy_rate })) }, { color: C.amber, points: rows.map((r) => ({ x: r.d, y: r.core_yoy })) });
+    }
+    areaChart(el, {
+      label: "Годовая инфляция в Узбекистане" + (v === "cpi" ? " и прогноз модели на 12 месяцев" : v === "exp" ? " и инфляционные ожидания" : ", базовая инфляция и основная ставка ЦБ"),
+      y0: 0, ref: 5, refLabel: "цель 5%", series, xs,
+      tip: (d) => {
+        const r = all.find((q) => +q.d === +d);
+        if (r) {
+          const out = [["Инфляция", pct(r.cpi_yoy), C.blue]];
+          if (v === "exp") out.push(["Население", pct(r.exp_households), C.green], ["Бизнес", pct(r.exp_business), C.violet]);
+          if (v === "rate") out.push(["Ставка ЦБ", pct(r.policy_rate), C.white], ["Базовая", pct(r.core_yoy), C.amber]);
+          return { title: monthNom(r.date), rows: out };
+        }
+        const f = fc.find((q) => +q.d === +d);
+        return f ? { title: monthNom(f.target_month), rows: [["Прогноз", pct(f.forecast), C.orange, "dashed"], ["Интервал 80%", `${f1(f.lo80)}–${pct(f.hi80)}`]] } : null;
+      },
+    });
+  });
+  dash.draw("infl-ring", (el) => {
+    const data = ready(el, ["cbu_accuracy"]);
+    if (!data) return;
+    const a = L0(data[0]);
+    ring(el, { label: `Прогноз ЦБ на конец года ближе к факту, чем прогноз модели, в ${a.cbu_closer} из ${a.n} случаев`, big: a.cbu_closer_pct + "%", small: "ЦБ ближе к факту",
+      segments: [{ value: a.cbu_closer, color: C.blueDeep }, { value: a.model_closer, color: C.orange }, { value: a.n - a.cbu_closer - a.model_closer, color: C.grey }] });
+  });
+  const YEAR_COL = { 2023: "#6366f1", 2024: "#0ea5e9", 2025: "#f97316" };
+  dash.draw("infl-rows", (tbody) => {
+    const data = ready(tbody, ["cbu_vs_model"], tbody.closest(".gx-table-wrap"));
+    if (!data) return;
+    const rows = data[0].filter((r) => r.actual != null && (S.year === "all" || String(r.target_year) === S.year)).sort((a, b) => (a.meeting_date < b.meeting_date ? 1 : -1));
+    tbody.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement("tr");
+      tr.dataset.key = `${encodeURIComponent(r.meeting_date)},${encodeURIComponent(r.target_year)}`;
+      const gap = Math.abs(r.cbu_point - r.actual) - Math.abs(r.model - r.actual);
+      tr.append(who("’" + String(r.target_year).slice(2), YEAR_COL[r.target_year] || "#52525b", dateRu(r.meeting_date), `прогноз на декабрь ${r.target_year}`),
+        cell(pct(r.cbu_point), "num"), cell(pct(r.model), "num"), cell(pct(r.actual), "num"),
+        gap < 0 ? pillCell("ЦБ", "blue") : gap > 0 ? pillCell("Модель", "amber") : pillCell("Поровну", ""));
+      return tr;
+    }));
+  });
+  const MODEL_COL = { combo: C.blueDeep, sarima: C.violet, ridge: C.amber, seasonal_level: C.green, lightgbm: C.red, naive: C.grey };
+  dash.draw("infl-models", (el) => {
+    const data = ready(el, ["accuracy_table"]);
+    if (!data) return;
+    const rows = data[0];
+    const best = d3.min(rows, (r) => r.rmse_1);
+    el.replaceChildren(...rows.map((r) => {
+      const li = document.createElement("li");
+      const dot = document.createElement("span"); dot.className = "gx-dot"; dot.style.background = MODEL_COL[r.model] || C.grey;
+      const mid = document.createElement("span");
+      const t = document.createElement("span"); t.className = "t"; t.textContent = r.model === "naive" ? "Без изменений" : r.model_name;
+      const s = document.createElement("span"); s.className = "s"; s.textContent = r.rmse_1 === best ? "лучшая на 1 месяц" : `на 12 месяцев: ${f2(r.rmse_12)}`;
+      mid.append(t, s);
+      const v = document.createElement("span"); v.className = "v" + (r.rmse_1 === best ? " good" : ""); v.textContent = f2(r.rmse_1);
+      v.dataset.source = "accuracy_table"; v.dataset.field = "rmse_1"; v.dataset.where = "model=" + encodeURIComponent(r.model);
+      li.append(dot, mid, v);
+      return li;
+    }));
+  });
+
+  /* ================= BANKS ================= */
+  dash.draw("bank-chart", (el) => {
+    const data = chartState(el, ["sector"]);
+    if (!data) return;
+    const all = data[0].map((r) => ({ ...r, d: parse(r.date) }));
+    const keep = sinceRange(all.map((r) => r.d));
+    const rows = all.filter((r) => keep(r.d));
+    const series = [{ color: C.blue, area: true, dots: true, glow: true, points: rows.map((r) => ({ x: r.d, y: r.npl_ratio_all })) }];
+    if (S.bank === "groups") series.push({ color: C.violet, points: rows.map((r) => ({ x: r.d, y: r.npl_ratio_state })) }, { color: C.orange, points: rows.map((r) => ({ x: r.d, y: r.npl_ratio_other })) });
+    areaChart(el, {
+      label: "Доля проблемных кредитов в банковской системе Узбекистана" + (S.bank === "groups" ? " по группам банков" : ""), y0: 0, series, xs: rows.map((r) => r.d),
+      tip: (d) => { const r = all.find((q) => +q.d === +d); return { title: monthNom(r.date), rows: [["Все банки", pct(r.npl_ratio_all), C.blue],
+        ["С гос. долей", pct(r.npl_ratio_state), C.violet], ["Другие", pct(r.npl_ratio_other), C.orange], ["Сумма NPL", f1(r.npl_trln) + " трлн сум"]] }; },
+    });
+  });
+  dash.draw("bank-ring", (el) => {
+    const data = ready(el, ["loan_structure"]);
+    if (!data) return;
+    const s = L0(data[0]);
+    ring(el, { label: `Банки с государственной долей дают ${pct(s.state_pct)} кредитов`, big: pct(s.state_pct, 0), small: "банки с гос. долей",
+      segments: [{ value: s.state_pct, color: C.violet }, { value: s.other_pct, color: C.orange }] });
+  });
+  const level = (v) => (v >= 0.75 ? "high" : v >= 0.5 ? "mid" : "low");
+  const LEVEL = { high: ["Высокий", "red", "#ef4444"], mid: ["Выше медианы", "amber", "#f59e0b"], low: ["Ниже медианы", "green", "#22c55e"] };
+  const AVA = ["#f97316", "#0ea5e9", "#8b5cf6", "#22c55e", "#ef4444", "#eab308", "#14b8a6", "#ec4899"];
+  const initials = (name) => name.replace(/[«»"()]/g, "").split(/[\s-]+/).filter((p) => /[А-ЯЁA-Z]/i.test(p)).slice(0, 2).map((p) => p[0].toUpperCase()).join("");
+  dash.draw("bank-rows", (tbody) => {
+    const data = ready(tbody, ["risk_ranking"], tbody.closest(".gx-table-wrap"));
+    if (!data) return;
+    const ranked = data[0].slice().sort((a, b) => b.risk_score - a.risk_score);
+    tbody.replaceChildren(...ranked.filter((r) => S.level === "all" || level(r.risk_score) === S.level).map((r) => {
+      const i = ranked.indexOf(r);
+      const tr = document.createElement("tr");
+      tr.dataset.key = encodeURIComponent(r.bank_id);
+      const [lab, cls, col] = LEVEL[level(r.risk_score)];
+      const sc = document.createElement("td");
+      const bar = document.createElement("span"); bar.className = "gx-bar";
+      const fill = document.createElement("i"); fill.style.width = Math.round(Math.max(0, Math.min(1, r.risk_score)) * 100) + "%"; fill.style.background = col; bar.appendChild(fill);
+      sc.append(bar, document.createTextNode(f2(r.risk_score)));
+      tr.append(who(initials(r.bank), AVA[i % AVA.length], r.bank, `место ${i + 1} · физлица ${f0(r.retail_share)}%`), sc,
+        cell(f1(r.npl_ratio), "num"), cell(fs1(r.npl_chg_3), "num"), pillCell(lab, cls));
+      return tr;
+    }));
+  });
+  const EVAL_NAMES = { scorecard: "Простая оценка", npl_trend: "Правило «NPL растёт»", logit: "Логистическая регрессия", lightgbm: "LightGBM" };
+  dash.draw("bank-eval", (el) => {
+    const data = ready(el, ["evaluation"]);
+    if (!data) return;
+    const rows = Object.keys(EVAL_NAMES).map((m) => data[0].find((r) => r.protocol === "B" && r.model === m)).filter(Boolean);
+    el.replaceChildren(...rows.map((r) => {
+      const auc = r.within_month_auc;
+      const k = auc >= 0.6 ? ["good", "rgba(34,197,94,0.18)", "✓"] : auc >= 0.5 ? ["mid", "rgba(245,158,11,0.18)", "~"] : ["bad", "rgba(239,68,68,0.18)", "✕"];
+      const li = document.createElement("li");
+      const ava = document.createElement("span"); ava.className = "gx-ava"; ava.style.background = k[1]; ava.textContent = k[2];
+      const mid = document.createElement("span");
+      const t = document.createElement("span"); t.className = "t"; t.textContent = EVAL_NAMES[r.model];
+      const s = document.createElement("span"); s.className = "s"; s.textContent = `событие у ${f0(r.precision_top5 * 100)}% банков из топ-5`;
+      mid.append(t, s);
+      const v = document.createElement("span"); v.className = "v " + k[0]; v.textContent = f2(auc);
+      v.dataset.source = "evaluation"; v.dataset.field = "within_month_auc"; v.dataset.where = `protocol=B&model=${r.model}`;
+      li.append(ava, mid, v);
+      return li;
+    }));
+  });
+
+  /* ================= RATES ================= */
+  dash.draw("rate-chart", (el) => {
+    const data = chartState(el, ["uzonia_daily", "monthly_rates"]);
+    if (!data) return;
+    const [daily, monthly] = data;
+    if (S.rate === "uzonia") {
+      const all = daily.filter((r) => r.uzonia != null).sort((a, b) => (a.date < b.date ? -1 : 1)).map((r) => ({ ...r, d: parse(r.date) }));
+      const keep = sinceRange(all.map((r) => r.d));
+      const rows = all.filter((r) => keep(r.d));
+      areaChart(el, { label: "UZONIA по дням и основная ставка ЦБ", xs: rows.map((r) => r.d), series: [
+        { color: C.blue, area: true, glow: true, width: 1.6, points: rows.map((r) => ({ x: r.d, y: r.uzonia })), digits: 2 },
+        { color: C.white, step: true, width: 1.8, points: rows.map((r) => ({ x: r.d, y: r.policy_rate })) }],
+        tip: (d) => { const r = all.find((q) => +q.d === +d); return { title: dateRu(r.date), rows: [["UZONIA", pct(r.uzonia, 2), C.blue], ["Основная ставка", pct(r.policy_rate), C.white]] }; } });
+      return;
+    }
+    const all = monthly.filter((r) => r.loan_rate != null).sort((a, b) => (a.month < b.month ? -1 : 1)).map((r) => ({ ...r, d: parse(r.month) }));
+    const keep = sinceRange(all.map((r) => r.d));
+    const rows = all.filter((r) => keep(r.d));
+    const loans = S.rate === "loans";
+    const k = loans ? ["loan_rate", "loan_rate_individuals", "loan_rate_legal"] : ["deposit_rate", "deposit_rate_individuals", "deposit_rate_legal"];
+    const c2 = loans ? C.amber : C.green;
+    const n2 = loans ? "Физлицам" : "Физлиц", n3 = loans ? "Юрлицам" : "Юрлиц";
+    areaChart(el, { label: `Ставки по ${loans ? "кредитам" : "депозитам"} в сумах и основная ставка ЦБ по месяцам`, xs: rows.map((r) => r.d), series: [
+      { color: C.blue, area: true, dots: true, glow: true, points: rows.map((r) => ({ x: r.d, y: r[k[0]] })) },
+      { color: c2, width: 1.6, points: rows.map((r) => ({ x: r.d, y: r[k[1]] })) },
+      { color: C.violet, width: 1.6, points: rows.map((r) => ({ x: r.d, y: r[k[2]] })) },
+      { color: C.white, step: true, width: 1.8, points: rows.map((r) => ({ x: r.d, y: r.policy_rate })) }],
+      tip: (d) => { const r = all.find((q) => +q.d === +d); return { title: monthNom(r.month), rows: [["Все", pct(r[k[0]]), C.blue], [n2, pct(r[k[1]]), c2],
+        [n3, pct(r[k[2]]), C.violet], ["Основная ставка", pct(r.policy_rate), C.white]] }; } });
+  });
+  dash.draw("rate-ring", (el) => {
+    const data = ready(el, ["uzonia_passthrough"]);
+    if (!data) return;
+    const p = L0(data[0]);
+    const done = Math.max(0, Math.min(100, p.d20_pct));
+    ring(el, { label: `За 20 рабочих дней до UZONIA доходит в среднем ${p.d20_pct}% изменения ставки ЦБ`, big: p.d20_pct + "%", small: "за 20 рабочих дней",
+      segments: [{ value: done, color: C.blueDeep }, { value: 100 - done, color: "rgba(255,255,255,0.08)" }] });
+  });
+  const DEC = { "повышение": ["▲", "red", "rgba(239,68,68,0.85)"], "снижение": ["▼", "green", "rgba(34,197,94,0.85)"], "без изменений": ["●", "", "rgba(255,255,255,0.14)"] };
+  dash.draw("rate-rows", (tbody) => {
+    const data = ready(tbody, ["decisions"], tbody.closest(".gx-table-wrap"));
+    if (!data) return;
+    const rows = data[0].filter((r) => S.kind === "all" || r.change !== 0).sort((a, b) => (a.meeting_date < b.meeting_date ? 1 : -1));
+    tbody.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement("tr");
+      tr.dataset.key = encodeURIComponent(r.meeting_date);
+      const [sym, cls, bg] = DEC[r.decision] || ["●", "", "rgba(255,255,255,0.14)"];
+      tr.append(who(sym, bg, dateRu(r.meeting_date), r.change ? `${fs1(r.change)} п.п.` : "ставка сохранена"), pillCell(r.decision, cls),
+        cell(pct(r.rate_after), "num"), cell(r.guidance == null ? "—" : sgn(r.guidance), "num" + (r.guidance > 0 ? " up" : r.guidance < 0 ? " down" : "")));
+      return tr;
+    }));
+  });
+  dash.draw("rate-signals", (el) => {
+    const data = ready(el, ["decisions"]);
+    if (!data) return;
+    const rows = data[0].slice().sort((a, b) => (a.meeting_date < b.meeting_date ? 1 : -1)).slice(0, 4);
+    el.replaceChildren(...rows.map((r) => {
+      const li = document.createElement("li");
+      const dot = document.createElement("span"); dot.className = "gx-dot";
+      dot.style.background = r.guidance > 0 ? C.orange : r.guidance < 0 ? C.blue : C.grey;
+      const mid = document.createElement("span");
+      const t = document.createElement("span"); t.className = "t gx-quote";
+      if (typeof r.url === "string" && r.url.startsWith("https://cbu.uz/")) { const a = document.createElement("a"); a.href = r.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = r.evidence || "пресс-релиз"; t.appendChild(a); }
+      else t.textContent = r.evidence || "";
+      const s = document.createElement("span"); s.className = "s"; s.textContent = `${dateRu(r.meeting_date)} · ${r.decision}`;
+      mid.append(t, s);
+      const v = document.createElement("span"); v.className = "v"; v.textContent = r.guidance == null ? "—" : sgn(r.guidance);
+      v.style.color = r.guidance > 0 ? C.orange : r.guidance < 0 ? C.blue : "";
+      v.dataset.source = "decisions"; v.dataset.field = "guidance"; v.dataset.where = "meeting_date=" + encodeURIComponent(r.meeting_date);
+      li.append(dot, mid, v);
+      return li;
+    }));
+  });
+})();
+</script>
