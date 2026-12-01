@@ -3,26 +3,30 @@
 <style>
 #dash-root { --dash-gutter: 0; }
 .gx {
-  --gx-bg: #07080a; --gx-text: #f3f4f6; --gx-muted: rgba(255,255,255,0.62); --gx-faint: rgba(255,255,255,0.42);
+  --gx-bg: #0b1030; --gx-text: #f3f4f6; --gx-muted: rgba(255,255,255,0.62); --gx-faint: rgba(255,255,255,0.42);
   --gx-line: rgba(255,255,255,0.08);
   --gx-accent: #f2552c; --gx-accent-2: #ff7a45;
   --c-blue: #60a5fa; --c-blue-deep: #3b82f6; --c-green: #4ade80; --c-red: #f87171; --c-amber: #fbbf24; --c-violet: #a78bfa; --c-orange: #ff7a45; --c-white: #f3f4f6; --c-grey: rgba(255,255,255,0.35);
   --gx-font: Inter, "SF Pro Display", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
-  position: relative; isolation: isolate; color-scheme: dark; color: var(--gx-text); background: var(--gx-bg);
+  position: relative; isolation: isolate; color-scheme: dark; color: var(--gx-text);
+  background:
+    radial-gradient(ellipse 900px 640px at 0% 0%, rgba(255,90,44,0.50), transparent 68%),
+    radial-gradient(ellipse 860px 680px at 100% 12%, rgba(139,92,246,0.46), transparent 68%),
+    radial-gradient(ellipse 780px 720px at 6% 50%, rgba(6,182,212,0.30), transparent 68%),
+    radial-gradient(ellipse 900px 720px at 98% 74%, rgba(236,72,153,0.26), transparent 68%),
+    radial-gradient(ellipse 1000px 760px at 30% 100%, rgba(37,99,235,0.40), transparent 68%),
+    linear-gradient(165deg, #0b1030 0%, #140c2e 45%, #0a1732 100%);
   font-family: var(--gx-font); font-size: 14px; line-height: 1.45; min-height: 100vh; overflow: hidden;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
-.gx-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; background-color: var(--gx-bg); background-repeat: repeat-y; background-position: top center; }
-.gx-bg::after { content: ""; position: absolute; inset: 0;
-  background: radial-gradient(ellipse 60% 520px at 6% 0%, rgba(242,85,44,0.13), transparent 70%),
-              radial-gradient(ellipse 50% 420px at 96% 8%, rgba(59,130,246,0.07), transparent 70%),
-              linear-gradient(180deg, rgba(7,8,10,0.05), rgba(7,8,10,0.45)); }
+.gx-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; background-repeat: repeat-y; background-position: top center; mix-blend-mode: overlay; opacity: 0.62; }
 .gx-shell { position: relative; max-width: 1440px; margin: 0 auto; padding: 22px max(16px, 2.2vw) 40px; display: grid; gap: 18px; }
 .glass {
   position: relative; border-radius: 18px; border: 1px solid var(--gx-line);
-  background: linear-gradient(180deg, rgba(255,255,255,0.075), rgba(255,255,255,0.025));
-  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
-  box-shadow: 0 18px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.13);
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.035)), rgba(10,12,34,0.40);
+  -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: 0 20px 44px rgba(3,4,20,0.45), inset 0 1px 0 rgba(255,255,255,0.10);
 }
 .gx-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; padding: 12px 14px; border-radius: 16px; }
 .gx-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -50,10 +54,11 @@
 .gx-meta { font-size: 13px; color: var(--gx-faint); }
 .gx-meta b { color: var(--gx-muted); font-weight: 550; }
 .gx-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.gx-kpi { padding: 18px 20px; display: grid; gap: 10px; align-content: start; transition: transform .25s ease, border-color .25s ease; }
+.gx-kpi { padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; transition: transform .25s ease, border-color .25s ease; }
 .gx-kpi:hover, .gx-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.14); }
 .gx-kpi-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.gx-kpi-label { font-size: 13px; color: var(--gx-muted); }
+.gx-kpi-label { font-size: 13px; color: var(--gx-muted); min-width: 0; }
+.gx-kpi-foot .gx-pill { white-space: normal; }
 .gx-ico { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; flex: none; }
 .gx-ico svg { width: 17px; height: 17px; }
 .gx-ico.green { background: rgba(34,197,94,0.14); color: var(--c-green); }
@@ -108,7 +113,7 @@
 .gx-chip.is-on { background: rgba(34,197,94,0.15); border-color: rgba(34,197,94,0.35); color: var(--c-green); }
 .gx-table-wrap { overflow: auto; max-height: 470px; margin: 0 -4px; min-height: 120px; }
 .gx-table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
-.gx-table th { position: sticky; top: 0; z-index: 1; background: #15161a; text-align: left; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gx-faint); padding: 8px 10px; border-bottom: 1px solid var(--gx-line); white-space: nowrap; }
+.gx-table th { position: sticky; top: 0; z-index: 1; background: rgba(18,20,46,0.96); text-align: left; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gx-faint); padding: 8px 10px; border-bottom: 1px solid var(--gx-line); white-space: nowrap; }
 .gx-table td { padding: 10px 10px; border-bottom: 1px solid var(--gx-line); white-space: nowrap; color: var(--gx-muted); }
 .gx-table tr:last-child td { border-bottom: 0; }
 .gx-table td.num, .gx-table th.num { text-align: right; }
@@ -126,7 +131,7 @@
 .gx-foot details[open] { flex-basis: 100%; }
 .gx-foot ul { margin: 10px 0 0; padding-left: 1.1em; display: grid; gap: 4px; max-width: 110ch; }
 .ui-tip { position: absolute; z-index: 5; pointer-events: none; width: max-content; max-width: min(300px, 90%); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.5; font-variant-numeric: tabular-nums;
-  color: var(--gx-text); background: rgba(16,17,20,0.9); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 12px 30px rgba(0,0,0,0.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  color: var(--gx-text); background: rgba(16,18,44,0.92); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 30px rgba(0,0,0,0.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .ui-tip-title { font-weight: 650; margin-bottom: 4px; }
 .ui-tip-row { display: flex; justify-content: space-between; gap: 18px; }
 .ui-tip-row span:first-child { display: inline-flex; align-items: center; gap: 6px; color: var(--gx-muted); }
@@ -285,7 +290,7 @@
         <div class="glass gx-kpi" id="k-over5">
           <div class="gx-kpi-top"><span class="gx-kpi-label">Банков с NPL выше 5%</span><span class="gx-ico violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16 14.6c2.9 0 5 1.9 5 4.9"/></svg></span></div>
           <div class="gx-kpi-value dash-skeleton" data-skel="sector_latest"><span data-draw="k-over5" data-source="sector_latest" data-field="banks_over5" data-row="0">—</span><small>из <span data-draw="k-banks" data-source="sector_latest" data-field="banks_total" data-row="0">—</span></small></div>
-          <div class="gx-kpi-foot"><span class="gx-pill">портфель от 500 млрд сум</span></div>
+          <div class="gx-kpi-foot"><span class="gx-pill">портфель</span><span>от 500 млрд сум</span></div>
         </div>
       </div>
       <div class="gx-row">
@@ -734,7 +739,7 @@
   }
 
 
-  /* ---------------- background: faceted dark shards; one tile and its mirror image repeat without a seam ---------------- */
+  /* ---------------- background: faceted shards in grey, laid over the colour glows with an overlay blend; one tile and its mirror image repeat without a seam ---------------- */
   dash.draw("bg", (el) => {
     const w = Math.max(320, Math.round(el.clientWidth || 0));
     const H = 900, dpr = Math.min(1.5, window.devicePixelRatio || 1);
@@ -743,7 +748,7 @@
     const ctx = half.getContext("2d");
     if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = "#07080a"; ctx.fillRect(0, 0, w, H);
+    ctx.fillStyle = "rgb(128,128,128)"; ctx.fillRect(0, 0, w, H);
     let seed = 20261201;
     const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
     const step = Math.max(95, Math.min(160, w / 10));
@@ -755,13 +760,13 @@
       const a = pts[tri[i]], b = pts[tri[i + 1]], c = pts[tri[i + 2]];
       const nx = (rnd() - 0.5) * 1.6, ny = (rnd() - 0.5) * 1.6, nz = 0.6 + rnd() * 0.6;
       const lum = Math.max(0, (nx * L[0] + ny * L[1] + nz * L[2]) / Math.hypot(nx, ny, nz));
-      const v = Math.round(9 + lum * 30);
+      const v = Math.round(92 + lum * 86);
       const g = ctx.createLinearGradient(a[0], a[1], c[0], c[1]);
-      g.addColorStop(0, `rgb(${v + 4},${v + 4},${v + 6})`);
-      g.addColorStop(1, `rgb(${Math.max(6, v - 8)},${Math.max(6, v - 8)},${Math.max(7, v - 7)})`);
+      g.addColorStop(0, `rgb(${v + 10},${v + 10},${v + 10})`);
+      g.addColorStop(1, `rgb(${v - 16},${v - 16},${v - 16})`);
       ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.closePath();
       ctx.fillStyle = g; ctx.fill();
-      ctx.strokeStyle = `rgba(255,255,255,${0.02 + lum * 0.05})`; ctx.lineWidth = 1; ctx.stroke();
+      ctx.strokeStyle = `rgba(255,255,255,${0.10 + lum * 0.18})`; ctx.lineWidth = 1; ctx.stroke();
     }
     const tile = document.createElement("canvas");
     tile.width = half.width; tile.height = half.height * 2;
