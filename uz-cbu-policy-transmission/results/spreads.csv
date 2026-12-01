@@ -1,0 +1,4 @@
+series,series_name,mean_spread,min_spread,max_spread,share_within_1pp
+loan_rate,"Кредиты, все",8.101,3.802,10.087,
+deposit_rate,"Депозиты, все",3.654,-0.043,6.315,
+uzonia,UZONIA (дневные данные),-0.422,-3.5,2.291,0.894

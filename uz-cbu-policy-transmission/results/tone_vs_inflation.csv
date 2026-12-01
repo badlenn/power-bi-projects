@@ -1,0 +1,9 @@
+,value
+corr_tone_cpi,-0.141
+corr_tone_core,-0.223
+corr_tone_expectations,-0.042
+tone_before_next_cut,0.656
+tone_before_next_hold,0.544
+tone_before_next_hike,0.75
+n_before_cut,6.0
+n_before_hike,2.0
