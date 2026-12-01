@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+uz-bank-early-warning/data/raw/npl/
+uz-bank-early-warning/data/raw/main/
+uz-bank-early-warning/data/raw/ld/

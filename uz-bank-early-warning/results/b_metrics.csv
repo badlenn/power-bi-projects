@@ -1,0 +1,5 @@
+model,n,events,base_rate,within_month_auc,roc_auc,avg_precision,precision_top5,recall_top5,n_train
+npl_trend,294,39,0.133,0.629,0.625,0.191,0.182,0.256,626
+scorecard,294,39,0.133,0.765,0.742,0.528,0.364,0.513,626
+logit,294,39,0.133,0.425,0.447,0.117,0.055,0.077,626
+lightgbm,294,39,0.133,0.19,0.201,0.083,0.0,0.0,626
