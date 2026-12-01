@@ -1,163 +1,199 @@
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
-__CSS__
 <style>
-.ui-warn { margin: 0; max-width: 78ch; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); border-left: 2px solid var(--color-border-line); padding-left: var(--cds-pad-sm); line-height: 1.5; }
-.ui-rank td.ui-name { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
-.ui-rank tr.ui-top td { background: var(--color-panel); }
-.ui-rank td.ui-scorecell { min-width: 150px; }
-.ui-score { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
-.ui-score-bar { flex: 1; max-width: 110px; height: 6px; border-radius: 3px; background: var(--cds-chart-grid); overflow: hidden; }
-.ui-score-fill { height: 100%; border-radius: 3px; }
-.ui-heat { border-collapse: separate; border-spacing: 2px; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
-.ui-heat th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: 4px 6px; text-align: center; white-space: nowrap; }
+.ui { display: grid; gap: 28px; color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: 15px; line-height: 1.5; }
+.ui-top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 24px; padding-bottom: 18px; border-bottom: 1px solid var(--color-border-line); }
+.ui-title { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(26px, 1.6vw + 16px, 36px); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+.ui-meta { font-size: 14px; color: var(--color-fg-muted); }
+.ui-meta b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.ui-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px; }
+.ui-card { display: grid; align-content: start; gap: 6px; min-width: 0; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 20px 22px; }
+.ui-card-label { font-size: 14px; color: var(--color-fg-muted); }
+.ui-card-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(32px, 1.2vw + 24px, 42px); line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ui-card-value small { font-family: var(--font-anthropic-sans); font-size: 15px; color: var(--color-fg-muted); margin-left: 6px; }
+.ui-card-sub { font-size: 14px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.ui-good { color: var(--color-ok); }
+.ui-bad { color: var(--color-bad); }
+.ui-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (min-width: 1040px) {
+  .ui-row.ui-split { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .ui-row.ui-half { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ui-row.ui-split > #bank { position: sticky; top: 12px; }
+}
+.ui-panel { display: grid; align-content: start; gap: 14px; min-width: 0; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 22px 24px; }
+.ui-panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; }
+.ui-h2 { margin: 0; font-size: 19px; font-weight: var(--cds-font-weight-medium); line-height: 1.3; text-wrap: balance; }
+.ui-unit { font-size: 14px; color: var(--color-fg-muted); }
+.ui-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--color-fg-muted); }
+.ui-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.ui-sw { display: inline-block; width: 16px; height: 0; border-top: 2.5px solid var(--color-fg); flex: none; }
+.ui-sw.dashed { border-top-style: dashed; }
+.ui-chart { position: relative; width: 100%; min-width: 0; min-height: 280px; touch-action: pan-y; }
+.ui-chart svg { display: block; overflow: visible; }
+.ui-chart svg text { fill: var(--cds-text-secondary); font-family: var(--font-anthropic-sans); font-size: 13px; font-variant-numeric: tabular-nums; }
+.ui-chart svg text.ui-end { fill: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.ui-chart svg text.ui-label { fill: var(--color-fg); font-size: 14px; }
+.ui-tip { position: absolute; z-index: 3; pointer-events: none; width: max-content; max-width: min(300px, 90%); background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 10px 12px; font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.ui-tip-title { font-weight: var(--cds-font-weight-medium); margin-bottom: 4px; }
+.ui-tip-row { display: flex; justify-content: space-between; gap: 18px; }
+.ui-tip-row span:first-child { display: inline-flex; align-items: center; gap: 6px; color: var(--cds-text-secondary); }
+.ui-fail { margin: 0; padding: 16px 0; color: var(--color-fg-muted); font-size: 14px; }
+.ui-controls { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--color-fg-muted); }
+.ui-table-wrap { overflow-x: auto; }
+.ui-table { width: 100%; border-collapse: collapse; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.ui-table th, .ui-table td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--color-border-line); text-align: right; white-space: nowrap; }
+.ui-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); font-size: 13px; vertical-align: bottom; white-space: normal; }
+.ui-table th:first-child, .ui-table td:first-child { text-align: left; }
+.ui-table td:nth-child(2), .ui-table th:nth-child(2) { text-align: left; }
+.ui-table td:nth-child(2) { font-weight: var(--cds-font-weight-medium); white-space: normal; min-width: 140px; }
+@media (max-width: 560px) { .ui-table th:nth-child(n+5), .ui-table td:nth-child(n+5) { display: none; } .ui-score-bar { width: 56px; } }
+.ui-table td.ui-pos { color: var(--color-fg-muted); width: 2.2em; padding-right: 8px; font-weight: 400; }
+.ui-table tr.ui-lead td { background: color-mix(in srgb, var(--color-fg) 4%, transparent); }
+.ui-score { display: flex; align-items: center; gap: 10px; justify-content: flex-end; }
+.ui-score-bar { width: 90px; height: 7px; border-radius: 4px; background: var(--cds-chart-grid); overflow: hidden; flex: none; }
+.ui-score-fill { height: 100%; border-radius: 4px; }
+.ui-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); gap: 12px; }
+.ui-stat { display: grid; gap: 2px; }
+.ui-stat span { font-size: 13px; color: var(--color-fg-muted); }
+.ui-stat b { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ui-heat { border-collapse: separate; border-spacing: 3px; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ui-heat th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: 13px; padding: 4px 6px; text-align: center; white-space: nowrap; }
 .ui-heat th:first-child { text-align: left; }
-.ui-heat td { padding: 6px; text-align: center; border-radius: 3px; min-width: 52px; }
-.ui-heat td:first-child { text-align: left; color: var(--color-fg); background: none; white-space: normal; min-width: 160px; }
-.ui-heat-key { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.ui-heat-key span { display: inline-flex; align-items: center; gap: 6px; }
-.ui-heat-key i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; }
-.ui-stats { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-lg); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.ui-stats b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+.ui-heat td { padding: 8px 6px; text-align: center; border-radius: 4px; min-width: 54px; }
+.ui-heat td:first-child { text-align: left; background: none; white-space: normal; min-width: 170px; }
+.ui-heat-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--color-fg-muted); }
+.ui-heat-key span { display: inline-flex; align-items: center; gap: 7px; }
+.ui-heat-key i { display: inline-block; width: 16px; height: 11px; border-radius: 2px; }
+.ui-foot { display: grid; gap: 10px; padding-top: 18px; border-top: 1px solid var(--color-border-line); font-size: 14px; color: var(--color-fg-muted); }
+.ui-details summary { cursor: pointer; width: fit-content; }
+.ui-details[open] summary { margin-bottom: 12px; }
+.ui-method { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; line-height: 1.55; }
+.ui-method h4 { margin: 0 0 6px; color: var(--color-fg); font-size: 14px; font-weight: var(--cds-font-weight-medium); }
+.ui-method ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
 </style>
 
 <div class="ui">
-  <header class="ui-head" id="overview">
-    <h1 class="ui-title">Раннее предупреждение о росте проблемных кредитов в банках Узбекистана</h1>
-    <p class="ui-lede">В <span data-draw="lede-month">—</span> доля проблемных кредитов (NPL) в банковской системе составила <b data-draw="lede-npl" data-source="sector_latest" data-field="npl_ratio_all" data-row="0">—</b>, изменение за год <b data-draw="lede-chg" data-source="sector_latest" data-field="npl_change_12" data-row="0">—</b>&nbsp;п.п. Наибольшая оценка риска роста NPL в ближайшие 12 месяцев: <b data-draw="lede-b1" data-source="risk_ranking" data-field="bank" data-row="0">—</b>, <b data-draw="lede-b2" data-source="risk_ranking" data-field="bank" data-row="1">—</b> и <b data-draw="lede-b3" data-source="risk_ranking" data-field="bank" data-row="2">—</b>.</p>
-    <p class="ui-warn">Учебно-исследовательская модель на публичных данных ЦБ. Оценка показывает, насколько вероятнее рост доли NPL у банка по сравнению с другими банками. Это не оценка надёжности банка, не кредитный рейтинг и не риск для вкладчиков.</p>
+  <header class="ui-top-bar" id="overview">
+    <h1 class="ui-title">Проблемные кредиты банков Узбекистана</h1>
+    <div class="ui-meta">Данные ЦБ Республики Узбекистан · <b data-draw="meta-month">—</b></div>
   </header>
 
   <div class="ui-kpis" id="kpis">
     <div class="ui-card" id="kpi-npl">
-      <span class="ui-card-label">Доля NPL по системе · <span data-draw="kpi-month">—</span></span>
+      <span class="ui-card-label">Доля NPL в системе</span>
       <span class="ui-card-value dash-skeleton" data-draw="kpi-npl" data-source="sector_latest" data-field="npl_ratio_all" data-row="0">—</span>
-      <span class="ui-card-sub"><span data-draw="kpi-npl-chg" data-source="sector_latest" data-field="npl_change_12" data-row="0">—</span> п.п. за 12 месяцев</span>
+      <span class="ui-card-sub"><span data-draw="kpi-npl-chg" data-source="sector_latest" data-field="npl_change_12" data-row="0">—</span> п.п. за год</span>
     </div>
     <div class="ui-card" id="kpi-amount">
       <span class="ui-card-label">Проблемные кредиты</span>
-      <span class="ui-card-value dash-skeleton" data-draw="kpi-amount" data-source="sector_latest" data-field="npl_trln" data-row="0">—</span>
-      <span class="ui-card-sub">трлн сум из <span data-draw="kpi-loans" data-source="sector_latest" data-field="loans_trln" data-row="0">—</span> трлн кредитного портфеля</span>
+      <span class="ui-card-value dash-skeleton"><span data-draw="kpi-amount" data-source="sector_latest" data-field="npl_trln" data-row="0">—</span><small>трлн сум</small></span>
+    </div>
+    <div class="ui-card" id="kpi-loans">
+      <span class="ui-card-label">Кредитный портфель</span>
+      <span class="ui-card-value dash-skeleton"><span data-draw="kpi-loans" data-source="sector_latest" data-field="loans_trln" data-row="0">—</span><small>трлн сум</small></span>
     </div>
     <div class="ui-card" id="kpi-over5">
       <span class="ui-card-label">Банков с долей NPL выше 5%</span>
-      <span class="ui-card-value dash-skeleton"><span data-draw="kpi-over5" data-source="sector_latest" data-field="banks_over5" data-row="0">—</span> из <span data-draw="kpi-banks" data-source="sector_latest" data-field="banks_total" data-row="0">—</span></span>
-      <span class="ui-card-sub">банки с портфелем от 500 млрд сум</span>
-    </div>
-    <div class="ui-card" id="kpi-signal">
-      <span class="ui-card-label">Точность сигнала на проверке 2025 г.</span>
-      <span class="ui-card-value dash-skeleton" data-draw="kpi-prec" data-source="signal_2025" data-field="precision_top5_pct" data-row="0">—</span>
-      <span class="ui-card-sub">событий среди 5 банков с наибольшей оценкой; в среднем <span data-draw="kpi-base" data-source="signal_2025" data-field="base_rate_pct" data-row="0">—</span></span>
+      <span class="ui-card-value dash-skeleton"><span data-draw="kpi-over5" data-source="sector_latest" data-field="banks_over5" data-row="0">—</span><small>из <span data-draw="kpi-banks" data-source="sector_latest" data-field="banks_total" data-row="0">—</span></small></span>
     </div>
   </div>
 
-  <section class="ui-section" id="system">
-    <h2 class="ui-h2">Доля проблемных кредитов в системе</h2>
-    <div class="ui-panel" id="system-panel">
-      <div class="ui-panel-head">
-        <h3 class="ui-h3">Доля NPL в кредитном портфеле, %</h3>
-        <div class="ui-legend">
-          <span><i class="ui-sw"></i>Все банки</span>
-          <span><i class="ui-sw" data-swatch="0"></i>Банки с гос. долей</span>
-          <span><i class="ui-sw" data-swatch="1"></i>Другие банки</span>
-        </div>
+  <section class="ui-panel" id="system">
+    <div class="ui-panel-head">
+      <h2 class="ui-h2">Доля проблемных кредитов, %</h2>
+      <div class="ui-legend">
+        <span><i class="ui-sw"></i>Все банки</span>
+        <span><i class="ui-sw" data-swatch="0"></i>Банки с гос. долей</span>
+        <span><i class="ui-sw" data-swatch="1"></i>Другие банки</span>
       </div>
-      <div class="ui-chart dash-skeleton" id="system-chart" data-draw="system-chart" data-source="sector"></div>
-      <p class="ui-note">Ежемесячные отчёты ЦБ о проблемных кредитах коммерческих банков; группы банков как в отчётах ЦБ.</p>
     </div>
+    <div class="ui-chart dash-skeleton" id="system-chart" data-draw="system-chart" data-source="sector"></div>
   </section>
 
-  <section class="ui-section" id="ranking">
-    <h2 class="ui-h2">Оценка риска роста NPL в ближайшие 12 месяцев</h2>
-    <div class="ui-panel" id="ranking-panel">
+  <div class="ui-row ui-split">
+    <section class="ui-panel" id="ranking">
       <div class="ui-panel-head">
-        <h3 class="ui-h3">Банки по оценке риска, последний месяц</h3>
-        <span class="ui-note">Выделены 5 банков с наибольшей оценкой</span>
+        <h2 class="ui-h2">Риск роста NPL в ближайшие 12 месяцев</h2>
       </div>
       <div class="ui-table-wrap">
-        <table class="ui-table ui-rank" data-source="risk_ranking" data-row-key="bank_id">
+        <table class="ui-table" data-source="risk_ranking" data-row-key="bank_id">
           <thead><tr>
+            <th></th>
             <th data-field="bank">Банк</th>
-            <th data-field="risk_score">Оценка риска, 0–1</th>
-            <th data-field="npl_ratio">Доля NPL, %</th>
-            <th data-field="npl_chg_3">NPL за 3 мес., п.п.</th>
-            <th data-field="retail_share">Доля кредитов физлицам, %</th>
-            <th data-field="loans_npl_base">Кредиты, млрд сум</th>
+            <th data-field="risk_score">Оценка риска</th>
+            <th data-field="npl_ratio">NPL, %</th>
+            <th data-field="npl_chg_3">За 3 мес., п.п.</th>
+            <th data-field="retail_share">Физлица, %</th>
           </tr></thead>
           <tbody data-draw="rank-rows"></tbody>
         </table>
       </div>
-      <p class="ui-note">Оценка — средний перцентиль двух признаков среди банков в том же месяце: доли кредитов физлицам и изменения доли NPL за 3 месяца. Эти признаки были устойчивы в 2023 и 2024 годах.</p>
-    </div>
-  </section>
+    </section>
 
-  <section class="ui-section" id="bank">
-    <h2 class="ui-h2">Банк в динамике</h2>
-    <div class="ui-panel" id="bank-panel">
+    <section class="ui-panel" id="bank">
       <div class="ui-panel-head">
-        <label class="ui-controls" for="bank-select">Банк
+        <h2 class="ui-h2">Банк</h2>
+        <label class="ui-controls" for="bank-select">
           <select class="dash-select" id="bank-select" data-draw="bank-select" aria-label="Банк" data-source="risk_ranking"></select>
         </label>
-        <div class="ui-legend">
-          <span><i class="ui-sw" data-swatch="0"></i>Выбранный банк</span>
-          <span><i class="ui-sw dashed" data-swatch="muted"></i>Вся система</span>
-        </div>
       </div>
       <div class="ui-stats" data-draw="bank-stats" data-source="risk_ranking"></div>
+      <div class="ui-legend">
+        <span><i class="ui-sw" data-swatch="0"></i>Доля NPL банка</span>
+        <span><i class="ui-sw dashed" data-swatch="muted"></i>Вся система</span>
+      </div>
       <div class="ui-chart dash-skeleton" id="bank-chart" data-draw="bank-chart" data-source="banks_monthly sector"></div>
-      <p class="ui-note">Доля NPL, %. Названия банков сведены к текущим: переименования сопоставлены по непрерывности активов, кредитов и капитала.</p>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section class="ui-section" id="trust">
-    <h2 class="ui-h2">Насколько можно доверять сигналу</h2>
-    <div class="ui-grid2">
-      <div class="ui-panel" id="eval-panel">
-        <h3 class="ui-h3">Проверка на 2025 годе: AUC внутри месяца</h3>
-        <div class="ui-chart dash-skeleton" id="eval-chart" data-draw="eval-chart" data-source="evaluation"></div>
-        <p class="ui-note">0,5 — уровень случайного угадывания. Обучение с 2022 года, признаки отобраны на 2023–2024 гг., 2025 год при отборе не использовался. Первая версия на всей истории дала ROC AUC <b data-draw="eval-a-logit" data-source="evaluation" data-field="roc_auc" data-where="protocol=A&amp;scope=all&amp;model=logit">—</b> у логистической регрессии и <b data-draw="eval-a-lgbm" data-source="evaluation" data-field="roc_auc" data-where="protocol=A&amp;scope=all&amp;model=lightgbm">—</b> у LightGBM на 2023–2025 гг.</p>
+  <div class="ui-row ui-half">
+    <section class="ui-panel" id="evaluation">
+      <div class="ui-panel-head">
+        <h2 class="ui-h2">Проверка модели на 2025 году</h2>
+        <span class="ui-unit">AUC внутри месяца</span>
       </div>
-      <div class="ui-panel" id="stability-panel">
-        <h3 class="ui-h3">Сигналы меняют знак от года к году</h3>
+      <div class="ui-chart dash-skeleton" id="eval-chart" data-draw="eval-chart" data-source="evaluation"></div>
+    </section>
+
+    <section class="ui-panel" id="stability">
+      <div class="ui-panel-head">
+        <h2 class="ui-h2">Устойчивость сигналов по годам</h2>
         <div class="ui-heat-key" data-draw="heat-key"></div>
-        <div class="ui-table-wrap dash-skeleton" id="stability-heat" data-draw="stability-heat" data-source="signal_stability"></div>
-        <p class="ui-note">AUC внутри месяца для каждого признака по годам прогноза. Выше 0,5: признак указывает на будущий рост NPL, ниже 0,5: на обратное.</p>
       </div>
-    </div>
-  </section>
+      <div class="ui-table-wrap dash-skeleton" id="stability-heat" data-draw="stability-heat" data-source="signal_stability"></div>
+    </section>
+  </div>
 
-  <details class="ui-details" id="method">
-    <summary>Данные, методика и ограничения</summary>
-    <div class="ui-method">
-      <div>
-        <h4>Данные</h4>
-        <ul>
-          <li>Ежемесячные отчёты ЦБ по каждому банку: проблемные кредиты, основные показатели, кредиты и депозиты физлиц и юрлиц.</li>
-          <li>Суммы по банкам совпадают с итоговыми строками отчётов ЦБ.</li>
-          <li>Названия банков сведены к единым идентификаторам с учётом переименований.</li>
-        </ul>
+  <footer class="ui-foot">
+    <span>Оценка риска показывает вероятность роста доли NPL банка относительно других банков и не является оценкой надёжности банка.</span>
+    <details class="ui-details" id="method">
+      <summary>Методика</summary>
+      <div class="ui-method">
+        <div>
+          <h4>Данные</h4>
+          <ul>
+            <li>Ежемесячные отчёты ЦБ по каждому банку, раздел «Банковская статистика».</li>
+            <li>Названия банков приведены к текущим с учётом переименований.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Оценка риска</h4>
+          <ul>
+            <li>Цель: рост доли NPL на 2 п.п. и больше за 12 месяцев.</li>
+            <li>Признаки: доля кредитов физлицам и изменение доли NPL за 3 месяца.</li>
+            <li>Банки с кредитным портфелем от 500 млрд сум.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Проверка</h4>
+          <ul>
+            <li>Обучение с 2022 года, отбор признаков на 2023–2024 годах, проверка на 2025 годе.</li>
+            <li>Сравнение с логистической регрессией и LightGBM.</li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4>Что предсказывается</h4>
-        <ul>
-          <li>Событие: рост доли NPL банка на 2 п.п. и больше через 12 месяцев.</li>
-          <li>В выборке банки с кредитным портфелем от 500 млрд сум.</li>
-          <li>Проверка только во времени: модель для года обучается на наблюдениях, исход которых был известен к его началу.</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Ограничения</h4>
-        <ul>
-          <li>Вторая версия модели составлена после неудачи первой; настоящая проверка будет на данных 2026–2027 гг.</li>
-          <li>Нет разбивки кредитов банков по валютам и отраслям, поэтому стресс-тест на уровне банков невозможен.</li>
-          <li>Списания и продажа проблемных кредитов снижают долю NPL.</li>
-          <li>В отчётах ЦБ встречаются резкие скачки доли NPL у отдельных банков; данные оставлены как есть.</li>
-        </ul>
-      </div>
-    </div>
-  </details>
-
-  <p class="ui-foot">Источник: Центральный банк Республики Узбекистан, cbu.uz, раздел «Банковская статистика». Последний месяц данных: <span data-draw="foot-month">—</span>.</p>
+    </details>
+  </footer>
 </div>
 
 <script>
@@ -166,21 +202,12 @@ __CSS__
   const f0 = ru.format(",.0f"), f1 = ru.format(".1f"), f2 = ru.format(".2f");
   const fs1 = (v) => (Math.abs(v) < 0.05 ? "0,0" : ru.format("+.1f")(v));
   const pct = (v) => (v == null ? "—" : f1(v) + "%");
-  const MON = ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
   const MON_NOM = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"];
-  const MON_PREP = ["январе", "феврале", "марте", "апреле", "мае", "июне", "июле", "августе", "сентябре", "октябре", "ноябре", "декабре"];
   const parse = d3.utcParse("%Y-%m-%d");
   const monthNom = (s) => { const d = parse(s); return `${MON_NOM[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
-  const monthPrep = (s) => { const d = parse(s); return `${MON_PREP[d.getUTCMonth()]} ${d.getUTCFullYear()} г.`; };
-  const monthShort = (d) => `${MON[d.getUTCMonth()]} ${String(d.getUTCFullYear()).slice(2)}`;
   const color = (k) => (k === "muted" ? "var(--cds-chart-muted)" : dash.colors[+k % dash.colors.length]);
-  const MIN_LOANS = 500; // bn sum; the model sample, as in the analysis
 
-  document.querySelectorAll("[data-swatch]").forEach((s) => {
-    const k = s.dataset.swatch;
-    if (s.classList.contains("dot") || s.classList.contains("diamond") || s.classList.contains("area")) s.style.background = color(k);
-    else s.style.borderTopColor = color(k);
-  });
+  document.querySelectorAll("[data-swatch]").forEach((s) => { s.style.borderTopColor = color(s.dataset.swatch); });
 
   /* ---------- calculations ---------- */
   dash.calc("sector", {
@@ -198,7 +225,7 @@ __CSS__
           npl_ratio_state: ratio(rs.filter((r) => r.state_owned === true)),
           npl_ratio_other: ratio(rs.filter((r) => r.state_owned === false)),
           npl_trln: Math.round(d3.sum(rs, (r) => r.npl) / 100) / 10,
-          loans_trln: Math.round(d3.sum(rs, (r) => r.loans_npl_base) / 100) / 10,
+          loans_trln: Math.round(d3.sum(rs, (r) => r.loans_npl_base) / 1000),
           banks_total: big.length,
           banks_over5: big.filter((r) => r.npl / r.loans_npl_base > 0.05).length,
         };
@@ -218,42 +245,27 @@ __CSS__
     },
   });
 
-  dash.calc("signal_2025", {
-    inputs: ["evaluation"],
-    title: "Точность оценки риска на 2025 годе",
-    description: "Доля событий среди 5 банков с наибольшей оценкой в каждом месяце 2025 года и средняя частота событий, в процентах.",
-    fn: (evaluation) => {
-      const r = evaluation.find((x) => x.protocol === "B" && x.model === "scorecard");
-      return r ? [{ precision_top5_pct: Math.round(r.precision_top5 * 1000) / 10, base_rate_pct: Math.round(r.base_rate * 1000) / 10,
-        recall_top5_pct: Math.round(r.recall_top5 * 1000) / 10, within_month_auc: r.within_month_auc }] : [];
-    },
-  });
-
 __HELPERS__
   /* ---------- text ---------- */
   const L = (r) => r[0] || {};
-  text("lede-month", ["sector_latest"], (l) => (L(l).date ? monthPrep(L(l).date) : null));
-  text("lede-npl", ["sector_latest"], (l) => pct(L(l).npl_ratio_all));
-  text("lede-chg", ["sector_latest"], (l) => (L(l).npl_change_12 == null ? null : fs1(L(l).npl_change_12)));
-  ["lede-b1", "lede-b2", "lede-b3"].forEach((name, i) => text(name, ["risk_ranking"], (r) => (r[i] ? r[i].bank : null)));
-  text("kpi-month", ["sector_latest"], (l) => (L(l).date ? monthNom(L(l).date) : null));
+  text("meta-month", ["sector_latest"], (l) => (L(l).date ? monthNom(L(l).date) : null));
   text("kpi-npl", ["sector_latest"], (l) => pct(L(l).npl_ratio_all));
   text("kpi-npl-chg", ["sector_latest"], (l) => (L(l).npl_change_12 == null ? null : fs1(L(l).npl_change_12)),
     (l) => (L(l).npl_change_12 > 0 ? "ui-bad" : L(l).npl_change_12 < 0 ? "ui-good" : null));
   text("kpi-amount", ["sector_latest"], (l) => (L(l).npl_trln == null ? null : f1(L(l).npl_trln)));
   text("kpi-loans", ["sector_latest"], (l) => (L(l).loans_trln == null ? null : f0(L(l).loans_trln)));
-  text("kpi-over5", ["sector_latest"], (l) => String(L(l).banks_over5 ?? "—"));
-  text("kpi-banks", ["sector_latest"], (l) => String(L(l).banks_total ?? "—"));
-  text("kpi-prec", ["signal_2025"], (s) => (L(s).precision_top5_pct == null ? null : f0(L(s).precision_top5_pct) + "%"));
-  text("kpi-base", ["signal_2025"], (s) => (L(s).base_rate_pct == null ? null : f0(L(s).base_rate_pct) + "%"));
-  text("eval-a-logit", ["evaluation"], (e) => { const r = e.find((x) => x.protocol === "A" && x.scope === "all" && x.model === "logit"); return r ? f2(r.roc_auc) : null; });
-  text("eval-a-lgbm", ["evaluation"], (e) => { const r = e.find((x) => x.protocol === "A" && x.scope === "all" && x.model === "lightgbm"); return r ? f2(r.roc_auc) : null; });
-  text("foot-month", ["sector_latest"], (l) => (L(l).date ? monthNom(L(l).date) : null));
+  text("kpi-over5", ["sector_latest"], (l) => (L(l).banks_over5 == null ? null : String(L(l).banks_over5)));
+  text("kpi-banks", ["sector_latest"], (l) => (L(l).banks_total == null ? null : String(L(l).banks_total)));
   dash.onData(() => {
-    const s = status(["sector_latest"]);
-    if (s.state === "loading") return;
-    document.querySelectorAll("#kpi-over5 .dash-skeleton").forEach((n) => n.classList.remove("dash-skeleton"));
+    if (status(["sector_latest"]).state === "loading") return;
+    document.querySelectorAll("#kpis .dash-skeleton").forEach((n) => n.classList.remove("dash-skeleton"));
   });
+
+  const yearTicks = (xs) => (w) => {
+    const out = [], step = w < 480 ? 2 : 1;
+    for (let y = xs[0].getUTCFullYear() + 1; y <= xs[xs.length - 1].getUTCFullYear(); y += step) out.push(new Date(Date.UTC(y, 0, 1)));
+    return out;
+  };
 
   /* ---------- system chart ---------- */
   dash.draw("system-chart", (el) => {
@@ -264,12 +276,12 @@ __HELPERS__
     const top = Math.ceil(d3.max(rows, (r) => Math.max(r.npl_ratio_all, r.npl_ratio_state || 0, r.npl_ratio_other || 0)) + 1);
     lineChart(el, {
       label: "Доля проблемных кредитов: все банки, банки с гос. долей и другие банки",
+      height: (w) => Math.round(Math.max(280, Math.min(380, w * 0.34))),
       time: true, x: d3.extent(xs), y: [0, top], yTicks: d3.range(0, top + 0.01, top > 8 ? 2 : 1), yFmt: (v) => v + "%",
-      xTicks: (w) => { const out = []; const step = w < 460 ? 2 : 1; for (let y = xs[0].getUTCFullYear() + 1; y <= xs[xs.length - 1].getUTCFullYear(); y += step) out.push(new Date(Date.UTC(y, 0, 1))); return out; },
-      xFmt: (d) => String(d.getUTCFullYear()),
+      xTicks: yearTicks(xs), xFmt: (d) => String(d.getUTCFullYear()),
       series: [
-        { color: color(0), points: rows.map((r) => ({ x: r.d, y: r.npl_ratio_state })), endFmt: pct, dy: -6 },
-        { color: color(1), points: rows.map((r) => ({ x: r.d, y: r.npl_ratio_other })), endFmt: pct, dy: 10 },
+        { color: color(0), points: rows.map((r) => ({ x: r.d, y: r.npl_ratio_state })), endFmt: pct, dy: -7 },
+        { color: color(1), points: rows.map((r) => ({ x: r.d, y: r.npl_ratio_other })), endFmt: pct, dy: 11 },
         { color: "var(--color-fg)", points: rows.map((r) => ({ x: r.d, y: r.npl_ratio_all })), endFmt: pct },
       ],
       xs,
@@ -284,17 +296,16 @@ __HELPERS__
     const s = status(["risk_ranking"]);
     if (s.state !== "ok") { tbody.replaceChildren(); return; }
     const rows = s.data[0].slice().sort((a, b) => b.risk_score - a.risk_score);
+    const td = (t, cls) => { const c = document.createElement("td"); c.textContent = t; if (cls) c.className = cls; return c; };
     tbody.replaceChildren(...rows.map((r, i) => {
       const tr = document.createElement("tr");
       tr.dataset.key = encodeURIComponent(r.bank_id);
-      if (i < 5) tr.className = "ui-top";
-      const name = document.createElement("td");
-      name.className = "ui-name";
-      name.textContent = r.bank;
+      if (i < 5) tr.className = "ui-lead";
       const score = document.createElement("td");
-      score.className = "ui-scorecell";
       const wrap = document.createElement("div");
       wrap.className = "ui-score";
+      const val = document.createElement("span");
+      val.textContent = f2(r.risk_score);
       const bar = document.createElement("div");
       bar.className = "ui-score-bar";
       const fill = document.createElement("div");
@@ -302,17 +313,16 @@ __HELPERS__
       fill.style.width = Math.round(Math.max(0, Math.min(1, r.risk_score)) * 100) + "%";
       fill.style.background = i < 5 ? color(0) : "var(--cds-chart-muted)";
       bar.appendChild(fill);
-      const val = document.createElement("span");
-      val.textContent = f2(r.risk_score);
-      wrap.append(bar, val);
+      wrap.append(val, bar);
       score.appendChild(wrap);
-      const cells = [f1(r.npl_ratio), fs1(r.npl_chg_3), f1(r.retail_share), f0(r.loans_npl_base)].map((t) => { const td = document.createElement("td"); td.textContent = t; return td; });
-      tr.append(name, score, ...cells);
+      tr.append(td(String(i + 1), "ui-pos"), td(r.bank), score, td(f1(r.npl_ratio)), td(fs1(r.npl_chg_3)), td(f0(r.retail_share)));
+      tr.style.cursor = "pointer";
+      tr.addEventListener("click", () => { selected = r.bank_id; dash.draw("bank-select"); dash.draw("bank-stats"); dash.draw("bank-chart"); });
       return tr;
     }));
   });
 
-  /* ---------- bank explorer ---------- */
+  /* ---------- bank card ---------- */
   let selected = null;
   dash.draw("bank-select", (sel) => {
     const s = status(["risk_ranking"]);
@@ -331,21 +341,22 @@ __HELPERS__
     const i = rows.findIndex((r) => r.bank_id === selected);
     const r = rows[i];
     if (!r) { el.replaceChildren(); return; }
-    const item = (label, value, field) => {
-      const span = document.createElement("span");
-      span.append(document.createTextNode(label + " "));
+    const stat = (label, value, field) => {
+      const box = document.createElement("div");
+      box.className = "ui-stat";
+      const l = document.createElement("span");
+      l.textContent = label;
       const b = document.createElement("b");
       b.textContent = value;
       if (field) { b.dataset.source = "risk_ranking"; b.dataset.field = field; b.dataset.where = "bank_id=" + encodeURIComponent(r.bank_id); }
-      span.appendChild(b);
-      return span;
+      box.append(l, b);
+      return box;
     };
     el.replaceChildren(
-      item("Место по оценке риска:", `${i + 1} из ${rows.length}`),
-      item("Оценка:", f2(r.risk_score), "risk_score"),
-      item("Доля NPL:", pct(r.npl_ratio), "npl_ratio"),
-      item("Доля кредитов физлицам:", pct(r.retail_share), "retail_share"),
-      item("Кредиты:", f0(r.loans_npl_base) + " млрд сум", "loans_npl_base"),
+      stat("Место", `${i + 1} из ${rows.length}`),
+      stat("Доля NPL", pct(r.npl_ratio), "npl_ratio"),
+      stat("Кредиты физлицам", pct(r.retail_share), "retail_share"),
+      stat("Кредиты, млрд сум", f0(r.loans_npl_base), "loans_npl_base"),
     );
   });
 
@@ -363,12 +374,12 @@ __HELPERS__
     const name = own[own.length - 1].bank;
     lineChart(el, {
       label: `Доля проблемных кредитов: ${name} и вся система`,
+      height: (w) => Math.round(Math.max(260, Math.min(340, w * 0.6))),
       time: true, x: d3.extent(xs), y: [0, top], yTicks: d3.range(0, top + 0.01, step), yFmt: (v) => v + "%",
-      xTicks: (w) => { const out = []; const st = w < 460 ? 2 : 1; for (let y = xs[0].getUTCFullYear() + 1; y <= xs[xs.length - 1].getUTCFullYear(); y += st) out.push(new Date(Date.UTC(y, 0, 1))); return out; },
-      xFmt: (d) => String(d.getUTCFullYear()),
+      xTicks: yearTicks(xs), xFmt: (d) => String(d.getUTCFullYear()),
       series: [
-        { color: "var(--cds-chart-muted)", dashed: true, points: sys.map((r) => ({ x: r.d, y: r.npl_ratio_all })), endFmt: pct, dy: 10 },
-        { color: color(0), points: own.map((r) => ({ x: r.d, y: r.npl_ratio })), endFmt: pct, dy: -4 },
+        { color: "var(--cds-chart-muted)", dashed: true, points: sys.map((r) => ({ x: r.d, y: r.npl_ratio_all })), endFmt: pct, dy: 11 },
+        { color: color(0), points: own.map((r) => ({ x: r.d, y: r.npl_ratio })), endFmt: pct, dy: -5 },
       ],
       xs,
       tip: (d) => {
@@ -379,7 +390,8 @@ __HELPERS__
   });
 
   /* ---------- evaluation bars ---------- */
-  const MODEL_NAMES = { scorecard: "Простая оценка", npl_trend: "Правило «NPL растёт»", logit: "Логистическая регрессия", lightgbm: "LightGBM" };
+  const MODEL_NAMES = { scorecard: "Оценка риска", npl_trend: "Правило «NPL растёт»", logit: "Логистическая регрессия", lightgbm: "LightGBM" };
+  const SHORT_NAMES = { scorecard: "Оценка риска", npl_trend: "Правило NPL", logit: "Логит", lightgbm: "LightGBM" };
   dash.draw("eval-chart", (el) => {
     const data = chartState(el, ["evaluation"]);
     if (!data) return;
@@ -387,31 +399,31 @@ __HELPERS__
     const w = el.clientWidth;
     if (!w) return;
     el.replaceChildren();
-    const rowH = 34, m = { t: 6, r: 44, b: 22, l: 12 };
+    const rowH = 52, m = { t: 4, r: 52, b: 30, l: 12 };
     const h = m.t + rows.length * rowH + m.b;
     const svg = d3.select(el).append("svg").attr("width", w).attr("height", h).attr("viewBox", `0 0 ${w} ${h}`)
-      .attr("role", "img").attr("aria-label", "AUC внутри месяца на 2025 годе для четырёх подходов");
-    const labels = svg.append("g").selectAll("text").data(rows).join("text").text((r) => MODEL_NAMES[r.model]);
+      .attr("role", "img").attr("aria-label", "AUC внутри месяца на 2025 годе: оценка риска, правило, логистическая регрессия и LightGBM");
+    const labels = svg.append("g").selectAll("text").data(rows).join("text").attr("class", "ui-label").text((r) => (w < 520 ? SHORT_NAMES : MODEL_NAMES)[r.model]);
     let lw = 0; labels.each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
-    m.l = Math.min(Math.ceil(lw) + 12, w * 0.45);
+    m.l = Math.min(Math.ceil(lw) + 14, w * 0.48);
     const x = d3.scaleLinear().domain([0, 1]).range([m.l, w - m.r]);
     const y = (i) => m.t + i * rowH;
-    labels.attr("x", m.l - 8).attr("y", (r, i) => y(i) + rowH / 2 + 4).attr("text-anchor", "end").style("fill", "var(--color-fg)");
+    labels.attr("x", m.l - 10).attr("y", (r, i) => y(i) + rowH / 2 + 5).attr("text-anchor", "end");
     svg.append("g").selectAll("line").data([0, 0.25, 0.5, 0.75, 1]).join("line").attr("x1", (d) => x(d)).attr("x2", (d) => x(d))
       .attr("y1", m.t).attr("y2", h - m.b).style("stroke", (d) => (d === 0.5 ? "var(--cds-chart-reference)" : "var(--cds-chart-grid)")).style("stroke-dasharray", (d) => (d === 0.5 ? "4 4" : null));
-    svg.append("g").selectAll("text").data([0, 0.5, 1]).join("text").attr("x", (d) => x(d)).attr("y", h - 6).attr("text-anchor", "middle").text((d) => f1(d));
-    svg.append("g").selectAll("rect").data(rows).join("rect").attr("x", x(0)).attr("y", (r, i) => y(i) + 8).attr("height", rowH - 16)
-      .attr("width", (r) => Math.max(0, x(r.within_month_auc) - x(0))).attr("rx", 3)
+    svg.append("g").selectAll("text").data(w < 520 ? [0.5] : [0, 0.5, 1]).join("text").attr("x", (d) => x(d)).attr("y", h - 8).attr("text-anchor", "middle").text((d) => (d === 0.5 ? "0,5 случайно" : f1(d)));
+    svg.append("g").selectAll("rect").data(rows).join("rect").attr("x", x(0)).attr("y", (r, i) => y(i) + 12).attr("height", rowH - 24)
+      .attr("width", (r) => Math.max(0, x(r.within_month_auc) - x(0))).attr("rx", 4)
       .style("fill", (r) => (r.model === "scorecard" ? color(0) : "var(--cds-chart-muted)"));
-    svg.append("g").selectAll("text").data(rows).join("text").attr("class", "ui-end").attr("x", (r) => x(r.within_month_auc) + 6)
-      .attr("y", (r, i) => y(i) + rowH / 2 + 4).text((r) => f2(r.within_month_auc));
+    svg.append("g").selectAll("text").data(rows).join("text").attr("class", "ui-end").attr("x", (r) => x(r.within_month_auc) + 8)
+      .attr("y", (r, i) => y(i) + rowH / 2 + 5).text((r) => f2(r.within_month_auc));
     const tip = makeTip(el);
     svg.append("g").selectAll("rect").data(rows).join("rect").attr("x", 0).attr("y", (r, i) => y(i)).attr("width", w).attr("height", rowH)
       .style("fill", "transparent")
       .on("pointermove pointerdown", (ev, r) => {
         const [px, py] = d3.pointer(ev, el);
         tip.show(MODEL_NAMES[r.model], [["AUC внутри месяца", f2(r.within_month_auc)], ["Average precision", f2(r.avg_precision)],
-          ["Событий в топ-5", f0(r.precision_top5 * 100) + "%"], ["Поймано событий", f0(r.recall_top5 * 100) + "%"]], px, py);
+          ["Событий среди топ-5", f0(r.precision_top5 * 100) + "%"], ["Поймано событий", f0(r.recall_top5 * 100) + "%"]], px, py);
       })
       .on("pointerleave", () => tip.hide());
   });
@@ -420,12 +432,11 @@ __HELPERS__
   const heatColor = (auc) => {
     if (auc == null) return "transparent";
     const k = Math.min(1, Math.abs(auc - 0.5) / 0.3);
-    const c = auc >= 0.5 ? color(1) : color(0);
-    return `color-mix(in srgb, ${c} ${Math.round(k * 70)}%, transparent)`;
+    return `color-mix(in srgb, ${auc >= 0.5 ? color(1) : color(0)} ${Math.round(k * 70)}%, transparent)`;
   };
   dash.draw("heat-key", (el) => {
     const mk = (auc, label) => { const s = document.createElement("span"); const i = document.createElement("i"); i.style.background = heatColor(auc); s.append(i, document.createTextNode(label)); return s; };
-    el.replaceChildren(mk(0.8, "указывает на рост NPL"), mk(0.2, "указывает на обратное"));
+    el.replaceChildren(mk(0.8, "к росту NPL"), mk(0.2, "к снижению"));
   });
   dash.draw("stability-heat", (el) => {
     const s = status(["signal_stability"]);
