@@ -1,135 +1,127 @@
-<title>Прогнозы инфляции Узбекистана</title>
+<title>Прогноз инфляции в Узбекистане</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* Layout: report spread — a narrow margin column of section labels beside a ~68ch text column; charts span the text column */
+/* Layout: single centred column; text held to ~70ch, charts use the full container width */
 :root {
-  --bg: #f3f6f7;
-  --surface: #ffffff;
-  --ink: #13212b;
-  --ink-2: #566570;
-  --rule: #d8e1e5;
-  --grid: #e4eaed;
-  --axis: #b7c3c9;
-  --accent: #0a7780;          /* Registan tile turquoise */
-  --accent-wash: #e1f0f1;
-  --model: #257de0;           /* my model: blue diamond */
-  --cbu: #f47230;             /* CBU forecast: orange circle */
-  --hh: #00b894;              /* household expectations */
-  --biz: #6a4ce2;             /* business expectations */
-  --naive: #8a979f;
-  --band: rgba(37, 125, 224, 0.14);
-  --cbu-range: rgba(244, 114, 48, 0.38);
-  --font-display: "Unbounded", "Golos Text", system-ui, sans-serif;
-  --font-body: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --bg: #ffffff;
+  --bg-soft: #f5f7f8;
+  --ink: #16202a;
+  --ink-2: #5a6670;
+  --rule: #e1e6e9;
+  --grid: #e9edf0;
+  --axis: #b9c2c8;
+  --link: #1f5fa8;
+  --model: #257de0;
+  --cbu: #f47230;
+  --hh: #00b894;
+  --biz: #6a4ce2;
+  --naive: #8b969e;
+  --band: rgba(37, 125, 224, 0.13);
+  --cbu-range: rgba(244, 114, 48, 0.35);
+  --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0d1317; --surface: #151d22; --ink: #e6edf0; --ink-2: #9aa9b2; --rule: #25313a;
-    --grid: #212b32; --axis: #3b4952; --accent: #45bcc2; --accent-wash: #12292c;
-    --model: #338ced; --cbu: #e76624; --hh: #00a888; --biz: #9887ef; --naive: #7f8c94;
+    --bg: #11161a; --bg-soft: #182026; --ink: #e5ebee; --ink-2: #9ba8b1; --rule: #27323a;
+    --grid: #222c33; --axis: #3d4a53; --link: #7db3f0;
+    --model: #338ced; --cbu: #e76624; --hh: #00a888; --biz: #9887ef; --naive: #7f8b93;
     --band: rgba(51, 140, 237, 0.2); --cbu-range: rgba(231, 102, 36, 0.45);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0d1317; --surface: #151d22; --ink: #e6edf0; --ink-2: #9aa9b2; --rule: #25313a;
-  --grid: #212b32; --axis: #3b4952; --accent: #45bcc2; --accent-wash: #12292c;
-  --model: #338ced; --cbu: #e76624; --hh: #00a888; --biz: #9887ef; --naive: #7f8c94;
+  --bg: #11161a; --bg-soft: #182026; --ink: #e5ebee; --ink-2: #9ba8b1; --rule: #27323a;
+  --grid: #222c33; --axis: #3d4a53; --link: #7db3f0;
+  --model: #338ced; --cbu: #e76624; --hh: #00a888; --biz: #9887ef; --naive: #7f8b93;
   --band: rgba(51, 140, 237, 0.2); --cbu-range: rgba(231, 102, 36, 0.45);
   color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
-body {
-  background: var(--bg); color: var(--ink);
-  font: 400 16px/1.6 var(--font-body);
-  -webkit-font-smoothing: antialiased;
+html { font-size: clamp(15px, 0.35vw + 13.8px, 17px); }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.65 var(--font); -webkit-font-smoothing: antialiased; }
+.wrap {
+  width: 100%; max-width: 1140px; margin: 0 auto;
+  padding-left: max(clamp(16px, 4vw, 40px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 4vw, 40px), env(safe-area-inset-right, 0px));
 }
-.page {
-  max-width: 1120px; margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 20px 64px;
-}
-a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; }
-.num { font-variant-numeric: tabular-nums; }
+a { color: var(--link); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
+h1 { font-size: clamp(1.65rem, 1.1rem + 2.2vw, 2.5rem); line-height: 1.2; letter-spacing: -0.012em; max-width: 26ch; }
+h2 { font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem); line-height: 1.3; }
+h3 { font-size: 1rem; line-height: 1.4; }
+.text { max-width: 70ch; }
+.muted { color: var(--ink-2); }
+.small { font-size: 0.875rem; }
+.nw { white-space: nowrap; }
 
-/* top strip */
-.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
-  color: var(--ink-2); padding-bottom: 14px; border-bottom: 1px solid var(--rule); text-transform: uppercase; }
+/* header */
+.masthead { border-bottom: 1px solid var(--rule); }
+.masthead .wrap { display: flex; justify-content: space-between; gap: 12px; padding-block: 14px; font-size: 0.875rem; color: var(--ink-2); flex-wrap: wrap; }
+.intro { padding-block: clamp(32px, 6vw, 64px) clamp(28px, 4vw, 44px); display: grid; gap: 16px; }
+.intro .subtitle { font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.15rem); color: var(--ink-2); max-width: 62ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 0; margin-top: 12px; border-top: 1px solid var(--rule); }
+.facts div { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 2px; min-width: 0; }
+.facts dt { font-size: 0.8rem; color: var(--ink-2); }
+.facts dd { margin: 0; font-size: 0.95rem; }
 
-/* section grid: margin label + content */
-.sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px 40px; padding-block: 44px; border-bottom: 1px solid var(--rule); }
-.sec:last-of-type { border-bottom: 0; }
-.sec > .label { color: var(--accent); text-transform: uppercase; padding-top: 6px; }
-.sec > .body { min-width: 0; display: grid; gap: 18px; }
-@media (min-width: 900px) {
-  .sec { grid-template-columns: 10.5rem minmax(0, 1fr); }
-}
-.prose { max-width: 68ch; }
-.prose p { margin: 0; }
-.prose > * + * { margin-top: 12px; }
+/* sections */
+section { padding-block: clamp(28px, 4.5vw, 52px); border-top: 1px solid var(--rule); }
+section > .wrap { display: grid; gap: 18px; }
+.block { display: grid; gap: 14px; min-width: 0; }
+.block + .block { margin-top: clamp(20px, 3vw, 36px); }
 
-/* hero */
-.hero { padding-block: 48px 44px; }
-.eyebrow { color: var(--ink-2); text-transform: uppercase; }
-h1 {
-  font: 600 clamp(1.45rem, 3.9vw, 2.75rem)/1.18 var(--font-display);
-  letter-spacing: -0.015em; margin: 0; max-width: 24ch; text-wrap: balance;
-}
-.lead { font-size: 1.125rem; color: var(--ink-2); max-width: 62ch; margin: 0; }
+/* tables */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: 0.925rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+th { font-weight: 500; color: var(--ink-2); font-size: 0.85rem; }
+td.num, th.num { text-align: right; padding-right: 0; white-space: nowrap; }
+.results td:first-child { padding-right: 24px; }
+.data-table { font-size: 0.85rem; }
+.data-table th, .data-table td { white-space: nowrap; padding-right: 16px; }
+.data-table td:not(:first-child), .data-table th:not(:first-child) { text-align: right; }
 
-.verdict { display: grid; gap: 22px; margin-top: 10px; padding: 26px 0 0; border-top: 2px solid var(--ink); }
-.verdict-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
-.verdict-tag { color: var(--accent); text-transform: uppercase; }
-.verdict-text { font: 600 clamp(1.25rem, 2.6vw, 1.7rem)/1.25 var(--font-display); margin: 0; text-wrap: balance; }
-.score { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px 28px; }
-.score-item { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; }
-.score-item .mark { grid-row: 1 / span 2; align-self: start; margin-top: 18px; }
-.score-item .big { font: 600 clamp(2.4rem, 6vw, 3.6rem)/1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.score-item .big small { font: 500 0.95rem var(--font-body); color: var(--ink-2); margin-left: 6px; letter-spacing: 0; }
-.score-item .cap { color: var(--ink-2); font-size: 0.95rem; }
-.mark { width: 14px; height: 14px; display: inline-block; flex: none; }
-.mark.cbu { background: var(--cbu); border-radius: 50%; }
-.mark.model { background: var(--model); transform: rotate(45deg) scale(0.85); border-radius: 2px; }
-.mark.naive { border-top: 2px dashed var(--naive); height: 0; width: 18px; margin-top: 26px !important; }
-.mark.actual { background: var(--ink); height: 2px; width: 18px; }
-.mark.hh { background: var(--hh); height: 3px; width: 18px; border-radius: 2px; }
-.mark.biz { background: var(--biz); height: 3px; width: 18px; border-radius: 2px; }
-.mark.band { background: var(--band); width: 18px; height: 12px; border-radius: 2px; }
-.verdict-note { color: var(--ink-2); margin: 0; max-width: 68ch; }
-
-h2 { font: 600 clamp(1.25rem, 2.4vw, 1.6rem)/1.25 var(--font-display); margin: 0; letter-spacing: -0.01em; text-wrap: balance; max-width: 34ch; }
-h3 { font: 600 0.95rem/1.3 var(--font-body); margin: 0; }
-
-/* finding headline number */
-.kicker { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
-.kicker .big { font: 600 clamp(2rem, 4.6vw, 2.9rem)/1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+/* lists */
+ul { margin: 0; padding-left: 1.15em; display: grid; gap: 8px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+@media (min-width: 820px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; } }
+.cols > div { display: grid; gap: 10px; align-content: start; min-width: 0; }
 
 /* charts */
-figure { margin: 0; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--ink-2); font-size: 0.9rem; align-items: center; }
-.legend span { display: inline-flex; align-items: center; gap: 8px; }
+figure { margin: 0; display: grid; gap: 10px; min-width: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.key { display: inline-block; flex: none; width: 16px; height: 0; border-top: 2px solid; }
+.key.model { border-color: var(--model); }
+.key.naive { border-top-style: dashed; border-color: var(--naive); }
+.key.actual { border-color: var(--ink); }
+.key.hh { border-color: var(--hh); }
+.key.biz { border-color: var(--biz); }
+.key.dot { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--cbu); }
+.key.diamond { width: 9px; height: 9px; border: 0; background: var(--model); transform: rotate(45deg); }
+.key.band { height: 10px; border: 0; background: var(--band); }
 .chart { position: relative; width: 100%; min-width: 0; touch-action: pan-y; }
-.chart svg { display: block; overflow: visible; }
-.panels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
-@media (min-width: 760px) { .panels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
-.panel { display: grid; gap: 6px; min-width: 0; }
-.panel .sub { color: var(--ink-2); font-size: 0.85rem; }
-figcaption { color: var(--ink-2); font-size: 0.9rem; max-width: 72ch; }
+.chart svg { display: block; }
+.panels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+@media (min-width: 720px) { .panels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+.panel { display: grid; gap: 4px; min-width: 0; }
+.panel h3 { font-size: 0.925rem; }
+.panel .muted { font-size: 0.8rem; }
+figcaption { font-size: 0.85rem; color: var(--ink-2); max-width: 75ch; }
+details summary { cursor: pointer; font-size: 0.85rem; color: var(--ink-2); width: fit-content; }
+details[open] summary { margin-bottom: 8px; }
 
 svg .grid { stroke: var(--grid); stroke-width: 1; }
 svg .axis { stroke: var(--axis); stroke-width: 1; }
-svg .t-axis { fill: var(--ink-2); font: 11px var(--font-mono); }
-svg .t-label { fill: var(--ink); font: 500 12px var(--font-body); }
-svg .t-ref { fill: var(--ink-2); font: 11px var(--font-body); }
-svg .ref { stroke: var(--naive); stroke-width: 1.2; stroke-dasharray: 5 4; }
+svg .t-axis { fill: var(--ink-2); font: 400 11px var(--font); font-variant-numeric: tabular-nums; }
+svg .t-label { fill: var(--ink); font: 500 11.5px var(--font); font-variant-numeric: tabular-nums; }
+svg .ref { stroke: var(--naive); stroke-width: 1; stroke-dasharray: 4 4; }
 svg .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 svg .line.dash { stroke-dasharray: 6 4; }
 svg .actual { stroke: var(--ink); }
@@ -137,7 +129,7 @@ svg .model { stroke: var(--model); }
 svg .naive { stroke: var(--naive); }
 svg .hh { stroke: var(--hh); }
 svg .biz { stroke: var(--biz); }
-svg .dot { stroke: var(--surface); stroke-width: 2; }
+svg .dot { stroke: var(--bg); stroke-width: 2; }
 svg .dot.actual { fill: var(--ink); }
 svg .dot.model { fill: var(--model); }
 svg .dot.naive { fill: var(--naive); }
@@ -148,296 +140,222 @@ svg .range { stroke: var(--cbu-range); stroke-width: 6; stroke-linecap: round; }
 svg .band { fill: var(--band); }
 svg .cross { stroke: var(--axis); stroke-width: 1; }
 svg .hit { fill: transparent; cursor: crosshair; }
-svg .col.on { fill: var(--grid); }
+svg .col { fill: transparent; }
+svg .col.on { fill: var(--bg-soft); }
 
 .tip {
-  position: absolute; z-index: 5; pointer-events: none; min-width: 160px; max-width: 260px;
-  background: var(--surface); color: var(--ink); border: 1px solid var(--rule);
-  box-shadow: 0 6px 18px rgba(10, 25, 35, 0.12); border-radius: 6px;
-  padding: 8px 10px; font-size: 12.5px; line-height: 1.45; font-variant-numeric: tabular-nums;
+  position: absolute; z-index: 5; pointer-events: none; width: max-content; max-width: min(260px, 80vw);
+  background: var(--bg); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(10, 20, 30, 0.1); padding: 8px 10px;
+  font-size: 12.5px; line-height: 1.5; font-variant-numeric: tabular-nums;
 }
-.tip b { font-weight: 600; }
-.tip .row { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
-.tip .row span:first-child { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
-.tip .mark { width: 10px; height: 10px; }
-.tip .mark.actual, .tip .mark.hh, .tip .mark.biz { height: 2px; }
+.tip .r { display: flex; justify-content: space-between; gap: 14px; }
+.tip .r span { color: var(--ink-2); }
 
-/* data tables */
-details { border-top: 1px solid var(--rule); padding-top: 8px; }
-summary { cursor: pointer; color: var(--ink-2); font-size: 0.9rem; width: fit-content; }
-.table-wrap { overflow-x: auto; margin-top: 10px; }
-table { border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; min-width: 100%; }
-th, td { text-align: right; padding: 5px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
-th:first-child, td:first-child { text-align: left; }
-th { color: var(--ink-2); font-weight: 500; }
-
-/* method */
-.cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
-@media (min-width: 760px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; } }
-.cols > div { min-width: 0; display: grid; gap: 10px; align-content: start; }
-ul.clean { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
-ul.clean li::marker { color: var(--accent); }
-.rule-box { background: var(--accent-wash); border-radius: 6px; padding: 14px 16px; display: grid; gap: 8px; }
-.rule-box h3 { color: var(--accent); }
-.models { display: grid; gap: 0; }
-.models div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
-.models div:last-child { border-bottom: 0; }
-.models dt { font-weight: 600; }
-.models dd { margin: 0; color: var(--ink-2); }
-@media (max-width: 480px) { .models div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
-
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chips span { border: 1px solid var(--rule); border-radius: 999px; padding: 3px 11px; font-size: 0.85rem; color: var(--ink-2); background: var(--surface); }
-.foot { display: grid; gap: 14px; padding-top: 28px; color: var(--ink-2); font-size: 0.9rem; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .verdict .score-item { animation: rise 0.5s ease both; }
-  .verdict .score-item:nth-child(2) { animation-delay: 0.08s; }
-  .verdict .score-item:nth-child(3) { animation-delay: 0.16s; }
-  @keyframes rise { from { transform: translateY(6px); opacity: 0.4; } to { transform: none; opacity: 1; } }
-}
+footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; font-size: 0.85rem; color: var(--ink-2); }
+footer .wrap { display: grid; gap: 6px; }
 </style>
 
-<div class="page">
-  <div class="top mono">
-    <span>Портфолио · кейс 1 из 3</span>
-    <span>Открытые данные ЦБ Узбекистана</span>
+<header class="masthead">
+  <div class="wrap"><span>Портфолио · анализ данных</span><span>Кейс 1 из 3</span></div>
+</header>
+
+<main>
+  <div class="wrap intro">
+    <h1>Прогноз инфляции в Узбекистане</h1>
+    <p class="subtitle">Сравнение статистических моделей с официальными прогнозами Центрального банка на открытых данных cbu.uz</p>
+    <dl class="facts">
+      <div><dt>Данные</dt><dd>ЦБ Республики Узбекистан, <span class="nw">2016–2026</span></dd></div>
+      <div><dt>Задача</dt><dd>Прогноз годовой инфляции на <span class="nw">1–12 месяцев</span></dd></div>
+      <div><dt>Методы</dt><dd>SARIMA, Ridge, LightGBM, проверка на истории</dd></div>
+      <div><dt>Стек</dt><dd>Python, pandas, statsmodels, <span class="nw">scikit-learn</span></dd></div>
+    </dl>
   </div>
 
-  <section class="hero" aria-labelledby="q">
-    <div class="body" style="display:grid;gap:18px">
-      <span class="eyebrow mono">Прогнозирование инфляции · Python · 2016–2026</span>
-      <h1 id="q">Можно ли прогнозировать инфляцию в Узбекистане точнее Центрального банка?</h1>
-      <p class="lead">Я собрал открытые данные ЦБУ: 130 месяцев инфляции, опросы ожиданий, ставку и курсы. Построил шесть моделей и сравнил их с 19 официальными прогнозами ЦБ, найденными в пресс-релизах о ставке.</p>
+  <section aria-labelledby="s-task">
+    <div class="wrap">
+      <h2 id="s-task">Задача</h2>
+      <p class="text">Оценить, насколько точно годовую инфляцию в Узбекистане можно прогнозировать по открытым данным, и сравнить точность моделей с прогнозами ЦБ на конец года, опубликованными в пресс-релизах о ставке.</p>
+    </div>
+  </section>
 
-      <div class="verdict">
-        <div class="verdict-head">
-          <span class="verdict-tag mono">Ответ</span>
-          <p class="verdict-text">Нет. По открытым данным ЦБ ошибается в 2,3 раза меньше.</p>
+  <section aria-labelledby="s-res">
+    <div class="wrap">
+      <h2 id="s-res">Результаты</h2>
+      <div class="table-wrap text">
+        <table class="results">
+          <thead><tr><th>Показатель</th><th class="num">Значение</th></tr></thead>
+          <tbody>
+            <tr><td>Средняя ошибка прогнозов ЦБ на конец 2023–2025 гг. (19 прогнозов)</td><td class="num">0,61&nbsp;п.п.</td></tr>
+            <tr><td>Средняя ошибка итоговой модели на тех же датах</td><td class="num">1,40&nbsp;п.п.</td></tr>
+            <tr><td>Ошибка модели на горизонте 1 месяц относительно наивного прогноза</td><td class="num">−12%</td></tr>
+            <tr><td>Превышение ожиданий населения над фактической инфляцией, в среднем</td><td class="num">+5,1&nbsp;п.п.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="block">
+        <h3>Прогнозы инфляции на конец года: ЦБ и модель</h3>
+        <div class="legend">
+          <span><i class="key dot"></i>Прогноз ЦБ</span>
+          <span><i class="key diamond"></i>Модель</span>
+          <span><i class="key actual"></i>Факт, декабрь</span>
         </div>
-        <div class="score">
-          <div class="score-item">
-            <span class="mark cbu" aria-hidden="true"></span>
-            <span class="big">0,6<small>п.п.</small></span>
-            <span class="cap">средняя ошибка прогнозов ЦБ на конец года</span>
-          </div>
-          <div class="score-item">
-            <span class="mark model" aria-hidden="true"></span>
-            <span class="big">1,4<small>п.п.</small></span>
-            <span class="cap">моя итоговая модель на тех же датах</span>
-          </div>
-          <div class="score-item">
-            <span class="mark naive" aria-hidden="true"></span>
-            <span class="big">1,6<small>п.п.</small></span>
-            <span class="cap">прогноз «инфляция не изменится»</span>
-          </div>
+        <div class="panels" id="cbu-panels"></div>
+        <figcaption>Годовая инфляция, %. Точки соответствуют заседаниям ЦБ, полосы показывают диапазон прогноза ЦБ.</figcaption>
+        <details><summary>Данные графика</summary><div class="table-wrap" id="tbl-cbu"></div></details>
+      </figure>
+
+      <figure class="block">
+        <h3>Точность по горизонту прогноза</h3>
+        <div class="legend">
+          <span><i class="key model"></i>Модель</span>
+          <span><i class="key naive"></i>Наивный прогноз</span>
         </div>
-        <p class="verdict-note">ЦБ оказался ближе к факту в 15 из 19 прогнозов на декабрь 2023, 2024 и 2025 годов. Модели при этом видели только те данные, которые были опубликованы к дате заседания.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="h-main">
-    <span class="label mono">Главный график</span>
-    <div class="body">
-      <h2 id="h-main">Каждое заседание ЦБ: его прогноз, моя модель и что случилось на самом деле</h2>
-      <div class="legend">
-        <span><i class="mark cbu"></i>Прогноз ЦБ (полоса — диапазон)</span>
-        <span><i class="mark model"></i>Моя модель</span>
-        <span><i class="mark actual"></i>Фактическая инфляция в декабре</span>
-      </div>
-      <div class="panels" id="cbu-panels"></div>
-      <figcaption>Годовая инфляция, %. Наведите на заседание, чтобы увидеть цифры. В 2024 году модель была чуть точнее ЦБ (ошибка 0,83 против 0,93 п.п.), в 2023 и 2025 годах ЦБ заметно точнее.</figcaption>
-      <details><summary>Таблица данных</summary><div class="table-wrap" id="tbl-cbu"></div></details>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="h-acc">
-    <span class="label mono">Вывод 1</span>
-    <div class="body">
-      <div class="kicker"><span class="big">−12%</span><h2 id="h-acc">ошибки на горизонте 1 месяц. Дальше выигрыш исчезает</h2></div>
-      <div class="prose">
-        <p>Я проверил модели на 2021–2026 годах: с каждого месяца прогноз на 1–12 месяцев вперёд, только по прошлым данным. Итоговая модель точнее прогноза «без изменений» до 8 месяцев. Значимо это только на 1 месяц (0,46 против 0,52 п.п., тест Diebold–Mariano, p = 0,09). На год вперёд наивный прогноз лучше. LightGBM проигрывает наивному прогнозу на всех горизонтах: для 130 месяцев данных это слишком сложная модель.</p>
-      </div>
-      <div class="legend">
-        <span><i class="mark model"></i>Итоговая модель (комбинация)</span>
-        <span><i class="mark naive" style="margin-top:0!important"></i>«Инфляция не изменится»</span>
-      </div>
-      <figure>
-        <div class="chart" id="chart-acc" data-label="Ошибка прогноза по горизонтам: итоговая модель против наивного прогноза"></div>
-        <figcaption>RMSE прогноза годовой инфляции, п.п., по горизонту прогноза в месяцах; 58–69 прогнозов на каждый горизонт.</figcaption>
+        <div class="chart" id="chart-acc" data-label="Ошибка прогноза по горизонту: модель и наивный прогноз"></div>
+        <figcaption>RMSE, п.п.; проверка на 2021–2026 гг. Модель точнее наивного прогноза до 8 месяцев, на 12 месяцев точнее наивный прогноз.</figcaption>
+        <details><summary>Данные графика</summary><div class="table-wrap" id="tbl-acc"></div></details>
       </figure>
-      <details><summary>Таблица данных</summary><div class="table-wrap" id="tbl-acc"></div></details>
-    </div>
-  </section>
 
-  <section class="sec" aria-labelledby="h-exp">
-    <span class="label mono">Вывод 2</span>
-    <div class="body">
-      <div class="kicker"><span class="big">+5,1 п.п.</span><h2 id="h-exp">настолько население в среднем завышает инфляцию</h2></div>
-      <div class="prose">
-        <p>ЦБ каждый месяц опрашивает население и бизнес об ожидаемой инфляции на год вперёд. Если считать ответы прогнозом, население ошибается в среднем на +5,1 п.п., бизнес на +4,6 п.п. Разрыв сокращается, но ожидания до сих пор выше факта: 9,8% против 6,5%. Поэтому в моделях ожидания работают как признак настроения, а не как готовый прогноз.</p>
-      </div>
-      <div class="legend">
-        <span><i class="mark actual"></i>Фактическая инфляция</span>
-        <span><i class="mark hh"></i>Ожидания населения</span>
-        <span><i class="mark biz"></i>Ожидания бизнеса</span>
-      </div>
-      <figure>
-        <div class="chart" id="chart-exp" data-label="Фактическая инфляция и ожидания населения и бизнеса, 2018–2026"></div>
-        <figcaption>Годовая инфляция и ожидания на 12 месяцев вперёд, %. Опросы ЦБУ, январь 2018 — август 2026.</figcaption>
+      <figure class="block">
+        <h3>Инфляция и инфляционные ожидания</h3>
+        <div class="legend">
+          <span><i class="key actual"></i>Инфляция</span>
+          <span><i class="key hh"></i>Ожидания населения</span>
+          <span><i class="key biz"></i>Ожидания бизнеса</span>
+        </div>
+        <div class="chart" id="chart-exp" data-label="Фактическая инфляция и ожидания населения и бизнеса"></div>
+        <figcaption>Годовая инфляция и ожидания на 12 месяцев вперёд, %. Опросы ЦБ, 2018–2026 гг.</figcaption>
+        <details><summary>Данные графика</summary><div class="table-wrap" id="tbl-exp"></div></details>
       </figure>
-      <details><summary>Таблица данных</summary><div class="table-wrap" id="tbl-exp"></div></details>
-    </div>
-  </section>
 
-  <section class="sec" aria-labelledby="h-live">
-    <span class="label mono">Вывод 3</span>
-    <div class="body">
-      <div class="kicker"><span class="big">6,7%</span><h2 id="h-live">прогноз модели на декабрь 2026 года. ЦБ ожидает около 7%</h2></div>
-      <div class="prose">
-        <p>Интервал взят из реальных ошибок модели на истории: в 8 случаях из 10 ошибка укладывалась в 5,8–7,4%. На год вперёд модель даёт 7,2%, но на этом горизонте она исторически завышала инфляцию в среднем на 1,6 п.п. Поэтому годовому прогнозу я доверяю меньше, чем ЦБ с его целью 5% к концу 2027 года.</p>
-      </div>
-      <div class="legend">
-        <span><i class="mark actual"></i>Факт</span>
-        <span><i class="mark model"></i>Прогноз модели</span>
-        <span><i class="mark band"></i>80% интервал</span>
-        <span><i class="mark cbu"></i>Прогноз ЦБ на конец 2026</span>
-      </div>
-      <figure>
-        <div class="chart" id="chart-live" data-label="Прогноз годовой инфляции на 12 месяцев от октября 2026"></div>
-        <figcaption>Годовая инфляция, %. Прогноз от последних данных за октябрь 2026 года.</figcaption>
+      <figure class="block">
+        <h3>Прогноз на 12 месяцев</h3>
+        <div class="legend">
+          <span><i class="key actual"></i>Факт</span>
+          <span><i class="key model"></i>Прогноз модели</span>
+          <span><i class="key band"></i>80% интервал</span>
+          <span><i class="key dot"></i>Прогноз ЦБ на конец 2026 г.</span>
+        </div>
+        <div class="chart" id="chart-live" data-label="Прогноз годовой инфляции на 12 месяцев"></div>
+        <figcaption>Годовая инфляция, %. Прогноз от данных за октябрь 2026 г.; интервал построен по ошибкам модели на истории.</figcaption>
+        <details><summary>Данные графика</summary><div class="table-wrap" id="tbl-live"></div></details>
       </figure>
-      <details><summary>Таблица данных</summary><div class="table-wrap" id="tbl-live"></div></details>
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="h-method">
-    <span class="label mono">Метод</span>
-    <div class="body">
-      <h2 id="h-method">Данные, модели и правило «не подглядывать в будущее»</h2>
+  <section aria-labelledby="s-method">
+    <div class="wrap">
+      <h2 id="s-method">Данные и методология</h2>
       <div class="cols">
         <div>
-          <h3>Данные с cbu.uz</h3>
+          <h3>Данные</h3>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Ряд</th><th>Период</th></tr></thead>
+              <thead><tr><th>Ряд</th><th class="num">Период</th></tr></thead>
               <tbody>
-                <tr><td>Общая и базовая инфляция, м/м и г/г</td><td>01.2016–10.2026</td></tr>
-                <tr><td>Ожидания населения и бизнеса</td><td>01.2018–08.2026</td></tr>
-                <tr><td>Основная ставка ЦБ</td><td>с 1994</td></tr>
-                <tr><td>Курсы USD и RUB (JSON-API ЦБ)</td><td>01.2015–11.2026</td></tr>
-                <tr><td>Прогнозы ЦБ из 40 пресс-релизов</td><td>01.2023–11.2026</td></tr>
+                <tr><td>Общая и базовая инфляция</td><td class="num">2016–2026</td></tr>
+                <tr><td>Ожидания населения и бизнеса</td><td class="num">2018–2026</td></tr>
+                <tr><td>Основная ставка ЦБ</td><td class="num">1994–2026</td></tr>
+                <tr><td>Официальные курсы USD и RUB</td><td class="num">2015–2026</td></tr>
+                <tr><td>Прогнозы ЦБ из пресс-релизов</td><td class="num">2023–2026</td></tr>
               </tbody>
             </table>
           </div>
-          <p style="margin:0;color:var(--ink-2);font-size:0.9rem">Прогнозы ЦБ я выписал вручную, к каждому приложена цитата и номер пресс-релиза.</p>
-        </div>
-        <div class="rule-box">
-          <h3>Как модели не видели будущего</h3>
-          <ul class="clean">
-            <li>Каждый прогноз строится заново и обучается только на данных до даты прогноза: всего около 760 обучений на модель.</li>
-            <li>Опрос ожиданий выходит позже ИПЦ, поэтому модель берёт опрос прошлого месяца.</li>
-            <li>Если заседание ЦБ прошло до 10-го числа, ИПЦ прошлого месяца для модели считается ещё не опубликованным. Это допущение в пользу ЦБ.</li>
-            <li>Веса итоговой комбинации заданы заранее, а не подобраны по результатам проверки.</li>
-          </ul>
-        </div>
-      </div>
-      <dl class="models">
-        <div><dt>Наивная</dt><dd>Инфляция останется на текущем уровне. Базовый ориентир, который трудно обыграть.</dd></div>
-        <div><dt>Сезонная</dt><dd>Месячная инфляция = сезонный фактор месяца + текущий уровень, затем пересчёт в годовую.</dd></div>
-        <div><dt>SARIMA</dt><dd>Сезонная ARIMA(1,0,0)(1,0,0)₁₂ на месячной инфляции.</dd></div>
-        <div><dt>Ridge</dt><dd>Прямой прогноз изменения инфляции по 8 признакам: инфляция, базовая инфляция и её ускорение, ожидания, ставка, курсы USD и RUB.</dd></div>
-        <div><dt>LightGBM</dt><dd>Те же признаки, неглубокие деревья.</dd></div>
-        <div><dt>Комбинация</dt><dd>Среднее сезонной модели, SARIMA и Ridge. Итоговая модель.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="h-lim">
-    <span class="label mono">Ограничения</span>
-    <div class="body">
-      <h2 id="h-lim">Почему ЦБ точнее и что я бы проверил дальше</h2>
-      <div class="cols">
-        <div>
-          <h3>Вероятные причины (гипотезы)</h3>
-          <ul class="clean">
-            <li>ЦБ заранее знает график повышения тарифов. Например, в мае 2024 года рост тарифов дал месячную инфляцию 2,8%.</li>
-            <li>ЦБ сам управляет ставкой и закладывает в прогноз свою будущую политику.</li>
-            <li>Модели обучены с 2018 года, когда инфляция была 11–20%, и в период её снижения систематически её завышали.</li>
-          </ul>
         </div>
         <div>
-          <h3>Что дальше</h3>
-          <ul class="clean">
-            <li>Скользящее окно обучения как отдельная гипотеза, с проверкой на новых данных.</li>
-            <li>Прогноз по компонентам: продовольствие, товары, услуги, с учётом объявленных тарифов.</li>
-            <li>Внешние цены: индекс продовольствия ФАО, инфляция в России и Казахстане.</li>
+          <h3>Модели</h3>
+          <ul>
+            <li>Наивный прогноз (инфляция без изменений)</li>
+            <li>Сезонная модель месячной инфляции</li>
+            <li>SARIMA(1,0,0)(1,0,0)<sub>12</sub></li>
+            <li>Ridge-регрессия и LightGBM на 8 признаках</li>
+            <li>Итоговая модель: среднее сезонной модели, SARIMA и Ridge</li>
+          </ul>
+          <h3 style="margin-top:8px">Проверка</h3>
+          <ul>
+            <li>Прогноз с каждого месяца 2021–2026 гг., обучение только на данных до даты прогноза</li>
+            <li>Учтены сроки публикации данных: опросы ожиданий выходят позже ИПЦ</li>
+            <li>Значимость различий: тест Diebold–Mariano</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <footer class="foot">
-    <div class="chips"><span>Python</span><span>pandas</span><span>statsmodels</span><span>scikit-learn</span><span>LightGBM</span><span>matplotlib</span><span>парсинг cbu.uz</span></div>
-    <div>Данные на 1 декабря 2026 года. Источник: Центральный банк Республики Узбекистан, cbu.uz. Код и данные: ссылка на GitHub появится после публикации репозитория.</div>
-  </footer>
-</div>
+  <section aria-labelledby="s-concl">
+    <div class="wrap">
+      <h2 id="s-concl">Выводы</h2>
+      <ul class="text">
+        <li>Прогнозы ЦБ на конец года точнее моделей на открытых данных. Вероятная причина в информации о плановом изменении регулируемых цен, которой нет в открытом доступе.</li>
+        <li>На горизонте 1 месяц модель снижает ошибку на 12% относительно наивного прогноза.</li>
+        <li>Сложные модели уступают простым: на 130 месячных наблюдениях LightGBM хуже наивного прогноза на всех горизонтах.</li>
+        <li>Ожидания населения и бизнеса систематически выше фактической инфляции и не подходят как прямой прогноз.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Источник данных: Центральный банк Республики Узбекистан, cbu.uz. Данные на 1 декабря 2026 г.</span>
+  </div>
+</footer>
 
 <script type="application/json" id="data">__DATA__</script>
 <script>
 (() => {
   const D = JSON.parse(document.getElementById("data").textContent);
   const NS = "http://www.w3.org/2000/svg";
-  const MONTHS = ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+  const MON = ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
   const el = (tag, attrs, parent) => {
     const e = document.createElementNS(NS, tag);
     for (const k in attrs) e.setAttribute(k, attrs[k]);
     if (parent) parent.appendChild(e);
     return e;
   };
-  const text = (parent, x, y, str, cls, anchor = "start") => {
+  const txt = (parent, x, y, s, cls, anchor = "start") => {
     const t = el("text", { x, y, class: cls, "text-anchor": anchor }, parent);
-    t.textContent = str;
+    t.textContent = s;
     return t;
   };
   const lin = (d0, d1, r0, r1) => v => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
   const f = (x, d = 1) => x == null ? "—" : x.toFixed(d).replace(".", ",").replace("-", "−");
-  const signed = x => (x > 0 ? "+" : "") + f(x);
+  const sg = x => (x > 0 ? "+" : "") + f(x);
   const ym = s => { const [y, m] = s.split("-").map(Number); return y + (m - 1) / 12; };
-  const ymLabel = s => { const [y, m] = s.split("-"); return MONTHS[+m - 1] + " " + y; };
-  const dateLabel = s => { const [y, m, d] = s.split("-"); return `${+d} ${MONTHS[+m - 1]} ${y}`; };
-  const dayFrac = s => { const [y, m, d] = s.split("-").map(Number); return y + (m - 1) / 12 + (d - 1) / 365; };
-  const row = (cls, label, value) => `<div class="row"><span><i class="mark ${cls}"></i>${label}</span><b>${value}</b></div>`;
+  const ymL = s => { const [y, m] = s.split("-"); return `${MON[+m - 1]} ${y}`; };
+  const dL = s => { const [y, m, d] = s.split("-"); return `${d}.${m}.${y}`; };
+  const dFrac = s => { const [y, m, d] = s.split("-").map(Number); return y + (m - 1) / 12 + (d - 1) / 365; };
+  const r = (label, value) => `<div class="r"><span>${label}</span><b>${value}</b></div>`;
+  const nearest = xs => v => xs.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a);
 
-  function makeTip(wrap) {
+  function tipFor(wrap) {
     const t = document.createElement("div");
-    t.className = "tip"; t.hidden = true; t.setAttribute("role", "status");
+    t.className = "tip"; t.hidden = true;
     wrap.appendChild(t);
     return {
       show(html, x, y) {
         t.innerHTML = html; t.hidden = false;
-        const W = wrap.clientWidth, tw = t.offsetWidth;
-        let left = x + 14;
-        if (left + tw > W) left = x - 14 - tw;
-        t.style.left = Math.max(0, left) + "px";
-        t.style.top = Math.max(0, y - t.offsetHeight / 2) + "px";
+        const W = wrap.clientWidth, w = t.offsetWidth, h = t.offsetHeight;
+        let left = x + 12;
+        if (left + w > W) left = x - 12 - w;
+        t.style.left = Math.max(0, Math.min(left, W - w)) + "px";
+        t.style.top = Math.max(0, y - h - 10) + "px";
       },
       hide() { t.hidden = true; }
     };
   }
 
   function mount(wrap, height, draw) {
-    const tip = makeTip(wrap);
+    const tip = tipFor(wrap);
     let lastW = 0;
     const render = () => {
-      const W = Math.round(wrap.clientWidth);
+      const W = Math.floor(wrap.clientWidth);
       if (!W || W === lastW) return;
       lastW = W;
       wrap.querySelector("svg")?.remove();
       tip.hide();
-      const H = typeof height === "function" ? height(W) : height;
+      const H = height(W);
       const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": wrap.dataset.label || "" });
       wrap.prepend(svg);
       draw(svg, W, H, tip);
@@ -447,25 +365,24 @@ ul.clean li::marker { color: var(--accent); }
   }
 
   function table(id, head, rows) {
-    const h = head.map(c => `<th>${c}</th>`).join("");
-    const b = rows.map(r => "<tr>" + r.map(c => `<td>${c}</td>`).join("") + "</tr>").join("");
-    document.getElementById(id).innerHTML = `<table><thead><tr>${h}</tr></thead><tbody>${b}</tbody></table>`;
+    document.getElementById(id).innerHTML = `<table class="data-table"><thead><tr>${head.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.map(x => `<tr>${x.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   }
 
-  /* generic line chart with crosshair */
+  const chartH = W => Math.round(Math.max(230, Math.min(380, W * 0.42)));
+
   function lineChart(svg, W, H, tip, c) {
-    const m = { t: 14, r: c.right ?? 58, b: 30, l: 44 };
+    const m = { t: 12, r: c.right ?? 52, b: 28, l: 40 };
     const sx = lin(c.x0, c.x1, m.l, W - m.r), sy = lin(c.y0, c.y1, H - m.b, m.t);
     const g = el("g", {}, svg);
     c.yTicks.forEach(v => {
       el("line", { x1: m.l, x2: W - m.r, y1: sy(v), y2: sy(v), class: "grid" }, g);
-      text(g, m.l - 8, sy(v) + 4, c.yFmt(v), "t-axis", "end");
+      txt(g, m.l - 8, sy(v) + 4, c.yFmt(v), "t-axis", "end");
     });
     el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, class: "axis" }, g);
-    c.xTicks(W).forEach(([v, lab]) => text(g, sx(v), H - m.b + 18, lab, "t-axis", "middle"));
-    (c.refs || []).forEach(r => {
-      el("line", { x1: m.l, x2: W - m.r, y1: sy(r.y), y2: sy(r.y), class: "ref" }, g);
-      text(g, m.l + 4, sy(r.y) - 6, r.label, "t-ref");
+    c.xTicks(W).forEach(([v, lab]) => txt(g, sx(v), H - m.b + 18, lab, "t-axis", "middle"));
+    (c.refs || []).forEach(q => {
+      el("line", { x1: m.l, x2: W - m.r, y1: sy(q.y), y2: sy(q.y), class: "ref" }, g);
+      txt(g, m.l + 4, sy(q.y) - 5, q.label, "t-axis");
     });
     if (c.band) {
       const top = c.band.map(p => `${sx(p[0])},${sy(p[2])}`);
@@ -477,166 +394,150 @@ ul.clean li::marker { color: var(--accent); }
       el("polyline", { points: pts.map(p => `${sx(p[0])},${sy(p[1])}`).join(" "), class: `line ${s.cls}${s.dash ? " dash" : ""}` }, g);
       if (s.end !== false) {
         const p = pts[pts.length - 1];
-        el("circle", { cx: sx(p[0]), cy: sy(p[1]), r: 4, class: `dot ${s.cls}` }, g);
-        text(g, sx(p[0]) + 8, sy(p[1]) + 4 + (s.dy || 0), s.endText ? s.endText(p) : c.yFmt(p[1]), "t-label");
+        el("circle", { cx: sx(p[0]), cy: sy(p[1]), r: 3.5, class: `dot ${s.cls}` }, g);
+        txt(g, sx(p[0]) + 7, sy(p[1]) + 4 + (s.dy || 0), (s.fmt || c.yFmt)(p[1]), "t-label");
       }
     });
-    if (c.extra) c.extra(g, sx, sy, m);
+    if (c.extra) c.extra(g, sx, sy);
     const cross = el("line", { y1: m.t, y2: H - m.b, class: "cross", visibility: "hidden" }, svg);
     const hit = el("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, class: "hit" }, svg);
     const inv = lin(m.l, W - m.r, c.x0, c.x1);
     const move = e => {
-      const r = svg.getBoundingClientRect();
-      const xv = c.snap(inv(e.clientX - r.left));
-      if (xv == null) return;
+      const b = svg.getBoundingClientRect();
+      const xv = c.snap(inv(e.clientX - b.left));
       const X = sx(xv);
       cross.setAttribute("x1", X); cross.setAttribute("x2", X); cross.setAttribute("visibility", "visible");
-      tip.show(c.tip(xv), X, e.clientY - r.top);
+      tip.show(c.tip(xv), X, e.clientY - b.top);
     };
     hit.addEventListener("pointermove", move);
     hit.addEventListener("pointerdown", move);
     hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); tip.hide(); });
   }
-  const nearest = xs => v => xs.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a);
 
-  /* ---------- 1. CBU vs model: small multiples ---------- */
-  const years = [...new Set(D.cbu.map(r => r[1]))];
+  /* 1. CBU vs model, one panel per target year */
+  const years = [...new Set(D.cbu.map(x => x[1]))];
   const host = document.getElementById("cbu-panels");
   years.forEach(yr => {
-    const rows = D.cbu.filter(r => r[1] === yr);
-    const actual = rows[0][8];
-    const errC = rows.reduce((s, r) => s + Math.abs(r[3] - actual), 0) / rows.length;
-    const errM = rows.reduce((s, r) => s + Math.abs(r[6] - actual), 0) / rows.length;
-    const fig = document.createElement("figure");
+    const rows = D.cbu.filter(x => x[1] === yr);
+    const fact = rows[0][8];
+    const mae = i => rows.reduce((s, x) => s + Math.abs(x[i] - fact), 0) / rows.length;
+    const fig = document.createElement("div");
     fig.className = "panel";
-    fig.innerHTML = `<h3>Декабрь ${yr}: факт ${f(actual)}%</h3><span class="sub">Средняя ошибка: ЦБ ${f(errC, 2)}, модель ${f(errM, 2)} п.п.</span>`;
+    fig.innerHTML = `<h3>Декабрь ${yr}, факт ${f(fact)}%</h3><span class="muted">Средняя ошибка: ЦБ ${f(mae(3), 2)}, модель ${f(mae(6), 2)} п.п.</span>`;
     const wrap = document.createElement("div");
     wrap.className = "chart";
-    wrap.dataset.label = `Прогнозы инфляции на декабрь ${yr}: ЦБ и модель`;
+    wrap.dataset.label = `Прогнозы инфляции на декабрь ${yr}`;
     fig.appendChild(wrap);
     host.appendChild(fig);
-    mount(wrap, 250, (svg, W, H, tip) => {
-      const m = { t: 10, r: 14, b: 28, l: 36 };
-      const xs = rows.map(r => dayFrac(r[0]));
-      const pad = Math.max(0.06, (Math.max(...xs) - Math.min(...xs)) * 0.08);
-      const x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad;
+    mount(wrap, W => (W < 400 ? 220 : 240), (svg, W, H, tip) => {
+      const m = { t: 10, r: 12, b: 26, l: 34 };
+      const xs = rows.map(x => dFrac(x[0]));
+      const span = Math.max(...xs) - Math.min(...xs);
+      const x0 = Math.min(...xs) - Math.max(0.05, span * 0.08), x1 = Math.max(...xs) + Math.max(0.05, span * 0.08);
       const sx = lin(x0, x1, m.l, W - m.r), sy = lin(5.8, 12.6, H - m.b, m.t);
+      const cols = el("g", {}, svg);
       const g = el("g", {}, svg);
-      const cols = el("g", {}, g);
-      [6, 7, 8, 9, 10, 11, 12].forEach(v => {
+      [6, 8, 10, 12].forEach(v => {
         el("line", { x1: m.l, x2: W - m.r, y1: sy(v), y2: sy(v), class: "grid" }, g);
-        text(g, m.l - 6, sy(v) + 4, v + "%", "t-axis", "end");
+        txt(g, m.l - 6, sy(v) + 4, v + "%", "t-axis", "end");
       });
       el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, class: "axis" }, g);
+      const step = W < 260 ? 6 : 3;
       for (let y = Math.floor(x0); y <= Math.ceil(x1); y++) {
-        [0, 3, 6, 9].forEach(q => {
+        for (let q = 0; q < 12; q += step) {
           const v = y + q / 12;
-          if (v >= x0 && v <= x1) text(g, sx(v), H - m.b + 18, `${MONTHS[q]} ${String(y).slice(2)}`, "t-axis", "middle");
-        });
+          if (v > x0 + 0.02 && v < x1 - 0.02) txt(g, sx(v), H - m.b + 17, `${MON[q]} ${String(y).slice(2)}`, "t-axis", "middle");
+        }
       }
-      el("line", { x1: m.l, x2: W - m.r, y1: sy(actual), y2: sy(actual), class: "line actual", "stroke-width": 1.6 }, g);
-      const marks = el("g", {}, g);
-      rows.forEach((r, i) => {
+      el("line", { x1: m.l, x2: W - m.r, y1: sy(fact), y2: sy(fact), class: "line actual", "stroke-width": 1.5 }, g);
+      rows.forEach((x, i) => {
         const X = sx(xs[i]);
-        if (r[4] !== r[5]) el("line", { x1: X, x2: X, y1: sy(r[4]), y2: sy(r[5]), class: "range" }, marks);
-        el("circle", { cx: X, cy: sy(r[3]), r: 5.5, class: "dot cbu" }, marks);
-        const s = 5.5, Y = sy(r[6]);
-        el("path", { d: `M${X} ${Y - s * 1.25}L${X + s} ${Y}L${X} ${Y + s * 1.25}L${X - s} ${Y}Z`, class: "dot model", style: "fill:var(--model)" }, marks);
+        if (x[4] !== x[5]) el("line", { x1: X, x2: X, y1: sy(x[4]), y2: sy(x[5]), class: "range" }, g);
+        el("circle", { cx: X, cy: sy(x[3]), r: 5, class: "dot cbu" }, g);
+        const s = 5, Y = sy(x[6]);
+        el("path", { d: `M${X} ${Y - s * 1.2}L${X + s} ${Y}L${X} ${Y + s * 1.2}L${X - s} ${Y}Z`, class: "dot model" }, g);
       });
-      // hover columns
-      const bounds = xs.map((x, i) => {
-        const left = i === 0 ? m.l : (sx(xs[i - 1]) + sx(x)) / 2;
-        const right = i === xs.length - 1 ? W - m.r : (sx(x) + sx(xs[i + 1])) / 2;
-        return [left, right];
-      });
-      rows.forEach((r, i) => {
-        const [a, b] = bounds[i];
-        const bg = el("rect", { x: a, y: m.t, width: b - a, height: H - m.t - m.b, class: "col", fill: "transparent" }, cols);
+      rows.forEach((x, i) => {
+        const a = i === 0 ? m.l : (sx(xs[i - 1]) + sx(xs[i])) / 2;
+        const b = i === rows.length - 1 ? W - m.r : (sx(xs[i]) + sx(xs[i + 1])) / 2;
+        const bg = el("rect", { x: a, y: m.t, width: b - a, height: H - m.t - m.b, class: "col" }, cols);
         const hit = el("rect", { x: a, y: m.t, width: b - a, height: H - m.t - m.b, class: "hit" }, svg);
-        const range = r[4] !== r[5] ? ` (${f(r[4])}–${f(r[5])})` : "";
-        const html = `<b>Заседание ${dateLabel(r[0])}</b><div style="color:var(--ink-2);margin-bottom:4px">за ${r[2]} мес. до декабря ${yr}</div>`
-          + row("cbu", "ЦБ" + range, `${f(r[3])}% <span style="color:var(--ink-2);font-weight:400">${signed(r[3] - actual)}</span>`)
-          + row("model", "Модель", `${f(r[6])}% <span style="color:var(--ink-2);font-weight:400">${signed(r[6] - actual)}</span>`)
-          + row("actual", "Факт", f(actual) + "%");
-        const show = e => { bg.classList.add("on"); const rc = svg.getBoundingClientRect(); tip.show(html, sx(xs[i]), e.clientY - rc.top); };
+        const rng = x[4] !== x[5] ? ` (${f(x[4])}–${f(x[5])})` : "";
+        const html = `<b>Заседание ${dL(x[0])}</b>` + r("Горизонт", `${x[2]} мес.`)
+          + r("ЦБ" + rng, `${f(x[3])}% (${sg(x[3] - fact)})`) + r("Модель", `${f(x[6])}% (${sg(x[6] - fact)})`) + r("Факт", `${f(fact)}%`);
+        const show = e => { bg.classList.add("on"); const bb = svg.getBoundingClientRect(); tip.show(html, sx(xs[i]), e.clientY - bb.top); };
         hit.addEventListener("pointermove", show);
         hit.addEventListener("pointerdown", show);
         hit.addEventListener("pointerleave", () => { bg.classList.remove("on"); tip.hide(); });
       });
     });
   });
-  table("tbl-cbu", ["Заседание", "Цель", "Горизонт, мес.", "ЦБ, %", "Диапазон ЦБ", "Модель, %", "Наивный, %", "Факт, %"],
-    D.cbu.map(r => [dateLabel(r[0]), "дек " + r[1], r[2], f(r[3]), r[4] === r[5] ? "—" : `${f(r[4])}–${f(r[5])}`, f(r[6]), f(r[7]), f(r[8])]));
+  table("tbl-cbu", ["Заседание", "Прогноз на", "Горизонт, мес.", "ЦБ, %", "Модель, %", "Наивный, %", "Факт, %"],
+    D.cbu.map(x => [dL(x[0]), `дек ${x[1]}`, x[2], x[4] !== x[5] ? `${f(x[3])} (${f(x[4])}–${f(x[5])})` : f(x[3]), f(x[6]), f(x[7]), f(x[8])]));
 
-  /* ---------- 2. accuracy by horizon ---------- */
-  const hs = [...Array(12).keys()].map(i => i + 1);
-  mount(document.getElementById("chart-acc"), W => W < 560 ? 260 : 300, (svg, W, H, tip) => lineChart(svg, W, H, tip, {
-    x0: 0.6, x1: 12.4, y0: 0, y1: 3,
-    yTicks: [0, 0.5, 1, 1.5, 2, 2.5, 3], yFmt: v => f(v),
-    xTicks: () => hs.map(h => [h, String(h)]),
+  /* 2. accuracy by horizon */
+  const hs = Array.from({ length: 12 }, (_, i) => i + 1);
+  mount(document.getElementById("chart-acc"), chartH, (svg, W, H, tip) => lineChart(svg, W, H, tip, {
+    x0: 0.6, x1: 12.4, y0: 0, y1: 3, right: 40,
+    yTicks: [0, 1, 2, 3], yFmt: v => f(v),
+    xTicks: W => hs.filter(h => W >= 420 || h % 2 === 1 || h === 12).map(h => [h, h + (h === 12 && W >= 420 ? " мес." : "")]),
     series: [
-      { cls: "naive", dash: true, points: hs.map((h, i) => [h, D.acc.naive[i]]), dy: 8 },
-      { cls: "model", points: hs.map((h, i) => [h, D.acc.combo[i]]), dy: -4 }
+      { cls: "naive", dash: true, points: hs.map((h, i) => [h, D.acc.naive[i]]), dy: 8, fmt: v => f(v, 2) },
+      { cls: "model", points: hs.map((h, i) => [h, D.acc.combo[i]]), dy: -4, fmt: v => f(v, 2) }
     ],
     snap: nearest(hs),
-    tip: h => `<b>Горизонт ${h} мес.</b>` + row("model", "Модель", f(D.acc.combo[h - 1], 2)) + row("naive", "Без изменений", f(D.acc.naive[h - 1], 2))
-      + `<div style="color:var(--ink-2);margin-top:4px">RMSE, п.п. · ${D.acc.combo[h - 1] < D.acc.naive[h - 1] ? "модель точнее" : "наивный точнее"}</div>`
+    tip: h => `<b>${h} мес.</b>` + r("Модель", f(D.acc.combo[h - 1], 2)) + r("Наивный", f(D.acc.naive[h - 1], 2))
   }));
-  table("tbl-acc", ["Горизонт, мес.", "Модель", "Без изменений", "SARIMA", "Сезонная", "Ridge", "LightGBM"],
+  table("tbl-acc", ["Горизонт, мес.", "Итоговая", "Наивный", "SARIMA", "Сезонная", "Ridge", "LightGBM"],
     hs.map((h, i) => [h, f(D.acc.combo[i], 2), f(D.acc.naive[i], 2), f(D.acc.sarima[i], 2), f(D.acc.seasonal_level[i], 2), f(D.acc.ridge[i], 2), f(D.acc.lightgbm[i], 2)]));
 
-  /* ---------- 3. inflation vs expectations ---------- */
-  const inf = D.infl.map(r => [ym(r[0]), r[1], r[2], r[3], r[0]]);
-  const infX = inf.map(r => r[0]);
-  mount(document.getElementById("chart-exp"), W => W < 560 ? 280 : 330, (svg, W, H, tip) => lineChart(svg, W, H, tip, {
-    x0: 2018, x1: inf[inf.length - 1][0] + 0.05, y0: 0, y1: 22, right: 52,
+  /* 3. inflation and expectations */
+  const inf = D.infl.map(x => [ym(x[0]), x[1], x[2], x[3], x[0]]);
+  const infX = inf.map(x => x[0]);
+  mount(document.getElementById("chart-exp"), chartH, (svg, W, H, tip) => lineChart(svg, W, H, tip, {
+    x0: 2018, x1: inf[inf.length - 1][0] + 0.05, y0: 0, y1: 22, right: 46,
     yTicks: [0, 5, 10, 15, 20], yFmt: v => v + "%",
-    xTicks: W => { const step = W < 520 ? 2 : 1; const out = []; for (let y = 2018; y <= 2026; y += step) out.push([y, String(y)]); return out; },
+    xTicks: W => { const st = W < 480 ? 2 : 1, out = []; for (let y = 2018; y <= 2026; y += st) out.push([y, String(y)]); return out; },
     refs: [{ y: 5, label: "цель ЦБ 5%" }],
     series: [
-      { cls: "hh", points: inf.map(r => [r[0], r[2]]), dy: -6, endText: p => f(p[1]) + "%" },
-      { cls: "biz", points: inf.map(r => [r[0], r[3]]), dy: 8, endText: p => f(p[1]) + "%" },
-      { cls: "actual", points: inf.map(r => [r[0], r[1]]), endText: p => f(p[1]) + "%" }
-    ],
-    snap: v => { const x = nearest(infX)(v); return x; },
-    tip: x => { const r = inf.find(q => q[0] === x); return `<b>${ymLabel(r[4])}</b>` + row("actual", "Инфляция", f(r[1]) + "%") + row("hh", "Население", f(r[2]) + "%") + row("biz", "Бизнес", f(r[3]) + "%"); }
+      { cls: "hh", points: inf.map(x => [x[0], x[2]]), dy: -5 },
+      { cls: "biz", points: inf.map(x => [x[0], x[3]]), dy: 8 },
+      { cls: "actual", points: inf.map(x => [x[0], x[1]]) }
+    ].map(s => ({ ...s, fmt: v => f(v) + "%" })),
+    snap: nearest(infX),
+    tip: x => { const q = inf.find(z => z[0] === x); return `<b>${ymL(q[4])}</b>` + r("Инфляция", f(q[1]) + "%") + r("Население", f(q[2]) + "%") + r("Бизнес", f(q[3]) + "%"); }
   }));
-  table("tbl-exp", ["Месяц", "Инфляция, %", "Ожидания населения, %", "Ожидания бизнеса, %"],
-    D.infl.slice().reverse().map(r => [ymLabel(r[0]), f(r[1]), f(r[2]), f(r[3])]));
+  table("tbl-exp", ["Месяц", "Инфляция, %", "Население, %", "Бизнес, %"], D.infl.slice().reverse().map(x => [ymL(x[0]), f(x[1]), f(x[2]), f(x[3])]));
 
-  /* ---------- 4. live forecast ---------- */
-  const hist = D.infl.filter(r => r[0] >= "2024-07").map(r => [ym(r[0]), r[1], r[0]]);
+  /* 4. forecast */
+  const hist = D.infl.filter(x => x[0] >= "2024-07").map(x => [ym(x[0]), x[1], x[0]]);
   const last = hist[hist.length - 1];
-  const fc = D.live.map(r => [ym(r[0]), r[1], r[2], r[3], r[0]]);
-  const cbuDec = [ym("2026-12"), 7.0];
-  const liveX = hist.map(r => r[0]).concat(fc.map(r => r[0]));
-  mount(document.getElementById("chart-live"), W => W < 560 ? 280 : 320, (svg, W, H, tip) => lineChart(svg, W, H, tip, {
-    x0: hist[0][0] - 0.03, x1: fc[fc.length - 1][0] + 0.03, y0: 2, y1: 11.5, right: 48,
+  const fc = D.live.map(x => [ym(x[0]), x[1], x[2], x[3], x[0]]);
+  const dec = fc.find(x => x[4] === "2026-12");
+  const liveX = hist.map(x => x[0]).concat(fc.map(x => x[0]));
+  mount(document.getElementById("chart-live"), chartH, (svg, W, H, tip) => lineChart(svg, W, H, tip, {
+    x0: hist[0][0] - 0.03, x1: fc[fc.length - 1][0] + 0.03, y0: 2, y1: 11.5, right: 44,
     yTicks: [2, 4, 6, 8, 10], yFmt: v => v + "%",
-    xTicks: W => { const out = []; const step = W < 520 ? 6 : 3; for (let t = 2024 + 9 / 12; t <= 2027.8; t += step / 12) { const y = Math.floor(t + 1e-6), mo = Math.round((t - y) * 12); out.push([t, `${MONTHS[mo]} ${String(y).slice(2)}`]); } return out; },
+    xTicks: W => { const st = W < 480 ? 6 : 3, out = []; for (let k = 0; k <= 36; k += st) { const t = 2024 + (9 + k) / 12; if (t > fc[fc.length - 1][0] + 0.01) break; const y = Math.floor(t + 1e-9), mo = Math.round((t - y) * 12) % 12; out.push([t, `${MON[mo]} ${String(y).slice(2)}`]); } return out; },
     refs: [{ y: 5, label: "цель ЦБ 5%" }],
-    band: [[last[0], last[1], last[1]]].concat(fc.map(r => [r[0], r[2], r[3]])),
+    band: [[last[0], last[1], last[1]]].concat(fc.map(x => [x[0], x[2], x[3]])),
     series: [
-      { cls: "actual", points: hist.map(r => [r[0], r[1]]), end: false },
-      { cls: "model", dash: true, points: [[last[0], last[1]]].concat(fc.map(r => [r[0], r[1]])), endText: p => f(p[1]) + "%" }
+      { cls: "actual", points: hist.map(x => [x[0], x[1]]), end: false },
+      { cls: "model", dash: true, points: [[last[0], last[1]]].concat(fc.map(x => [x[0], x[1]])), fmt: v => f(v) + "%" }
     ],
     extra: (g, sx, sy) => {
-      el("circle", { cx: sx(cbuDec[0]), cy: sy(cbuDec[1]), r: 5.5, class: "dot cbu" }, g);
-      text(g, sx(cbuDec[0]), sy(cbuDec[1]) - 11, "ЦБ ≈7%", "t-label", "middle");
-      const d = fc.find(r => r[4] === "2026-12");
-      el("circle", { cx: sx(d[0]), cy: sy(d[1]), r: 4.5, class: "dot model" }, g);
-      text(g, sx(d[0]), sy(d[1]) + 20, "модель " + f(d[1]) + "%", "t-label", "middle");
-      el("circle", { cx: sx(last[0]), cy: sy(last[1]), r: 4, class: "dot actual" }, g);
+      el("circle", { cx: sx(last[0]), cy: sy(last[1]), r: 3.5, class: "dot actual" }, g);
+      el("circle", { cx: sx(dec[0]), cy: sy(7.0), r: 5, class: "dot cbu" }, g);
+      el("circle", { cx: sx(dec[0]), cy: sy(dec[1]), r: 3.5, class: "dot model" }, g);
     },
     snap: nearest(liveX),
     tip: x => {
-      const h = hist.find(r => r[0] === x);
-      if (h) return `<b>${ymLabel(h[2])}</b>` + row("actual", "Факт", f(h[1]) + "%");
-      const r = fc.find(q => q[0] === x);
-      return `<b>${ymLabel(r[4])}</b>` + row("model", "Прогноз", f(r[1]) + "%") + row("band", "80% интервал", `${f(r[2])}–${f(r[3])}%`)
-        + (r[4] === "2026-12" ? row("cbu", "ЦБ", "≈7%") : "");
+      const h = hist.find(z => z[0] === x);
+      if (h) return `<b>${ymL(h[2])}</b>` + r("Факт", f(h[1]) + "%");
+      const q = fc.find(z => z[0] === x);
+      return `<b>${ymL(q[4])}</b>` + r("Прогноз", f(q[1]) + "%") + r("80% интервал", `${f(q[2])}–${f(q[3])}%`) + (q[4] === "2026-12" ? r("ЦБ", "около 7%") : "");
     }
   }));
-  table("tbl-live", ["Месяц", "Прогноз, %", "80% интервал, %"], D.live.map(r => [ymLabel(r[0]), f(r[1]), `${f(r[2])}–${f(r[3])}`]));
+  table("tbl-live", ["Месяц", "Прогноз, %", "80% интервал, %"], D.live.map(x => [ymL(x[0]), f(x[1]), `${f(x[2])}–${f(x[3])}`]));
 })();
 </script>
