@@ -1,74 +1,107 @@
 <meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
 <style>
-.ui { display: grid; gap: var(--cds-gap-xl); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
-.ui-head { display: grid; gap: var(--cds-gap-sm); }
-.ui-title { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.2; text-wrap: balance; }
-.ui-lede { margin: 0; max-width: 78ch; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); line-height: 1.55; }
-.ui-lede b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
-.ui-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--cds-gap-md); }
-.ui-card { display: grid; align-content: start; gap: var(--cds-gap-xs); min-width: 0; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
-.ui-card-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.ui-card-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: calc(var(--cds-font-size-title) * 1.25); line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ui-card-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.ui { display: grid; gap: 28px; color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: 15px; line-height: 1.5; }
+.ui-top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 24px; padding-bottom: 18px; border-bottom: 1px solid var(--color-border-line); }
+.ui-title { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(26px, 1.6vw + 16px, 36px); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+.ui-meta { font-size: 14px; color: var(--color-fg-muted); }
+.ui-meta b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.ui-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px; }
+.ui-card { display: grid; align-content: start; gap: 6px; min-width: 0; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 20px 22px; }
+.ui-card-label { font-size: 14px; color: var(--color-fg-muted); }
+.ui-card-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(32px, 1.2vw + 24px, 42px); line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ui-card-value small { font-family: var(--font-anthropic-sans); font-size: 15px; color: var(--color-fg-muted); margin-left: 6px; }
+.ui-card-sub { font-size: 14px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
 .ui-good { color: var(--color-ok); }
 .ui-bad { color: var(--color-bad); }
-.ui-section { display: grid; gap: var(--cds-gap-md); min-width: 0; }
-.ui-h2 { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); line-height: 1.3; text-wrap: balance; }
-.ui-note { margin: 0; max-width: 78ch; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.5; }
-.ui-note b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
-.ui-panel { display: grid; gap: var(--cds-gap-sm); min-width: 0; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
-.ui-panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--cds-gap-xs) var(--cds-gap-md); }
-.ui-h3 { margin: 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
-.ui-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--cds-gap-md); }
-.ui-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.ui-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.ui-sw { display: inline-block; width: 14px; height: 0; border-top: 2px solid var(--color-fg); flex: none; }
+.ui-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (min-width: 1040px) {
+  .ui-row.ui-split { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .ui-row.ui-half { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ui-row.ui-split > #bank { position: sticky; top: 12px; }
+}
+.ui-panel { display: grid; align-content: start; gap: 14px; min-width: 0; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 22px 24px; }
+.ui-panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; }
+.ui-h2 { margin: 0; font-size: 19px; font-weight: var(--cds-font-weight-medium); line-height: 1.3; text-wrap: balance; }
+.ui-unit { font-size: 14px; color: var(--color-fg-muted); }
+.ui-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--color-fg-muted); }
+.ui-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.ui-sw { display: inline-block; width: 16px; height: 0; border-top: 2.5px solid var(--color-fg); flex: none; }
 .ui-sw.dashed { border-top-style: dashed; }
-.ui-sw.dot { width: 9px; height: 9px; border: 0; border-radius: 50%; }
-.ui-sw.diamond { width: 8px; height: 8px; border: 0; transform: rotate(45deg); }
-.ui-sw.area { height: 9px; border: 0; opacity: 0.25; border-radius: 2px; }
-.ui-chart { position: relative; width: 100%; min-width: 0; min-height: 250px; touch-action: pan-y; }
+.ui-chart { position: relative; width: 100%; min-width: 0; min-height: 280px; touch-action: pan-y; }
 .ui-chart svg { display: block; overflow: visible; }
-.ui-chart svg text { fill: var(--cds-text-secondary); font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
-.ui-chart svg text.ui-end { fill: var(--color-fg); }
-.ui-multi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: var(--cds-gap-lg); }
-.ui-mini { display: grid; gap: 2px; min-width: 0; }
-.ui-mini-title { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
-.ui-mini-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
-.ui-mini-plot { position: relative; min-width: 0; }
-.ui-tip { position: absolute; z-index: 3; pointer-events: none; width: max-content; max-width: min(280px, 90%); background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 8px 10px; font-size: var(--cds-font-size-caption); line-height: 1.5; font-variant-numeric: tabular-nums; }
-.ui-tip-title { font-weight: var(--cds-font-weight-medium); margin-bottom: 2px; }
-.ui-tip-row { display: flex; justify-content: space-between; gap: 16px; }
+.ui-chart svg text { fill: var(--cds-text-secondary); font-family: var(--font-anthropic-sans); font-size: 13px; font-variant-numeric: tabular-nums; }
+.ui-chart svg text.ui-end { fill: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.ui-chart svg text.ui-label { fill: var(--color-fg); font-size: 14px; }
+.ui-tip { position: absolute; z-index: 3; pointer-events: none; width: max-content; max-width: min(300px, 90%); background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 10px 12px; font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.ui-tip-title { font-weight: var(--cds-font-weight-medium); margin-bottom: 4px; }
+.ui-tip-row { display: flex; justify-content: space-between; gap: 18px; }
 .ui-tip-row span:first-child { display: inline-flex; align-items: center; gap: 6px; color: var(--cds-text-secondary); }
-.ui-fail { margin: 0; padding: var(--cds-pad-md) 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
-.ui-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.ui-fail { margin: 0; padding: 16px 0; color: var(--color-fg-muted); font-size: 14px; }
+.ui-controls { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--color-fg-muted); }
 .ui-table-wrap { overflow-x: auto; }
-.ui-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
-.ui-table th, .ui-table td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--color-border-line); text-align: right; white-space: nowrap; vertical-align: top; }
-.ui-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.ui-table { width: 100%; border-collapse: collapse; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.ui-table th, .ui-table td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--color-border-line); text-align: right; white-space: nowrap; }
+.ui-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); font-size: 13px; vertical-align: bottom; white-space: normal; }
 .ui-table th:first-child, .ui-table td:first-child { text-align: left; }
-.ui-table td.ui-wrap { white-space: normal; min-width: 220px; text-align: left; }
-.ui-table .ui-best { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
-.ui-details { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-sm); }
-.ui-details summary { cursor: pointer; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); width: fit-content; }
-.ui-details[open] summary { margin-bottom: var(--cds-gap-sm); }
-.ui-method { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--cds-gap-lg); font-size: var(--cds-font-size-caption); line-height: 1.55; color: var(--color-fg-muted); }
-.ui-method h4 { margin: 0 0 4px; color: var(--color-fg); font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); }
+.ui-table td:nth-child(2), .ui-table th:nth-child(2) { text-align: left; }
+.ui-table td:nth-child(2) { font-weight: var(--cds-font-weight-medium); white-space: normal; min-width: 140px; }
+@media (max-width: 560px) { .ui-table th:nth-child(n+5), .ui-table td:nth-child(n+5) { display: none; } .ui-score-bar { width: 56px; } }
+.ui-table td.ui-pos { color: var(--color-fg-muted); width: 2.2em; padding-right: 8px; font-weight: 400; }
+.ui-table tr.ui-lead td { background: color-mix(in srgb, var(--color-fg) 4%, transparent); }
+.ui-score { display: flex; align-items: center; gap: 10px; justify-content: flex-end; }
+.ui-score-bar { width: 90px; height: 7px; border-radius: 4px; background: var(--cds-chart-grid); overflow: hidden; flex: none; }
+.ui-score-fill { height: 100%; border-radius: 4px; }
+.ui-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); gap: 12px; }
+.ui-stat { display: grid; gap: 2px; }
+.ui-stat span { font-size: 13px; color: var(--color-fg-muted); }
+.ui-stat b { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ui-heat { border-collapse: separate; border-spacing: 3px; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ui-heat th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: 13px; padding: 4px 6px; text-align: center; white-space: nowrap; }
+.ui-heat th:first-child { text-align: left; }
+.ui-heat td { padding: 8px 6px; text-align: center; border-radius: 4px; min-width: 54px; }
+.ui-heat td:first-child { text-align: left; background: none; white-space: normal; min-width: 170px; }
+.ui-heat-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--color-fg-muted); }
+.ui-heat-key span { display: inline-flex; align-items: center; gap: 7px; }
+.ui-heat-key i { display: inline-block; width: 16px; height: 11px; border-radius: 2px; }
+.ui-foot { display: grid; gap: 10px; padding-top: 18px; border-top: 1px solid var(--color-border-line); font-size: 14px; color: var(--color-fg-muted); }
+.ui-details summary { cursor: pointer; width: fit-content; }
+.ui-details[open] summary { margin-bottom: 12px; }
+.ui-method { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; line-height: 1.55; }
+.ui-method h4 { margin: 0 0 6px; color: var(--color-fg); font-size: 14px; font-weight: var(--cds-font-weight-medium); }
 .ui-method ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
-.ui-foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-@media print { .ui-details { display: block; } }
+</style>
+<style>
+.ui-sw.dot { width: 10px; height: 10px; border: 0; border-radius: 50%; }
+.ui-sw.diamond { width: 9px; height: 9px; border: 0; transform: rotate(45deg); }
+.ui-sw.area { height: 11px; border: 0; opacity: 0.25; border-radius: 2px; }
+.ui-multi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; }
+.ui-mini { display: grid; gap: 4px; min-width: 0; }
+.ui-mini-title { font-size: 16px; font-weight: var(--cds-font-weight-medium); }
+.ui-mini-sub { font-size: 14px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.ui-mini-plot { position: relative; min-width: 0; }
+.ui-table td.ui-quote { white-space: normal; min-width: 260px; text-align: left; font-weight: 400; }
+#cbu-table .ui-table td:nth-child(2) { font-weight: 400; }
+.ui-details-inline summary { cursor: pointer; width: fit-content; font-size: 14px; color: var(--color-fg-muted); }
+.ui-details-inline[open] summary { margin-bottom: 10px; }
+.ui-table td.ui-best { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
+#acc-table .ui-table td:nth-child(2) { text-align: right; font-weight: 400; }
+#acc-table .ui-table th:nth-child(2) { text-align: right; }
+#acc-table .ui-table td:first-child { font-weight: var(--cds-font-weight-medium); white-space: normal; }
+#acc-table .ui-table td:nth-child(2), #cbu-table .ui-table td:nth-child(2) { min-width: 0; white-space: nowrap; }
+.ui-stat b span { font: inherit; color: inherit; }
+@media (max-width: 560px) { #cbu-table .ui-table th, #cbu-table .ui-table td, #acc-table .ui-table th, #acc-table .ui-table td { display: table-cell; } }
 </style>
 
 <div class="ui">
-  <header class="ui-head" id="overview">
+  <header class="ui-top-bar" id="overview">
     <h1 class="ui-title">Прогноз инфляции в Узбекистане</h1>
-    <p class="ui-lede">В <span data-draw="lede-month">—</span> годовая инфляция составила <b data-draw="lede-cpi" data-source="latest" data-field="cpi_yoy" data-row="0">—</b>, базовая <b data-draw="lede-core" data-source="latest" data-field="core_yoy" data-row="0">—</b>. <span data-v="cbu">Прогнозы ЦБ на конец года точнее модели</span><span data-v="model" hidden>Модель точнее прогнозов ЦБ на конец года</span><span data-draw="verdict"></span>: средняя ошибка <b data-draw="lede-mae-cbu" data-source="cbu_accuracy" data-field="mae_cbu" data-where="target=Всего">—</b> против <b data-draw="lede-mae-model" data-source="cbu_accuracy" data-field="mae_model" data-where="target=Всего">—</b>&nbsp;п.п.</p>
+    <div class="ui-meta">Данные ЦБ Республики Узбекистан · <b data-draw="meta-month">—</b></div>
   </header>
 
   <div class="ui-kpis" id="kpis">
     <div class="ui-card" id="kpi-inflation">
-      <span class="ui-card-label">Инфляция, г/г · <span data-draw="kpi-month">—</span></span>
+      <span class="ui-card-label">Инфляция, г/г</span>
       <span class="ui-card-value dash-skeleton" data-draw="kpi-cpi" data-source="latest" data-field="cpi_yoy" data-row="0">—</span>
       <span class="ui-card-sub"><span data-draw="kpi-cpi-chg" data-source="latest" data-field="cpi_change" data-row="0">—</span> п.п. за месяц</span>
     </div>
@@ -80,205 +113,168 @@
     <div class="ui-card" id="kpi-rate">
       <span class="ui-card-label">Основная ставка ЦБ</span>
       <span class="ui-card-value dash-skeleton" data-draw="kpi-rate" data-source="latest" data-field="policy_rate" data-row="0">—</span>
-      <span class="ui-card-sub">Ожидания населения <span data-draw="kpi-exp" data-source="latest" data-field="exp_households" data-row="0">—</span> · <span data-draw="kpi-exp-month">—</span></span>
+      <span class="ui-card-sub">цель по инфляции 5%</span>
     </div>
     <div class="ui-card" id="kpi-yearend">
-      <span class="ui-card-label">Прогноз модели на <span data-draw="kpi-ye-month">—</span></span>
+      <span class="ui-card-label">Прогноз на <span data-draw="kpi-ye-month">—</span></span>
       <span class="ui-card-value dash-skeleton" data-draw="kpi-ye" data-source="year_end" data-field="forecast" data-row="0">—</span>
-      <span class="ui-card-sub">ЦБ: <span data-draw="kpi-ye-cbu" data-source="year_end" data-field="cbu_point" data-row="0">—</span> · интервал 80%: <span data-draw="kpi-ye-lo" data-source="year_end" data-field="lo80" data-row="0">—</span>–<span data-draw="kpi-ye-hi" data-source="year_end" data-field="hi80" data-row="0">—</span></span>
+      <span class="ui-card-sub">ЦБ: <span data-draw="kpi-ye-cbu" data-source="year_end" data-field="cbu_point" data-row="0">—</span></span>
     </div>
   </div>
 
-  <section class="ui-section" id="cbu-vs-model">
-    <h2 class="ui-h2">Прогнозы на конец года: ЦБ и модель</h2>
-    <div class="ui-kpis" id="accuracy-cards">
-      <div class="ui-card">
-        <span class="ui-card-label">Средняя ошибка ЦБ</span>
-        <span class="ui-card-value dash-skeleton" data-draw="acc-cbu" data-source="cbu_accuracy" data-field="mae_cbu" data-where="target=Всего">—</span>
-        <span class="ui-card-sub">п.п., годы с известным фактом</span>
-      </div>
-      <div class="ui-card">
-        <span class="ui-card-label">Средняя ошибка модели</span>
-        <span class="ui-card-value dash-skeleton" data-draw="acc-model" data-source="cbu_accuracy" data-field="mae_model" data-where="target=Всего">—</span>
-        <span class="ui-card-sub">п.п., на те же даты</span>
-      </div>
-      <div class="ui-card">
-        <span class="ui-card-label">Наивный прогноз</span>
-        <span class="ui-card-value dash-skeleton" data-draw="acc-naive" data-source="cbu_accuracy" data-field="mae_naive" data-where="target=Всего">—</span>
-        <span class="ui-card-sub">п.п., инфляция без изменений</span>
-      </div>
-      <div class="ui-card">
-        <span class="ui-card-label">ЦБ ближе к факту</span>
-        <span class="ui-card-value dash-skeleton"><span data-draw="acc-closer" data-source="cbu_accuracy" data-field="cbu_closer" data-where="target=Всего">—</span> из <span data-draw="acc-n" data-source="cbu_accuracy" data-field="n" data-where="target=Всего">—</span></span>
-        <span class="ui-card-sub">прогнозов, чем модель</span>
+  <section class="ui-panel" id="cbu-vs-model">
+    <div class="ui-panel-head">
+      <h2 class="ui-h2">Прогнозы на конец года: ЦБ и модель</h2>
+      <div class="ui-legend">
+        <span><i class="ui-sw dot" data-swatch="1"></i>ЦБ</span>
+        <span><i class="ui-sw diamond" data-swatch="0"></i>Модель</span>
+        <span><i class="ui-sw"></i>Факт</span>
       </div>
     </div>
-    <div class="ui-panel" id="cbu-chart-panel">
+    <div class="ui-stats" id="cbu-stats">
+      <div class="ui-stat"><span>Средняя ошибка ЦБ, п.п.</span><b class="dash-skeleton" data-draw="acc-cbu" data-source="cbu_accuracy" data-field="mae_cbu" data-where="target=Всего">—</b></div>
+      <div class="ui-stat"><span>Средняя ошибка модели, п.п.</span><b class="dash-skeleton" data-draw="acc-model" data-source="cbu_accuracy" data-field="mae_model" data-where="target=Всего">—</b></div>
+      <div class="ui-stat"><span>Без изменений, п.п.</span><b class="dash-skeleton" data-draw="acc-naive" data-source="cbu_accuracy" data-field="mae_naive" data-where="target=Всего">—</b></div>
+      <div class="ui-stat"><span>ЦБ точнее модели</span><b class="dash-skeleton"><span data-draw="acc-closer" data-source="cbu_accuracy" data-field="cbu_closer" data-where="target=Всего">—</span> из <span data-draw="acc-n" data-source="cbu_accuracy" data-field="n" data-where="target=Всего">—</span></b></div>
+    </div>
+    <div class="ui-chart dash-skeleton" id="cbu-chart" data-draw="cbu-chart" data-source="cbu_vs_model cbu_accuracy"></div>
+    <details class="ui-details-inline" id="cbu-table">
+      <summary>Все прогнозы ЦБ</summary>
+      <div class="ui-table-wrap">
+        <table class="ui-table" data-source="cbu_vs_model" data-row-key="meeting_date,target_year">
+          <thead><tr>
+            <th data-field="meeting_date">Заседание</th>
+            <th data-field="target_year">Прогноз на</th>
+            <th data-field="cbu_point">ЦБ, %</th>
+            <th data-field="model">Модель, %</th>
+            <th data-field="actual">Факт, %</th>
+            <th data-field="quote_ru">Пресс-релиз</th>
+          </tr></thead>
+          <tbody data-draw="cbu-rows"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <div class="ui-row ui-half">
+    <section class="ui-panel" id="rate-panel">
       <div class="ui-panel-head">
-        <h3 class="ui-h3">Каждое заседание ЦБ: прогноз ЦБ, прогноз модели и факт</h3>
+        <h2 class="ui-h2">Инфляция и ставка, %</h2>
         <div class="ui-legend">
-          <span><i class="ui-sw dot" data-swatch="1"></i>Прогноз ЦБ (с диапазоном)</span>
-          <span><i class="ui-sw diamond" data-swatch="0"></i>Модель</span>
-          <span><i class="ui-sw"></i>Факт в декабре</span>
+          <span><i class="ui-sw"></i>Инфляция</span>
+          <span><i class="ui-sw" data-swatch="4"></i>Базовая</span>
+          <span><i class="ui-sw" data-swatch="5"></i>Ставка ЦБ</span>
         </div>
       </div>
-      <div class="ui-chart dash-skeleton" id="cbu-chart" data-draw="cbu-chart" data-source="cbu_vs_model cbu_accuracy"></div>
-      <p class="ui-note">Годовая инфляция, %. Модель использует только данные, опубликованные к дате заседания.</p>
-      <details class="ui-details" id="cbu-table">
-        <summary>Все прогнозы ЦБ с цитатами из пресс-релизов</summary>
-        <div class="ui-table-wrap">
-          <table class="ui-table" data-source="cbu_vs_model" data-row-key="meeting_date,target_year">
-            <thead><tr>
-              <th data-field="meeting_date">Заседание</th>
-              <th data-field="target_year">Прогноз на</th>
-              <th data-field="horizon_months">Горизонт, мес.</th>
-              <th data-field="cbu_point">ЦБ, %</th>
-              <th data-field="model">Модель, %</th>
-              <th data-field="actual">Факт, %</th>
-              <th data-field="quote_ru">Цитата</th>
-            </tr></thead>
-            <tbody data-draw="cbu-rows"></tbody>
-          </table>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <section class="ui-section" id="macro">
-    <h2 class="ui-h2">Инфляция, ставка и ожидания</h2>
-    <div class="ui-grid2">
-      <div class="ui-panel" id="rate-panel">
-        <div class="ui-panel-head">
-          <h3 class="ui-h3">Инфляция и основная ставка</h3>
-          <div class="ui-legend">
-            <span><i class="ui-sw"></i>Инфляция</span>
-            <span><i class="ui-sw" data-swatch="4"></i>Базовая</span>
-            <span><i class="ui-sw" data-swatch="5"></i>Ставка ЦБ</span>
-          </div>
-        </div>
-        <div class="ui-chart dash-skeleton" id="rate-chart" data-draw="rate-chart" data-source="monthly"></div>
-        <p class="ui-note">%, 2018–2026. Пунктир: цель ЦБ по инфляции.</p>
-      </div>
-      <div class="ui-panel" id="exp-panel">
-        <div class="ui-panel-head">
-          <h3 class="ui-h3">Ожидания на год вперёд и факт</h3>
-          <div class="ui-legend">
-            <span><i class="ui-sw"></i>Инфляция</span>
-            <span><i class="ui-sw" data-swatch="2"></i>Население</span>
-            <span><i class="ui-sw" data-swatch="3"></i>Бизнес</span>
-          </div>
-        </div>
-        <div class="ui-chart dash-skeleton" id="exp-chart" data-draw="exp-chart" data-source="monthly"></div>
-        <p class="ui-note">%, опросы ЦБ. Ожидания на 12 месяцев вперёд стабильно выше фактической инфляции.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="ui-section" id="accuracy">
-    <h2 class="ui-h2">Точность моделей по горизонту прогноза</h2>
-    <div class="ui-grid2">
-      <div class="ui-panel" id="acc-panel">
-        <div class="ui-panel-head">
-          <h3 class="ui-h3">Ошибка прогноза (RMSE), п.п.</h3>
-          <label class="ui-controls" for="acc-model">Модель
-            <select class="dash-select" id="acc-model" aria-label="Модель для сравнения">
-              <option value="combo">Итоговая (комбинация)</option>
-              <option value="sarima">SARIMA</option>
-              <option value="seasonal_level">Сезонная</option>
-              <option value="ridge">Ridge</option>
-              <option value="lightgbm">LightGBM</option>
-            </select>
-          </label>
-        </div>
-        <div class="ui-legend">
-          <span><i class="ui-sw" data-swatch="0"></i>Выбранная модель</span>
-          <span><i class="ui-sw dashed" data-swatch="muted"></i>Наивный прогноз</span>
-        </div>
-        <div class="ui-chart dash-skeleton" id="acc-chart" data-draw="acc-chart" data-source="accuracy"></div>
-        <p class="ui-note">Проверка на 2021–2026 гг.: прогноз с каждого месяца, обучение только на прошлых данных. Для итоговой модели на горизонте 1 месяц p-значение теста Diebold–Mariano <b data-draw="acc-p1" data-source="accuracy" data-field="dm_pvalue" data-where="h=1&amp;model=combo">—</b>.</p>
-      </div>
-      <div class="ui-panel" id="acc-table-panel">
-        <h3 class="ui-h3">RMSE по моделям, п.п.</h3>
-        <div class="ui-table-wrap">
-          <table class="ui-table" data-source="accuracy_table" data-row-key="model_name">
-            <thead><tr>
-              <th data-field="model_name">Модель</th>
-              <th data-field="rmse_1">1 мес.</th>
-              <th data-field="rmse_3">3 мес.</th>
-              <th data-field="rmse_6">6 мес.</th>
-              <th data-field="rmse_12">12 мес.</th>
-            </tr></thead>
-            <tbody data-draw="acc-rows"></tbody>
-          </table>
-        </div>
-        <p class="ui-note">Жирным выделена лучшая модель на каждом горизонте.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="ui-section" id="forecast">
-    <h2 class="ui-h2">Прогноз на 12 месяцев</h2>
-    <div class="ui-panel" id="fc-panel">
+      <div class="ui-chart dash-skeleton" id="rate-chart" data-draw="rate-chart" data-source="monthly"></div>
+    </section>
+    <section class="ui-panel" id="exp-panel">
       <div class="ui-panel-head">
-        <h3 class="ui-h3">Годовая инфляция, %</h3>
+        <h2 class="ui-h2">Ожидания на год вперёд, %</h2>
         <div class="ui-legend">
-          <span><i class="ui-sw"></i>Факт</span>
-          <span><i class="ui-sw dashed" data-swatch="0"></i>Прогноз модели</span>
-          <span><i class="ui-sw area" data-swatch="0"></i>Интервал 80%</span>
-          <span><i class="ui-sw dot" data-swatch="1"></i>Прогноз ЦБ на декабрь</span>
+          <span><i class="ui-sw"></i>Инфляция</span>
+          <span><i class="ui-sw" data-swatch="2"></i>Население</span>
+          <span><i class="ui-sw" data-swatch="3"></i>Бизнес</span>
         </div>
       </div>
-      <div class="ui-chart dash-skeleton" id="fc-chart" data-draw="fc-chart" data-source="monthly forecast year_end"></div>
-      <p class="ui-note">Итоговая модель. Интервал построен по фактическим ошибкам модели на истории. На горизонте 12 месяцев модель исторически завышала инфляцию.</p>
+      <div class="ui-chart dash-skeleton" id="exp-chart" data-draw="exp-chart" data-source="monthly"></div>
+    </section>
+  </div>
+
+  <div class="ui-row ui-half">
+    <section class="ui-panel" id="accuracy">
+      <div class="ui-panel-head">
+        <h2 class="ui-h2">Ошибка прогноза по горизонту</h2>
+        <label class="ui-controls" for="acc-model">
+          <select class="dash-select" id="acc-model" aria-label="Модель">
+            <option value="combo">Итоговая (комбинация)</option>
+            <option value="sarima">SARIMA</option>
+            <option value="seasonal_level">Сезонная</option>
+            <option value="ridge">Ridge</option>
+            <option value="lightgbm">LightGBM</option>
+          </select>
+        </label>
+      </div>
+      <div class="ui-legend">
+        <span><i class="ui-sw" data-swatch="0"></i>Модель</span>
+        <span><i class="ui-sw dashed" data-swatch="muted"></i>Без изменений</span>
+        <span class="ui-unit">RMSE, п.п.; горизонт в месяцах</span>
+      </div>
+      <div class="ui-chart dash-skeleton" id="acc-chart" data-draw="acc-chart" data-source="accuracy"></div>
+    </section>
+    <section class="ui-panel" id="acc-table">
+      <div class="ui-panel-head">
+        <h2 class="ui-h2">RMSE по моделям, п.п.</h2>
+      </div>
+      <div class="ui-table-wrap">
+        <table class="ui-table" data-source="accuracy_table" data-row-key="model_name">
+          <thead><tr>
+            <th data-field="model_name">Модель</th>
+            <th data-field="rmse_1">1 мес.</th>
+            <th data-field="rmse_3">3 мес.</th>
+            <th data-field="rmse_6">6 мес.</th>
+            <th data-field="rmse_12">12 мес.</th>
+          </tr></thead>
+          <tbody data-draw="acc-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section class="ui-panel" id="forecast">
+    <div class="ui-panel-head">
+      <h2 class="ui-h2">Прогноз на 12 месяцев, %</h2>
+      <div class="ui-legend">
+        <span><i class="ui-sw"></i>Факт</span>
+        <span><i class="ui-sw dashed" data-swatch="0"></i>Прогноз</span>
+        <span><i class="ui-sw area" data-swatch="0"></i>Интервал 80%</span>
+        <span><i class="ui-sw dot" data-swatch="1"></i>ЦБ на декабрь</span>
+      </div>
     </div>
+    <div class="ui-chart dash-skeleton" id="fc-chart" data-draw="fc-chart" data-source="monthly forecast year_end"></div>
   </section>
 
-  <details class="ui-details" id="method">
-    <summary>Данные и методика</summary>
-    <div class="ui-method">
-      <div>
-        <h4>Данные</h4>
-        <ul>
-          <li>Общая и базовая инфляция, ожидания населения и бизнеса, основная ставка: Excel-файлы ЦБ Республики Узбекистан (cbu.uz).</li>
-          <li>Официальные курсы USD и RUB: JSON-API ЦБ, среднее за месяц.</li>
-          <li>Прогнозы ЦБ на конец года: пресс-релизы о ставке; для диапазона взята середина.</li>
-        </ul>
+  <footer class="ui-foot">
+    <span>Источник: Центральный банк Республики Узбекистан, cbu.uz.</span>
+    <details class="ui-details" id="method">
+      <summary>Методика</summary>
+      <div class="ui-method">
+        <div>
+          <h4>Данные</h4>
+          <ul>
+            <li>Общая и базовая инфляция, ожидания населения и бизнеса, основная ставка, курсы USD и RUB.</li>
+            <li>Прогнозы ЦБ на конец года из пресс-релизов о ставке.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Модели</h4>
+          <ul>
+            <li>Без изменений, сезонная, SARIMA, Ridge, LightGBM.</li>
+            <li>Итоговая: среднее сезонной модели, SARIMA и Ridge.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Проверка</h4>
+          <ul>
+            <li>Прогноз с каждого месяца с 2021 года по данным, известным на дату прогноза.</li>
+            <li>Для сравнения с ЦБ модель использует только данные, опубликованные к дате заседания.</li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4>Модели</h4>
-        <ul>
-          <li>Наивная: инфляция остаётся на текущем уровне.</li>
-          <li>Сезонная: сезонный фактор месяца плюс текущий уровень месячной инфляции.</li>
-          <li>SARIMA(1,0,0)(1,0,0)₁₂ на месячной инфляции.</li>
-          <li>Ridge и LightGBM: прямой прогноз по инфляции, базовой инфляции, ожиданиям, ставке и курсам.</li>
-          <li>Итоговая: среднее сезонной модели, SARIMA и Ridge с весами, заданными заранее.</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Проверка</h4>
-        <ul>
-          <li>Прогноз с каждого месяца с 2021 года, обучение только на данных до даты прогноза.</li>
-          <li>Опрос ожиданий публикуется позже ИПЦ, поэтому модель берёт опрос прошлого месяца.</li>
-          <li>Для заседаний ЦБ до 10-го числа ИПЦ прошлого месяца считается ещё не опубликованным.</li>
-        </ul>
-      </div>
-    </div>
-  </details>
-
-  <p class="ui-foot">Источник: Центральный банк Республики Узбекистан, cbu.uz. Последний месяц данных: <span data-draw="foot-month">—</span>.</p>
+    </details>
+  </footer>
 </div>
 
 <script>
 (() => {
   const ru = d3.formatLocale({ decimal: ",", thousands: " ", grouping: [3], currency: ["", ""], minus: "−" });
-  const f1 = ru.format(".1f"), f2 = ru.format(".2f"), fs1 = ru.format("+.1f");
+  const f1 = ru.format(".1f"), f2 = ru.format(".2f");
+  const fs1 = (v) => (Math.abs(v) < 0.05 ? "0,0" : ru.format("+.1f")(v));
   const pct = (v) => (v == null ? "—" : f1(v) + "%");
   const MON = ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
   const MON_NOM = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"];
-  const MON_PREP = ["январе", "феврале", "марте", "апреле", "мае", "июне", "июле", "августе", "сентябре", "октябре", "ноябре", "декабре"];
   const parse = d3.utcParse("%Y-%m-%d");
   const monthNom = (s) => { const d = parse(s); return `${MON_NOM[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
-  const monthPrep = (s) => { const d = parse(s); return `${MON_PREP[d.getUTCMonth()]} ${d.getUTCFullYear()} г.`; };
   const monthShort = (d) => `${MON[d.getUTCMonth()]} ${String(d.getUTCFullYear()).slice(2)}`;
   const dateRu = (s) => { const [y, m, d] = s.split("-"); return `${d}.${m}.${y}`; };
   const color = (k) => (k === "muted" ? "var(--cds-chart-muted)" : dash.colors[+k % dash.colors.length]);
@@ -506,31 +502,10 @@
       .on("pointerleave", () => { cross.attr("visibility", "hidden"); tip.hide(); });
   }
 
-  const yearTicks = (from, to) => (w) => {
-    const step = w < 420 ? 2 : 1;
-    const out = [];
-    for (let yv = from; yv <= to; yv += step) out.push(Date.UTC(yv, 0, 1));
-    return out.map((t) => new Date(t));
-  };
 
-  /* ---------- text drawings ---------- */
+  /* ---------- text ---------- */
   const L = (r) => r[0] || {};
-  text("lede-month", ["latest"], (l) => (L(l).month ? monthPrep(L(l).month) : null));
-  text("lede-cpi", ["latest"], (l) => pct(L(l).cpi_yoy));
-  text("lede-core", ["latest"], (l) => pct(L(l).core_yoy));
-  text("lede-mae-cbu", ["cbu_accuracy"], (a) => f2(a.find((r) => r.target === "Всего").mae_cbu));
-  text("lede-mae-model", ["cbu_accuracy"], (a) => f2(a.find((r) => r.target === "Всего").mae_model));
-  dash.draw("verdict", (el) => {
-    const s = status(["cbu_accuracy"]);
-    if (s.state !== "ok") return;
-    const t = s.data[0].find((r) => r.target === "Всего");
-    const cbuBetter = t.mae_cbu <= t.mae_model;
-    const lede = el.parentElement;
-    if (!lede) return;
-    lede.querySelectorAll("[data-v]").forEach((v) => { v.hidden = v.dataset.v !== (cbuBetter ? "cbu" : "model"); });
-  });
-
-  text("kpi-month", ["latest"], (l) => (L(l).month ? monthNom(L(l).month) : null));
+  text("meta-month", ["latest"], (l) => (L(l).month ? monthNom(L(l).month) : null));
   text("kpi-cpi", ["latest"], (l) => pct(L(l).cpi_yoy));
   text("kpi-cpi-chg", ["latest"], (l) => (L(l).cpi_change == null ? null : fs1(L(l).cpi_change)),
     (l) => (L(l).cpi_change < 0 ? "ui-good" : L(l).cpi_change > 0 ? "ui-bad" : null));
@@ -538,29 +513,28 @@
   text("kpi-core-chg", ["latest"], (l) => (L(l).core_change == null ? null : fs1(L(l).core_change)),
     (l) => (L(l).core_change < 0 ? "ui-good" : L(l).core_change > 0 ? "ui-bad" : null));
   text("kpi-rate", ["latest"], (l) => pct(L(l).policy_rate));
-  text("kpi-exp", ["latest"], (l) => pct(L(l).exp_households));
-  text("kpi-exp-month", ["latest"], (l) => (L(l).exp_month ? monthNom(L(l).exp_month) : null));
   text("kpi-ye-month", ["year_end"], (y) => (L(y).month ? monthNom(L(y).month) : null));
   text("kpi-ye", ["year_end"], (y) => pct(L(y).forecast));
   text("kpi-ye-cbu", ["year_end"], (y) => (L(y).cbu_point == null ? null : "≈" + pct(L(y).cbu_point)));
-  text("kpi-ye-lo", ["year_end"], (y) => (L(y).lo80 == null ? null : f1(L(y).lo80)));
-  text("kpi-ye-hi", ["year_end"], (y) => (L(y).hi80 == null ? null : f1(L(y).hi80) + "%"));
   const total = (a) => a.find((r) => r.target === "Всего") || {};
   text("acc-cbu", ["cbu_accuracy"], (a) => f2(total(a).mae_cbu));
   text("acc-model", ["cbu_accuracy"], (a) => f2(total(a).mae_model));
   text("acc-naive", ["cbu_accuracy"], (a) => f2(total(a).mae_naive));
   text("acc-closer", ["cbu_accuracy"], (a) => String(total(a).cbu_closer));
   text("acc-n", ["cbu_accuracy"], (a) => String(total(a).n));
-  text("acc-p1", ["accuracy"], (a) => { const r = a.find((q) => q.h === 1 && q.model === "combo"); return r ? f2(r.dm_pvalue) : null; });
-  text("foot-month", ["latest"], (l) => (L(l).month ? monthNom(L(l).month) : null));
-  // the skeleton sits on the value box of the "closer" card, which holds two drawings
   dash.onData(() => {
-    const s = status(["cbu_accuracy"]);
-    if (s.state === "loading") return;
-    document.querySelectorAll("#accuracy-cards .dash-skeleton").forEach((n) => n.classList.remove("dash-skeleton"));
+    if (status(["cbu_accuracy"]).state === "loading") return;
+    document.querySelectorAll("#cbu-stats .dash-skeleton").forEach((n) => n.classList.remove("dash-skeleton"));
   });
 
-  /* ---------- chart: CBU vs model, one panel per target year ---------- */
+  const yearTicks = (from, to) => (w) => {
+    const step = w < 480 ? 2 : 1, out = [];
+    for (let y = from; y <= to; y += step) out.push(new Date(Date.UTC(y, 0, 1)));
+    return out;
+  };
+  const halfHeight = (w) => Math.round(Math.max(260, Math.min(340, w * 0.6)));
+
+  /* ---------- CBU vs model, one panel per target year ---------- */
   dash.draw("cbu-chart", (el) => {
     const data = chartState(el, ["cbu_vs_model", "cbu_accuracy"]);
     if (!data) return;
@@ -580,10 +554,10 @@
       const a = acc.find((r) => r.target === String(yr)) || {};
       const t = document.createElement("div");
       t.className = "ui-mini-title";
-      t.textContent = `Декабрь ${yr}: факт ${pct(a.actual)}`;
+      t.textContent = `Декабрь ${yr} · факт ${pct(a.actual)}`;
       const sub = document.createElement("div");
       sub.className = "ui-mini-sub";
-      sub.textContent = `Средняя ошибка: ЦБ ${f2(a.mae_cbu)}, модель ${f2(a.mae_model)} п.п.`;
+      sub.textContent = `Ошибка: ЦБ ${f2(a.mae_cbu)} · модель ${f2(a.mae_model)} п.п.`;
       const plot = document.createElement("div");
       plot.className = "ui-mini-plot";
       p.append(t, sub, plot);
@@ -591,8 +565,8 @@
       return { yr, plot, rows: done.filter((r) => r.target_year === yr).sort((u, v) => (u.meeting_date < v.meeting_date ? -1 : 1)) };
     });
     panels.forEach(({ yr, plot, rows: rs }) => {
-      const w = plot.clientWidth, h = 210;
-      const m = { t: 8, r: 10, b: 24, l: 34 };
+      const w = plot.clientWidth, h = 240;
+      const m = { t: 10, r: 10, b: 26, l: 38 };
       const svg = d3.select(plot).append("svg").attr("width", w).attr("height", h).attr("viewBox", `0 0 ${w} ${h}`)
         .attr("role", "img").attr("aria-label", `Прогнозы инфляции на декабрь ${yr}: ЦБ, модель и факт`);
       const dates = rs.map((r) => parse(r.meeting_date));
@@ -603,17 +577,17 @@
       svg.append("g").selectAll("line").data(yt).join("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", (d) => y(d)).attr("y2", (d) => y(d)).style("stroke", "var(--cds-chart-grid)");
       svg.append("g").selectAll("text").data(yt).join("text").attr("x", m.l - 6).attr("y", (d) => y(d) + 4).attr("text-anchor", "end").text((d) => d + "%");
       svg.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", h - m.b).attr("y2", h - m.b).style("stroke", "var(--cds-chart-axis)");
-      const xt = x.ticks(d3.utcMonth.every(w < 300 ? 6 : 3)).filter((d) => +d > +x.domain()[0] + pad / 2 && +d < +x.domain()[1] - pad / 2);
-      svg.append("g").selectAll("text").data(xt).join("text").attr("x", (d) => x(d)).attr("y", h - m.b + 16).attr("text-anchor", "middle").text(monthShort);
+      const xt = x.ticks(d3.utcMonth.every(w < 320 ? 6 : 3)).filter((d) => +d > +x.domain()[0] + pad / 2 && +d < +x.domain()[1] - pad / 2);
+      svg.append("g").selectAll("text").data(xt).join("text").attr("x", (d) => x(d)).attr("y", h - m.b + 18).attr("text-anchor", "middle").text(monthShort);
       const cols = svg.append("g");
-      svg.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y(rs[0].actual)).attr("y2", y(rs[0].actual)).style("stroke", "var(--color-fg)").style("stroke-width", 1.5);
+      svg.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y(rs[0].actual)).attr("y2", y(rs[0].actual)).style("stroke", "var(--color-fg)").style("stroke-width", 1.6);
       const g = svg.append("g");
       rs.forEach((r, i) => {
         const X = x(dates[i]);
         if (r.cbu_low !== r.cbu_high) g.append("line").attr("x1", X).attr("x2", X).attr("y1", y(r.cbu_low)).attr("y2", y(r.cbu_high))
-          .style("stroke", C.cbu()).style("stroke-width", 6).style("stroke-linecap", "round").style("opacity", 0.35);
-        g.append("circle").attr("cx", X).attr("cy", y(r.cbu_point)).attr("r", 5).style("fill", C.cbu()).style("stroke", "var(--color-panel)").style("stroke-width", 2);
-        const s = 5, Y = y(r.model);
+          .style("stroke", C.cbu()).style("stroke-width", 7).style("stroke-linecap", "round").style("opacity", 0.3);
+        g.append("circle").attr("cx", X).attr("cy", y(r.cbu_point)).attr("r", 6).style("fill", C.cbu()).style("stroke", "var(--color-panel)").style("stroke-width", 2);
+        const s = 6, Y = y(r.model);
         g.append("path").attr("d", `M${X} ${Y - s * 1.2}L${X + s} ${Y}L${X} ${Y + s * 1.2}L${X - s} ${Y}Z`).style("fill", C.model()).style("stroke", "var(--color-panel)").style("stroke-width", 1.5);
       });
       rs.forEach((r, i) => {
@@ -624,12 +598,11 @@
         const show = (ev) => {
           bg.style("fill", "var(--cds-chart-grid)");
           const [, py] = d3.pointer(ev, el);
-          const px = plot.offsetLeft + x(dates[i]);
           tip.show(`Заседание ${dateRu(r.meeting_date)} · за ${r.horizon_months} мес.`, [
             ["ЦБ" + range, `${pct(r.cbu_point)} (${fs1(r.cbu_point - r.actual)})`, C.cbu(), "dot"],
             ["Модель", `${pct(r.model)} (${fs1(r.model - r.actual)})`, C.model(), "diamond"],
             ["Факт", pct(r.actual), "var(--color-fg)", ""],
-          ], px, py);
+          ], plot.offsetLeft + x(dates[i]), py);
         };
         svg.append("rect").attr("x", a).attr("y", m.t).attr("width", Math.max(0, b - a)).attr("height", h - m.t - m.b)
           .style("fill", "transparent").on("pointermove", show).on("pointerdown", show)
@@ -645,10 +618,11 @@
     tbody.replaceChildren(...rows.map((r) => {
       const tr = document.createElement("tr");
       tr.dataset.key = `${encodeURIComponent(r.meeting_date)},${encodeURIComponent(r.target_year)}`;
-      const cells = [dateRu(r.meeting_date), `дек ${r.target_year}`, String(r.horizon_months), f1(r.cbu_point), f1(r.model), r.actual == null ? "—" : f1(r.actual)];
-      cells.forEach((c) => { const td = document.createElement("td"); td.textContent = c; tr.appendChild(td); });
+      [dateRu(r.meeting_date), `дек ${r.target_year}`, f1(r.cbu_point), f1(r.model), r.actual == null ? "—" : f1(r.actual)].forEach((c) => {
+        const td = document.createElement("td"); td.textContent = c; tr.appendChild(td);
+      });
       const q = document.createElement("td");
-      q.className = "ui-wrap";
+      q.className = "ui-quote";
       if (typeof r.release_url === "string" && r.release_url.startsWith("https://")) {
         const a = document.createElement("a");
         a.href = r.release_url; a.target = "_blank"; a.rel = "noopener";
@@ -660,7 +634,7 @@
     }));
   });
 
-  /* ---------- charts: inflation, rate, expectations ---------- */
+  /* ---------- inflation, rate, expectations ---------- */
   function monthlyRows(data) {
     return data.filter((r) => r.date >= "2018-01-01").sort((a, b) => (a.date < b.date ? -1 : 1)).map((r) => ({ ...r, d: parse(r.date) }));
   }
@@ -671,13 +645,13 @@
     const rows = monthlyRows(data[0]);
     const xs = rows.map((r) => r.d);
     lineChart(el, {
-      label: "Годовая инфляция, базовая инфляция и основная ставка ЦБ, 2018–2026",
+      label: "Годовая инфляция, базовая инфляция и основная ставка ЦБ, 2018–2026", height: halfHeight,
       time: true, x: d3.extent(xs), y: [0, 22], yTicks: [0, 5, 10, 15, 20], yFmt: (v) => v + "%",
-      xTicks: yearTicks(2018, xs[xs.length - 1].getUTCFullYear()), xFmt: (d) => String(d.getUTCFullYear()),
+      xTicks: yearTicks(2019, xs[xs.length - 1].getUTCFullYear()), xFmt: (d) => String(d.getUTCFullYear()),
       refs: [{ y: TARGET, label: "цель 5%" }],
       series: [
         { color: C.rate(), step: true, points: rows.map((r) => ({ x: r.d, y: r.policy_rate })), endFmt: pct, dy: -4 },
-        { color: C.core(), points: rows.map((r) => ({ x: r.d, y: r.core_yoy })), endFmt: pct, dy: 10 },
+        { color: C.core(), points: rows.map((r) => ({ x: r.d, y: r.core_yoy })), endFmt: pct, dy: 11 },
         { color: "var(--color-fg)", points: rows.map((r) => ({ x: r.d, y: r.cpi_yoy })), endFmt: pct, dy: -6 },
       ],
       xs,
@@ -692,13 +666,13 @@
     const rows = monthlyRows(data[0]);
     const xs = rows.map((r) => r.d);
     lineChart(el, {
-      label: "Фактическая инфляция и ожидания населения и бизнеса на 12 месяцев, 2018–2026",
+      label: "Фактическая инфляция и ожидания населения и бизнеса на 12 месяцев, 2018–2026", height: halfHeight,
       time: true, x: d3.extent(xs), y: [0, 22], yTicks: [0, 5, 10, 15, 20], yFmt: (v) => v + "%",
-      xTicks: yearTicks(2018, xs[xs.length - 1].getUTCFullYear()), xFmt: (d) => String(d.getUTCFullYear()),
+      xTicks: yearTicks(2019, xs[xs.length - 1].getUTCFullYear()), xFmt: (d) => String(d.getUTCFullYear()),
       refs: [{ y: TARGET, label: "цель 5%" }],
       series: [
-        { color: C.hh(), points: rows.map((r) => ({ x: r.d, y: r.exp_households })), endFmt: pct, dy: -5 },
-        { color: C.biz(), points: rows.map((r) => ({ x: r.d, y: r.exp_business })), endFmt: pct, dy: 9 },
+        { color: C.hh(), points: rows.map((r) => ({ x: r.d, y: r.exp_households })), endFmt: pct, dy: -6 },
+        { color: C.biz(), points: rows.map((r) => ({ x: r.d, y: r.exp_business })), endFmt: pct, dy: 10 },
         { color: "var(--color-fg)", points: rows.map((r) => ({ x: r.d, y: r.cpi_yoy })), endFmt: pct },
       ],
       xs,
@@ -707,7 +681,7 @@
     });
   });
 
-  /* ---------- chart: accuracy by horizon ---------- */
+  /* ---------- accuracy by horizon ---------- */
   let accModel = "combo";
   document.querySelectorAll("#acc-model").forEach((sel) => {
     sel.value = accModel;
@@ -723,18 +697,17 @@
     const name = (mod[0] && mod[0].model_name) || accModel;
     const top = Math.ceil(d3.max(mod.concat(nai), (r) => r.rmse) + 0.2);
     lineChart(el, {
-      label: `RMSE прогноза по горизонту: ${name} и наивный прогноз`,
+      label: `RMSE прогноза по горизонту: ${name} и прогноз без изменений`, height: halfHeight,
       x: [0.7, 12.3], y: [0, top], yTicks: d3.range(0, top + 0.01, top > 3 ? 1 : 0.5), yFmt: (v) => ru.format(top > 3 ? ".0f" : ".1f")(v),
-      xTicks: (w) => d3.range(1, 13).filter((hh) => w >= 380 || hh % 2 === 1 || hh === 12), xFmt: (v) => (v === 12 ? "12 мес." : String(v)),
+      xTicks: (w) => d3.range(1, 13).filter((hh) => w >= 420 || (hh % 2 === 1 && hh !== 11) || hh === 12), xFmt: (v) => String(v),
       series: [
-        { color: "var(--cds-chart-muted)", dashed: true, points: nai.map((r) => ({ x: r.h, y: r.rmse })), endFmt: f2, dy: 9 },
+        { color: "var(--cds-chart-muted)", dashed: true, points: nai.map((r) => ({ x: r.h, y: r.rmse })), endFmt: f2, dy: 10 },
         { color: C.model(), points: mod.map((r) => ({ x: r.h, y: r.rmse })), endFmt: f2, dy: -4 },
       ],
       xs: d3.range(1, 13),
       tip: (hh) => {
         const a = mod.find((r) => r.h === hh), b = nai.find((r) => r.h === hh);
-        return { title: `Горизонт ${hh} мес.`, rows: [[name, f2(a.rmse), C.model()], ["Наивный", f2(b.rmse), "var(--cds-chart-muted)", "dashed"],
-          ["К наивному", (a.rmse_vs_naive < 1 ? "−" : "+") + ru.format(".0f")(Math.abs(a.rmse_vs_naive - 1) * 100) + "%"]] };
+        return { title: `${hh} мес.`, rows: [[name, f2(a.rmse), C.model()], ["Без изменений", f2(b.rmse), "var(--cds-chart-muted)", "dashed"]] };
       },
     });
   });
@@ -748,7 +721,7 @@
     tbody.replaceChildren(...rows.map((r) => {
       const tr = document.createElement("tr");
       const th = document.createElement("td");
-      th.textContent = r.model_name;
+      th.textContent = r.model_name === "Наивный" ? "Без изменений" : r.model_name;
       tr.appendChild(th);
       keys.forEach((k) => {
         const td = document.createElement("td");
@@ -760,7 +733,7 @@
     }));
   });
 
-  /* ---------- chart: 12-month forecast ---------- */
+  /* ---------- 12-month forecast ---------- */
   dash.draw("fc-chart", (el) => {
     const data = chartState(el, ["monthly", "forecast", "year_end"]);
     if (!data) return;
@@ -776,8 +749,9 @@
     const hi = Math.ceil(Math.max(d3.max(fc, (r) => r.hi80), d3.max(hist, (r) => r.cpi_yoy)) + 0.5);
     lineChart(el, {
       label: "Годовая инфляция: факт и прогноз модели на 12 месяцев с интервалом 80%",
+      height: (w) => Math.round(Math.max(280, Math.min(380, w * 0.34))),
       time: true, x: d3.extent(xs), y: [lo, hi], yTicks: d3.range(Math.ceil(lo / 2) * 2, hi + 0.01, 2), yFmt: (v) => v + "%",
-      xTicks: (w) => d3.utcMonth.every(w < 480 ? 6 : 3).range(d3.utcMonth.ceil(xs[0]), d3.utcDay.offset(xs[xs.length - 1], 1)),
+      xTicks: (w) => d3.utcMonth.every(w < 420 ? 12 : w < 640 ? 6 : 3).range(d3.utcMonth.ceil(xs[0]), d3.utcDay.offset(xs[xs.length - 1], 1)),
       xFmt: monthShort,
       refs: [{ y: TARGET, label: "цель 5%" }],
       band: { color: C.model(), points: [{ x: last.d, lo: last.cpi_yoy, hi: last.cpi_yoy }].concat(fc.map((r) => ({ x: r.d, lo: r.lo80, hi: r.hi80 }))) },
@@ -786,10 +760,9 @@
         { color: C.model(), dashed: true, points: [{ x: last.d, y: last.cpi_yoy }].concat(fc.map((r) => ({ x: r.d, y: r.forecast }))), endFmt: pct },
       ],
       extra: (svg, x, y) => {
-        svg.append("circle").attr("cx", x(last.d)).attr("cy", y(last.cpi_yoy)).attr("r", 3.5).style("fill", "var(--color-fg)").style("stroke", "var(--color-panel)").style("stroke-width", 2);
+        svg.append("circle").attr("cx", x(last.d)).attr("cy", y(last.cpi_yoy)).attr("r", 4).style("fill", "var(--color-fg)").style("stroke", "var(--color-panel)").style("stroke-width", 2);
         if (ye && ye.cbu_point != null) {
-          const d = parse(ye.month);
-          svg.append("circle").attr("cx", x(d)).attr("cy", y(ye.cbu_point)).attr("r", 5).style("fill", C.cbu()).style("stroke", "var(--color-panel)").style("stroke-width", 2);
+          svg.append("circle").attr("cx", x(parse(ye.month))).attr("cy", y(ye.cbu_point)).attr("r", 6).style("fill", C.cbu()).style("stroke", "var(--color-panel)").style("stroke-width", 2);
         }
       },
       xs,

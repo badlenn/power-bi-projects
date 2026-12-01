@@ -1,0 +1,565 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+__CSS__
+<style>
+.ui-sw.dot { width: 10px; height: 10px; border: 0; border-radius: 50%; }
+.ui-sw.diamond { width: 9px; height: 9px; border: 0; transform: rotate(45deg); }
+.ui-sw.area { height: 11px; border: 0; opacity: 0.25; border-radius: 2px; }
+.ui-multi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; }
+.ui-mini { display: grid; gap: 4px; min-width: 0; }
+.ui-mini-title { font-size: 16px; font-weight: var(--cds-font-weight-medium); }
+.ui-mini-sub { font-size: 14px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.ui-mini-plot { position: relative; min-width: 0; }
+.ui-table td.ui-quote { white-space: normal; min-width: 260px; text-align: left; font-weight: 400; }
+#cbu-table .ui-table td:nth-child(2) { font-weight: 400; }
+.ui-details-inline summary { cursor: pointer; width: fit-content; font-size: 14px; color: var(--color-fg-muted); }
+.ui-details-inline[open] summary { margin-bottom: 10px; }
+.ui-table td.ui-best { font-weight: var(--cds-font-weight-medium); color: var(--color-fg); }
+#acc-table .ui-table td:nth-child(2) { text-align: right; font-weight: 400; }
+#acc-table .ui-table th:nth-child(2) { text-align: right; }
+#acc-table .ui-table td:first-child { font-weight: var(--cds-font-weight-medium); white-space: normal; }
+#acc-table .ui-table td:nth-child(2), #cbu-table .ui-table td:nth-child(2) { min-width: 0; white-space: nowrap; }
+.ui-stat b span { font: inherit; color: inherit; }
+@media (max-width: 560px) { #cbu-table .ui-table th, #cbu-table .ui-table td, #acc-table .ui-table th, #acc-table .ui-table td { display: table-cell; } }
+</style>
+
+<div class="ui">
+  <header class="ui-top-bar" id="overview">
+    <h1 class="ui-title">Прогноз инфляции в Узбекистане</h1>
+    <div class="ui-meta">Данные ЦБ Республики Узбекистан · <b data-draw="meta-month">—</b></div>
+  </header>
+
+  <div class="ui-kpis" id="kpis">
+    <div class="ui-card" id="kpi-inflation">
+      <span class="ui-card-label">Инфляция, г/г</span>
+      <span class="ui-card-value dash-skeleton" data-draw="kpi-cpi" data-source="latest" data-field="cpi_yoy" data-row="0">—</span>
+      <span class="ui-card-sub"><span data-draw="kpi-cpi-chg" data-source="latest" data-field="cpi_change" data-row="0">—</span> п.п. за месяц</span>
+    </div>
+    <div class="ui-card" id="kpi-core">
+      <span class="ui-card-label">Базовая инфляция, г/г</span>
+      <span class="ui-card-value dash-skeleton" data-draw="kpi-core" data-source="latest" data-field="core_yoy" data-row="0">—</span>
+      <span class="ui-card-sub"><span data-draw="kpi-core-chg" data-source="latest" data-field="core_change" data-row="0">—</span> п.п. за месяц</span>
+    </div>
+    <div class="ui-card" id="kpi-rate">
+      <span class="ui-card-label">Основная ставка ЦБ</span>
+      <span class="ui-card-value dash-skeleton" data-draw="kpi-rate" data-source="latest" data-field="policy_rate" data-row="0">—</span>
+      <span class="ui-card-sub">цель по инфляции 5%</span>
+    </div>
+    <div class="ui-card" id="kpi-yearend">
+      <span class="ui-card-label">Прогноз на <span data-draw="kpi-ye-month">—</span></span>
+      <span class="ui-card-value dash-skeleton" data-draw="kpi-ye" data-source="year_end" data-field="forecast" data-row="0">—</span>
+      <span class="ui-card-sub">ЦБ: <span data-draw="kpi-ye-cbu" data-source="year_end" data-field="cbu_point" data-row="0">—</span></span>
+    </div>
+  </div>
+
+  <section class="ui-panel" id="cbu-vs-model">
+    <div class="ui-panel-head">
+      <h2 class="ui-h2">Прогнозы на конец года: ЦБ и модель</h2>
+      <div class="ui-legend">
+        <span><i class="ui-sw dot" data-swatch="1"></i>ЦБ</span>
+        <span><i class="ui-sw diamond" data-swatch="0"></i>Модель</span>
+        <span><i class="ui-sw"></i>Факт</span>
+      </div>
+    </div>
+    <div class="ui-stats" id="cbu-stats">
+      <div class="ui-stat"><span>Средняя ошибка ЦБ, п.п.</span><b class="dash-skeleton" data-draw="acc-cbu" data-source="cbu_accuracy" data-field="mae_cbu" data-where="target=Всего">—</b></div>
+      <div class="ui-stat"><span>Средняя ошибка модели, п.п.</span><b class="dash-skeleton" data-draw="acc-model" data-source="cbu_accuracy" data-field="mae_model" data-where="target=Всего">—</b></div>
+      <div class="ui-stat"><span>Без изменений, п.п.</span><b class="dash-skeleton" data-draw="acc-naive" data-source="cbu_accuracy" data-field="mae_naive" data-where="target=Всего">—</b></div>
+      <div class="ui-stat"><span>ЦБ точнее модели</span><b class="dash-skeleton"><span data-draw="acc-closer" data-source="cbu_accuracy" data-field="cbu_closer" data-where="target=Всего">—</span> из <span data-draw="acc-n" data-source="cbu_accuracy" data-field="n" data-where="target=Всего">—</span></b></div>
+    </div>
+    <div class="ui-chart dash-skeleton" id="cbu-chart" data-draw="cbu-chart" data-source="cbu_vs_model cbu_accuracy"></div>
+    <details class="ui-details-inline" id="cbu-table">
+      <summary>Все прогнозы ЦБ</summary>
+      <div class="ui-table-wrap">
+        <table class="ui-table" data-source="cbu_vs_model" data-row-key="meeting_date,target_year">
+          <thead><tr>
+            <th data-field="meeting_date">Заседание</th>
+            <th data-field="target_year">Прогноз на</th>
+            <th data-field="cbu_point">ЦБ, %</th>
+            <th data-field="model">Модель, %</th>
+            <th data-field="actual">Факт, %</th>
+            <th data-field="quote_ru">Пресс-релиз</th>
+          </tr></thead>
+          <tbody data-draw="cbu-rows"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <div class="ui-row ui-half">
+    <section class="ui-panel" id="rate-panel">
+      <div class="ui-panel-head">
+        <h2 class="ui-h2">Инфляция и ставка, %</h2>
+        <div class="ui-legend">
+          <span><i class="ui-sw"></i>Инфляция</span>
+          <span><i class="ui-sw" data-swatch="4"></i>Базовая</span>
+          <span><i class="ui-sw" data-swatch="5"></i>Ставка ЦБ</span>
+        </div>
+      </div>
+      <div class="ui-chart dash-skeleton" id="rate-chart" data-draw="rate-chart" data-source="monthly"></div>
+    </section>
+    <section class="ui-panel" id="exp-panel">
+      <div class="ui-panel-head">
+        <h2 class="ui-h2">Ожидания на год вперёд, %</h2>
+        <div class="ui-legend">
+          <span><i class="ui-sw"></i>Инфляция</span>
+          <span><i class="ui-sw" data-swatch="2"></i>Население</span>
+          <span><i class="ui-sw" data-swatch="3"></i>Бизнес</span>
+        </div>
+      </div>
+      <div class="ui-chart dash-skeleton" id="exp-chart" data-draw="exp-chart" data-source="monthly"></div>
+    </section>
+  </div>
+
+  <div class="ui-row ui-half">
+    <section class="ui-panel" id="accuracy">
+      <div class="ui-panel-head">
+        <h2 class="ui-h2">Ошибка прогноза по горизонту</h2>
+        <label class="ui-controls" for="acc-model">
+          <select class="dash-select" id="acc-model" aria-label="Модель">
+            <option value="combo">Итоговая (комбинация)</option>
+            <option value="sarima">SARIMA</option>
+            <option value="seasonal_level">Сезонная</option>
+            <option value="ridge">Ridge</option>
+            <option value="lightgbm">LightGBM</option>
+          </select>
+        </label>
+      </div>
+      <div class="ui-legend">
+        <span><i class="ui-sw" data-swatch="0"></i>Модель</span>
+        <span><i class="ui-sw dashed" data-swatch="muted"></i>Без изменений</span>
+        <span class="ui-unit">RMSE, п.п.; горизонт в месяцах</span>
+      </div>
+      <div class="ui-chart dash-skeleton" id="acc-chart" data-draw="acc-chart" data-source="accuracy"></div>
+    </section>
+    <section class="ui-panel" id="acc-table">
+      <div class="ui-panel-head">
+        <h2 class="ui-h2">RMSE по моделям, п.п.</h2>
+      </div>
+      <div class="ui-table-wrap">
+        <table class="ui-table" data-source="accuracy_table" data-row-key="model_name">
+          <thead><tr>
+            <th data-field="model_name">Модель</th>
+            <th data-field="rmse_1">1 мес.</th>
+            <th data-field="rmse_3">3 мес.</th>
+            <th data-field="rmse_6">6 мес.</th>
+            <th data-field="rmse_12">12 мес.</th>
+          </tr></thead>
+          <tbody data-draw="acc-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section class="ui-panel" id="forecast">
+    <div class="ui-panel-head">
+      <h2 class="ui-h2">Прогноз на 12 месяцев, %</h2>
+      <div class="ui-legend">
+        <span><i class="ui-sw"></i>Факт</span>
+        <span><i class="ui-sw dashed" data-swatch="0"></i>Прогноз</span>
+        <span><i class="ui-sw area" data-swatch="0"></i>Интервал 80%</span>
+        <span><i class="ui-sw dot" data-swatch="1"></i>ЦБ на декабрь</span>
+      </div>
+    </div>
+    <div class="ui-chart dash-skeleton" id="fc-chart" data-draw="fc-chart" data-source="monthly forecast year_end"></div>
+  </section>
+
+  <footer class="ui-foot">
+    <span>Источник: Центральный банк Республики Узбекистан, cbu.uz.</span>
+    <details class="ui-details" id="method">
+      <summary>Методика</summary>
+      <div class="ui-method">
+        <div>
+          <h4>Данные</h4>
+          <ul>
+            <li>Общая и базовая инфляция, ожидания населения и бизнеса, основная ставка, курсы USD и RUB.</li>
+            <li>Прогнозы ЦБ на конец года из пресс-релизов о ставке.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Модели</h4>
+          <ul>
+            <li>Без изменений, сезонная, SARIMA, Ridge, LightGBM.</li>
+            <li>Итоговая: среднее сезонной модели, SARIMA и Ridge.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Проверка</h4>
+          <ul>
+            <li>Прогноз с каждого месяца с 2021 года по данным, известным на дату прогноза.</li>
+            <li>Для сравнения с ЦБ модель использует только данные, опубликованные к дате заседания.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const ru = d3.formatLocale({ decimal: ",", thousands: " ", grouping: [3], currency: ["", ""], minus: "−" });
+  const f1 = ru.format(".1f"), f2 = ru.format(".2f");
+  const fs1 = (v) => (Math.abs(v) < 0.05 ? "0,0" : ru.format("+.1f")(v));
+  const pct = (v) => (v == null ? "—" : f1(v) + "%");
+  const MON = ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+  const MON_NOM = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"];
+  const parse = d3.utcParse("%Y-%m-%d");
+  const monthNom = (s) => { const d = parse(s); return `${MON_NOM[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+  const monthShort = (d) => `${MON[d.getUTCMonth()]} ${String(d.getUTCFullYear()).slice(2)}`;
+  const dateRu = (s) => { const [y, m, d] = s.split("-"); return `${d}.${m}.${y}`; };
+  const color = (k) => (k === "muted" ? "var(--cds-chart-muted)" : dash.colors[+k % dash.colors.length]);
+  const C = { model: () => color(0), cbu: () => color(1), hh: () => color(2), biz: () => color(3), core: () => color(4), rate: () => color(5) };
+  const TARGET = 5; // inflation target of the CBU, %
+
+  document.querySelectorAll("[data-swatch]").forEach((s) => {
+    const k = s.dataset.swatch;
+    if (s.classList.contains("dot") || s.classList.contains("diamond") || s.classList.contains("area")) s.style.background = color(k);
+    else s.style.borderTopColor = color(k);
+  });
+
+  /* ---------- calculations ---------- */
+  const round = (x, d = 2) => (x == null ? null : Math.round(x * 10 ** d) / 10 ** d);
+
+  dash.calc("latest", {
+    inputs: ["monthly"],
+    title: "Последние значения",
+    description: "Последний месяц с данными по инфляции, изменение к предыдущему месяцу и последний опрос ожиданий.",
+    fn: (monthly) => {
+      const rows = monthly.slice().sort((a, b) => (a.date < b.date ? -1 : 1));
+      const last = rows[rows.length - 1], prev = rows[rows.length - 2];
+      const lastExp = rows.filter((r) => r.exp_households != null).pop();
+      return [{
+        month: last.date,
+        cpi_yoy: last.cpi_yoy,
+        cpi_change: round(last.cpi_yoy - prev.cpi_yoy, 4),
+        core_yoy: last.core_yoy,
+        core_change: round(last.core_yoy - prev.core_yoy, 4),
+        policy_rate: last.policy_rate,
+        exp_month: lastExp.date,
+        exp_households: lastExp.exp_households,
+      }];
+    },
+  });
+
+  dash.calc("cbu_accuracy", {
+    inputs: ["cbu_vs_model"],
+    title: "Точность прогнозов на конец года",
+    description: "Средняя абсолютная ошибка прогнозов ЦБ, модели и наивного прогноза по годам и в целом; только годы с известным фактом.",
+    fn: (forecasts) => {
+      const done = forecasts.filter((r) => r.actual != null);
+      const mae = (rs, k) => round(d3.mean(rs, (r) => Math.abs(r[k] - r.actual)));
+      const row = (target, rs) => ({
+        target,
+        n: rs.length,
+        actual: rs[0] ? rs[0].actual : null,
+        mae_cbu: mae(rs, "cbu_point"),
+        mae_model: mae(rs, "model"),
+        mae_naive: mae(rs, "naive"),
+        cbu_closer: rs.filter((r) => Math.abs(r.cbu_point - r.actual) < Math.abs(r.model - r.actual)).length,
+      });
+      const years = [...new Set(done.map((r) => r.target_year))].sort();
+      return years.map((y) => row(String(y), done.filter((r) => r.target_year === y))).concat([row("Всего", done)]);
+    },
+  });
+
+  dash.calc("year_end", {
+    inputs: ["forecast", "cbu_vs_model"],
+    title: "Прогноз на конец года",
+    description: "Прогноз модели на ближайший декабрь и последний прогноз ЦБ на тот же декабрь.",
+    fn: (forecast, cbuVsModel) => {
+      const dec = forecast.find((r) => r.target_month.slice(5, 7) === "12");
+      if (!dec) return [];
+      const year = +dec.target_month.slice(0, 4);
+      const cbu = cbuVsModel.filter((r) => r.target_year === year).sort((a, b) => (a.meeting_date < b.meeting_date ? -1 : 1)).pop();
+      return [{ month: dec.target_month, forecast: dec.forecast, lo80: dec.lo80, hi80: dec.hi80, cbu_point: cbu ? cbu.cbu_point : null }];
+    },
+  });
+
+  const MODEL_ORDER = ["combo", "sarima", "seasonal_level", "ridge", "lightgbm", "naive"];
+  dash.calc("accuracy_table", {
+    inputs: ["accuracy"],
+    title: "RMSE по моделям",
+    description: "RMSE каждой модели на горизонтах 1, 3, 6 и 12 месяцев, по одной строке на модель.",
+    fn: (accuracy) => MODEL_ORDER.map((m) => {
+      const get = (h) => { const r = accuracy.find((x) => x.model === m && x.h === h); return r ? r.rmse : null; };
+      const any = accuracy.find((x) => x.model === m);
+      return { model: m, model_name: any ? any.model_name : m, rmse_1: get(1), rmse_3: get(3), rmse_6: get(6), rmse_12: get(12) };
+    }),
+  });
+
+__HELPERS__
+  /* ---------- text ---------- */
+  const L = (r) => r[0] || {};
+  text("meta-month", ["latest"], (l) => (L(l).month ? monthNom(L(l).month) : null));
+  text("kpi-cpi", ["latest"], (l) => pct(L(l).cpi_yoy));
+  text("kpi-cpi-chg", ["latest"], (l) => (L(l).cpi_change == null ? null : fs1(L(l).cpi_change)),
+    (l) => (L(l).cpi_change < 0 ? "ui-good" : L(l).cpi_change > 0 ? "ui-bad" : null));
+  text("kpi-core", ["latest"], (l) => pct(L(l).core_yoy));
+  text("kpi-core-chg", ["latest"], (l) => (L(l).core_change == null ? null : fs1(L(l).core_change)),
+    (l) => (L(l).core_change < 0 ? "ui-good" : L(l).core_change > 0 ? "ui-bad" : null));
+  text("kpi-rate", ["latest"], (l) => pct(L(l).policy_rate));
+  text("kpi-ye-month", ["year_end"], (y) => (L(y).month ? monthNom(L(y).month) : null));
+  text("kpi-ye", ["year_end"], (y) => pct(L(y).forecast));
+  text("kpi-ye-cbu", ["year_end"], (y) => (L(y).cbu_point == null ? null : "≈" + pct(L(y).cbu_point)));
+  const total = (a) => a.find((r) => r.target === "Всего") || {};
+  text("acc-cbu", ["cbu_accuracy"], (a) => f2(total(a).mae_cbu));
+  text("acc-model", ["cbu_accuracy"], (a) => f2(total(a).mae_model));
+  text("acc-naive", ["cbu_accuracy"], (a) => f2(total(a).mae_naive));
+  text("acc-closer", ["cbu_accuracy"], (a) => String(total(a).cbu_closer));
+  text("acc-n", ["cbu_accuracy"], (a) => String(total(a).n));
+  dash.onData(() => {
+    if (status(["cbu_accuracy"]).state === "loading") return;
+    document.querySelectorAll("#cbu-stats .dash-skeleton").forEach((n) => n.classList.remove("dash-skeleton"));
+  });
+
+  const yearTicks = (from, to) => (w) => {
+    const step = w < 480 ? 2 : 1, out = [];
+    for (let y = from; y <= to; y += step) out.push(new Date(Date.UTC(y, 0, 1)));
+    return out;
+  };
+  const halfHeight = (w) => Math.round(Math.max(260, Math.min(340, w * 0.6)));
+
+  /* ---------- CBU vs model, one panel per target year ---------- */
+  dash.draw("cbu-chart", (el) => {
+    const data = chartState(el, ["cbu_vs_model", "cbu_accuracy"]);
+    if (!data) return;
+    const [rows, acc] = data;
+    const done = rows.filter((r) => r.actual != null);
+    const years = [...new Set(done.map((r) => r.target_year))].sort();
+    el.replaceChildren();
+    const grid = document.createElement("div");
+    grid.className = "ui-multi";
+    el.appendChild(grid);
+    const tip = makeTip(el);
+    const allY = done.flatMap((r) => [r.cbu_low, r.cbu_high, r.model, r.actual]);
+    const yDom = [Math.floor(d3.min(allY)) - 0.3, Math.ceil(d3.max(allY)) + 0.3];
+    const panels = years.map((yr) => {
+      const p = document.createElement("div");
+      p.className = "ui-mini";
+      const a = acc.find((r) => r.target === String(yr)) || {};
+      const t = document.createElement("div");
+      t.className = "ui-mini-title";
+      t.textContent = `Декабрь ${yr} · факт ${pct(a.actual)}`;
+      const sub = document.createElement("div");
+      sub.className = "ui-mini-sub";
+      sub.textContent = `Ошибка: ЦБ ${f2(a.mae_cbu)} · модель ${f2(a.mae_model)} п.п.`;
+      const plot = document.createElement("div");
+      plot.className = "ui-mini-plot";
+      p.append(t, sub, plot);
+      grid.appendChild(p);
+      return { yr, plot, rows: done.filter((r) => r.target_year === yr).sort((u, v) => (u.meeting_date < v.meeting_date ? -1 : 1)) };
+    });
+    panels.forEach(({ yr, plot, rows: rs }) => {
+      const w = plot.clientWidth, h = 240;
+      const m = { t: 10, r: 10, b: 26, l: 38 };
+      const svg = d3.select(plot).append("svg").attr("width", w).attr("height", h).attr("viewBox", `0 0 ${w} ${h}`)
+        .attr("role", "img").attr("aria-label", `Прогнозы инфляции на декабрь ${yr}: ЦБ, модель и факт`);
+      const dates = rs.map((r) => parse(r.meeting_date));
+      const pad = 1000 * 60 * 60 * 24 * 25;
+      const x = d3.scaleUtc().domain([+d3.min(dates) - pad, +d3.max(dates) + pad]).range([m.l, w - m.r]);
+      const y = d3.scaleLinear().domain(yDom).range([h - m.b, m.t]);
+      const yt = d3.range(Math.ceil(yDom[0]), Math.floor(yDom[1]) + 1).filter((v) => v % 2 === 0);
+      svg.append("g").selectAll("line").data(yt).join("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", (d) => y(d)).attr("y2", (d) => y(d)).style("stroke", "var(--cds-chart-grid)");
+      svg.append("g").selectAll("text").data(yt).join("text").attr("x", m.l - 6).attr("y", (d) => y(d) + 4).attr("text-anchor", "end").text((d) => d + "%");
+      svg.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", h - m.b).attr("y2", h - m.b).style("stroke", "var(--cds-chart-axis)");
+      const xt = x.ticks(d3.utcMonth.every(w < 320 ? 6 : 3)).filter((d) => +d > +x.domain()[0] + pad / 2 && +d < +x.domain()[1] - pad / 2);
+      svg.append("g").selectAll("text").data(xt).join("text").attr("x", (d) => x(d)).attr("y", h - m.b + 18).attr("text-anchor", "middle").text(monthShort);
+      const cols = svg.append("g");
+      svg.append("line").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y(rs[0].actual)).attr("y2", y(rs[0].actual)).style("stroke", "var(--color-fg)").style("stroke-width", 1.6);
+      const g = svg.append("g");
+      rs.forEach((r, i) => {
+        const X = x(dates[i]);
+        if (r.cbu_low !== r.cbu_high) g.append("line").attr("x1", X).attr("x2", X).attr("y1", y(r.cbu_low)).attr("y2", y(r.cbu_high))
+          .style("stroke", C.cbu()).style("stroke-width", 7).style("stroke-linecap", "round").style("opacity", 0.3);
+        g.append("circle").attr("cx", X).attr("cy", y(r.cbu_point)).attr("r", 6).style("fill", C.cbu()).style("stroke", "var(--color-panel)").style("stroke-width", 2);
+        const s = 6, Y = y(r.model);
+        g.append("path").attr("d", `M${X} ${Y - s * 1.2}L${X + s} ${Y}L${X} ${Y + s * 1.2}L${X - s} ${Y}Z`).style("fill", C.model()).style("stroke", "var(--color-panel)").style("stroke-width", 1.5);
+      });
+      rs.forEach((r, i) => {
+        const a = i === 0 ? m.l : (x(dates[i - 1]) + x(dates[i])) / 2;
+        const b = i === rs.length - 1 ? w - m.r : (x(dates[i]) + x(dates[i + 1])) / 2;
+        const bg = cols.append("rect").attr("x", a).attr("y", m.t).attr("width", Math.max(0, b - a)).attr("height", h - m.t - m.b).style("fill", "transparent");
+        const range = r.cbu_low !== r.cbu_high ? ` (${f1(r.cbu_low)}–${f1(r.cbu_high)})` : "";
+        const show = (ev) => {
+          bg.style("fill", "var(--cds-chart-grid)");
+          const [, py] = d3.pointer(ev, el);
+          tip.show(`Заседание ${dateRu(r.meeting_date)} · за ${r.horizon_months} мес.`, [
+            ["ЦБ" + range, `${pct(r.cbu_point)} (${fs1(r.cbu_point - r.actual)})`, C.cbu(), "dot"],
+            ["Модель", `${pct(r.model)} (${fs1(r.model - r.actual)})`, C.model(), "diamond"],
+            ["Факт", pct(r.actual), "var(--color-fg)", ""],
+          ], plot.offsetLeft + x(dates[i]), py);
+        };
+        svg.append("rect").attr("x", a).attr("y", m.t).attr("width", Math.max(0, b - a)).attr("height", h - m.t - m.b)
+          .style("fill", "transparent").on("pointermove", show).on("pointerdown", show)
+          .on("pointerleave", () => { bg.style("fill", "transparent"); tip.hide(); });
+      });
+    });
+  });
+
+  dash.draw("cbu-rows", (tbody) => {
+    const s = status(["cbu_vs_model"]);
+    if (s.state !== "ok") { tbody.replaceChildren(); return; }
+    const rows = s.data[0].slice().sort((a, b) => (a.meeting_date < b.meeting_date ? 1 : -1));
+    tbody.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement("tr");
+      tr.dataset.key = `${encodeURIComponent(r.meeting_date)},${encodeURIComponent(r.target_year)}`;
+      [dateRu(r.meeting_date), `дек ${r.target_year}`, f1(r.cbu_point), f1(r.model), r.actual == null ? "—" : f1(r.actual)].forEach((c) => {
+        const td = document.createElement("td"); td.textContent = c; tr.appendChild(td);
+      });
+      const q = document.createElement("td");
+      q.className = "ui-quote";
+      if (typeof r.release_url === "string" && r.release_url.startsWith("https://")) {
+        const a = document.createElement("a");
+        a.href = r.release_url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = r.quote_ru;
+        q.appendChild(a);
+      } else q.textContent = r.quote_ru;
+      tr.appendChild(q);
+      return tr;
+    }));
+  });
+
+  /* ---------- inflation, rate, expectations ---------- */
+  function monthlyRows(data) {
+    return data.filter((r) => r.date >= "2018-01-01").sort((a, b) => (a.date < b.date ? -1 : 1)).map((r) => ({ ...r, d: parse(r.date) }));
+  }
+
+  dash.draw("rate-chart", (el) => {
+    const data = chartState(el, ["monthly"]);
+    if (!data) return;
+    const rows = monthlyRows(data[0]);
+    const xs = rows.map((r) => r.d);
+    lineChart(el, {
+      label: "Годовая инфляция, базовая инфляция и основная ставка ЦБ, 2018–2026", height: halfHeight,
+      time: true, x: d3.extent(xs), y: [0, 22], yTicks: [0, 5, 10, 15, 20], yFmt: (v) => v + "%",
+      xTicks: yearTicks(2019, xs[xs.length - 1].getUTCFullYear()), xFmt: (d) => String(d.getUTCFullYear()),
+      refs: [{ y: TARGET, label: "цель 5%" }],
+      series: [
+        { color: C.rate(), step: true, points: rows.map((r) => ({ x: r.d, y: r.policy_rate })), endFmt: pct, dy: -4 },
+        { color: C.core(), points: rows.map((r) => ({ x: r.d, y: r.core_yoy })), endFmt: pct, dy: 11 },
+        { color: "var(--color-fg)", points: rows.map((r) => ({ x: r.d, y: r.cpi_yoy })), endFmt: pct, dy: -6 },
+      ],
+      xs,
+      tip: (d) => { const r = rows.find((q) => +q.d === +d); return { title: monthNom(r.date), rows: [
+        ["Инфляция", pct(r.cpi_yoy), "var(--color-fg)"], ["Базовая", pct(r.core_yoy), C.core()], ["Ставка ЦБ", pct(r.policy_rate), C.rate()]] }; },
+    });
+  });
+
+  dash.draw("exp-chart", (el) => {
+    const data = chartState(el, ["monthly"]);
+    if (!data) return;
+    const rows = monthlyRows(data[0]);
+    const xs = rows.map((r) => r.d);
+    lineChart(el, {
+      label: "Фактическая инфляция и ожидания населения и бизнеса на 12 месяцев, 2018–2026", height: halfHeight,
+      time: true, x: d3.extent(xs), y: [0, 22], yTicks: [0, 5, 10, 15, 20], yFmt: (v) => v + "%",
+      xTicks: yearTicks(2019, xs[xs.length - 1].getUTCFullYear()), xFmt: (d) => String(d.getUTCFullYear()),
+      refs: [{ y: TARGET, label: "цель 5%" }],
+      series: [
+        { color: C.hh(), points: rows.map((r) => ({ x: r.d, y: r.exp_households })), endFmt: pct, dy: -6 },
+        { color: C.biz(), points: rows.map((r) => ({ x: r.d, y: r.exp_business })), endFmt: pct, dy: 10 },
+        { color: "var(--color-fg)", points: rows.map((r) => ({ x: r.d, y: r.cpi_yoy })), endFmt: pct },
+      ],
+      xs,
+      tip: (d) => { const r = rows.find((q) => +q.d === +d); return { title: monthNom(r.date), rows: [
+        ["Инфляция", pct(r.cpi_yoy), "var(--color-fg)"], ["Население", pct(r.exp_households), C.hh()], ["Бизнес", pct(r.exp_business), C.biz()]] }; },
+    });
+  });
+
+  /* ---------- accuracy by horizon ---------- */
+  let accModel = "combo";
+  document.querySelectorAll("#acc-model").forEach((sel) => {
+    sel.value = accModel;
+    sel.addEventListener("change", () => { accModel = sel.value; dash.draw("acc-chart"); });
+  });
+
+  dash.draw("acc-chart", (el) => {
+    const data = chartState(el, ["accuracy"]);
+    if (!data) return;
+    const acc = data[0];
+    const pick = (m) => acc.filter((r) => r.model === m).sort((a, b) => a.h - b.h);
+    const mod = pick(accModel), nai = pick("naive");
+    const name = (mod[0] && mod[0].model_name) || accModel;
+    const top = Math.ceil(d3.max(mod.concat(nai), (r) => r.rmse) + 0.2);
+    lineChart(el, {
+      label: `RMSE прогноза по горизонту: ${name} и прогноз без изменений`, height: halfHeight,
+      x: [0.7, 12.3], y: [0, top], yTicks: d3.range(0, top + 0.01, top > 3 ? 1 : 0.5), yFmt: (v) => ru.format(top > 3 ? ".0f" : ".1f")(v),
+      xTicks: (w) => d3.range(1, 13).filter((hh) => w >= 420 || (hh % 2 === 1 && hh !== 11) || hh === 12), xFmt: (v) => String(v),
+      series: [
+        { color: "var(--cds-chart-muted)", dashed: true, points: nai.map((r) => ({ x: r.h, y: r.rmse })), endFmt: f2, dy: 10 },
+        { color: C.model(), points: mod.map((r) => ({ x: r.h, y: r.rmse })), endFmt: f2, dy: -4 },
+      ],
+      xs: d3.range(1, 13),
+      tip: (hh) => {
+        const a = mod.find((r) => r.h === hh), b = nai.find((r) => r.h === hh);
+        return { title: `${hh} мес.`, rows: [[name, f2(a.rmse), C.model()], ["Без изменений", f2(b.rmse), "var(--cds-chart-muted)", "dashed"]] };
+      },
+    });
+  });
+
+  dash.draw("acc-rows", (tbody) => {
+    const s = status(["accuracy_table"]);
+    if (s.state !== "ok") { tbody.replaceChildren(); return; }
+    const rows = s.data[0];
+    const keys = ["rmse_1", "rmse_3", "rmse_6", "rmse_12"];
+    const best = Object.fromEntries(keys.map((k) => [k, d3.min(rows, (r) => r[k])]));
+    tbody.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement("tr");
+      const th = document.createElement("td");
+      th.textContent = r.model_name === "Наивный" ? "Без изменений" : r.model_name;
+      tr.appendChild(th);
+      keys.forEach((k) => {
+        const td = document.createElement("td");
+        td.textContent = r[k] == null ? "—" : f2(r[k]);
+        if (r[k] === best[k]) td.className = "ui-best";
+        tr.appendChild(td);
+      });
+      return tr;
+    }));
+  });
+
+  /* ---------- 12-month forecast ---------- */
+  dash.draw("fc-chart", (el) => {
+    const data = chartState(el, ["monthly", "forecast", "year_end"]);
+    if (!data) return;
+    const [monthly, forecast, yearEnd] = data;
+    const fc = forecast.slice().sort((a, b) => (a.target_month < b.target_month ? -1 : 1)).map((r) => ({ ...r, d: parse(r.target_month) }));
+    const origin = fc[0].origin;
+    const start = d3.utcMonth.offset(parse(origin), -27);
+    const hist = monthlyRows(monthly).filter((r) => r.d >= start && r.date <= origin);
+    const last = hist[hist.length - 1];
+    const xs = hist.map((r) => r.d).concat(fc.map((r) => r.d));
+    const ye = yearEnd[0];
+    const lo = Math.floor(Math.min(d3.min(fc, (r) => r.lo80), d3.min(hist, (r) => r.cpi_yoy), TARGET) - 0.5);
+    const hi = Math.ceil(Math.max(d3.max(fc, (r) => r.hi80), d3.max(hist, (r) => r.cpi_yoy)) + 0.5);
+    lineChart(el, {
+      label: "Годовая инфляция: факт и прогноз модели на 12 месяцев с интервалом 80%",
+      height: (w) => Math.round(Math.max(280, Math.min(380, w * 0.34))),
+      time: true, x: d3.extent(xs), y: [lo, hi], yTicks: d3.range(Math.ceil(lo / 2) * 2, hi + 0.01, 2), yFmt: (v) => v + "%",
+      xTicks: (w) => d3.utcMonth.every(w < 420 ? 12 : w < 640 ? 6 : 3).range(d3.utcMonth.ceil(xs[0]), d3.utcDay.offset(xs[xs.length - 1], 1)),
+      xFmt: monthShort,
+      refs: [{ y: TARGET, label: "цель 5%" }],
+      band: { color: C.model(), points: [{ x: last.d, lo: last.cpi_yoy, hi: last.cpi_yoy }].concat(fc.map((r) => ({ x: r.d, lo: r.lo80, hi: r.hi80 }))) },
+      series: [
+        { color: "var(--color-fg)", points: hist.map((r) => ({ x: r.d, y: r.cpi_yoy })), end: false },
+        { color: C.model(), dashed: true, points: [{ x: last.d, y: last.cpi_yoy }].concat(fc.map((r) => ({ x: r.d, y: r.forecast }))), endFmt: pct },
+      ],
+      extra: (svg, x, y) => {
+        svg.append("circle").attr("cx", x(last.d)).attr("cy", y(last.cpi_yoy)).attr("r", 4).style("fill", "var(--color-fg)").style("stroke", "var(--color-panel)").style("stroke-width", 2);
+        if (ye && ye.cbu_point != null) {
+          svg.append("circle").attr("cx", x(parse(ye.month))).attr("cy", y(ye.cbu_point)).attr("r", 6).style("fill", C.cbu()).style("stroke", "var(--color-panel)").style("stroke-width", 2);
+        }
+      },
+      xs,
+      tip: (d) => {
+        const h = hist.find((r) => +r.d === +d);
+        if (h) return { title: monthNom(h.date), rows: [["Факт", pct(h.cpi_yoy), "var(--color-fg)"]] };
+        const r = fc.find((q) => +q.d === +d);
+        const rows = [["Прогноз", pct(r.forecast), C.model(), "dashed"], ["Интервал 80%", `${f1(r.lo80)}–${pct(r.hi80)}`]];
+        if (ye && ye.month === r.target_month && ye.cbu_point != null) rows.push(["ЦБ", "≈" + pct(ye.cbu_point), C.cbu(), "dot"]);
+        return { title: monthNom(r.target_month), rows };
+      },
+    });
+  });
+})();
+</script>
