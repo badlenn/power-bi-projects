@@ -1,0 +1,77 @@
+  <section class="ui-tabpanel" id="overview" role="tabpanel" aria-labelledby="tab-btn-overview">
+    <div class="ui-kpis" id="ov-kpis">
+      <div class="ui-card" id="ov-kpi-cpi">
+        <span class="ui-card-label">Инфляция, г/г</span>
+        <span class="ui-card-value dash-skeleton" data-draw="ov-cpi" data-source="latest" data-field="cpi_yoy" data-row="0">—</span>
+        <span class="ui-card-sub" data-draw="ov-cpi-month">—</span>
+      </div>
+      <div class="ui-card" id="ov-kpi-ye">
+        <span class="ui-card-label">Прогноз на <span data-draw="ov-ye-month">—</span></span>
+        <span class="ui-card-value dash-skeleton" data-draw="ov-ye" data-source="year_end" data-field="forecast" data-row="0">—</span>
+        <span class="ui-card-sub">ЦБ: <span data-draw="ov-ye-cbu" data-source="year_end" data-field="cbu_point" data-row="0">—</span></span>
+      </div>
+      <div class="ui-card" id="ov-kpi-policy">
+        <span class="ui-card-label">Основная ставка ЦБ</span>
+        <span class="ui-card-value dash-skeleton" data-draw="ov-policy" data-source="latest_rates" data-field="policy_rate" data-row="0">—</span>
+        <span class="ui-card-sub">цель по инфляции 5%</span>
+      </div>
+      <div class="ui-card" id="ov-kpi-uzonia">
+        <span class="ui-card-label">UZONIA</span>
+        <span class="ui-card-value dash-skeleton" data-draw="ov-uzonia" data-source="latest_rates" data-field="uzonia" data-row="0">—</span>
+        <span class="ui-card-sub"><span data-draw="ov-uzonia-spread" data-source="latest_rates" data-field="uzonia_spread" data-row="0">—</span> п.п. к ставке ЦБ</span>
+      </div>
+      <div class="ui-card" id="ov-kpi-loan">
+        <span class="ui-card-label">Ставка по кредитам в сумах</span>
+        <span class="ui-card-value dash-skeleton" data-draw="ov-loan" data-source="latest_rates" data-field="loan_rate" data-row="0">—</span>
+        <span class="ui-card-sub"><span data-draw="ov-loan-spread" data-source="latest_rates" data-field="loan_spread" data-row="0">—</span> п.п. к ставке ЦБ</span>
+      </div>
+      <div class="ui-card" id="ov-kpi-npl">
+        <span class="ui-card-label">Доля NPL в банках</span>
+        <span class="ui-card-value dash-skeleton" data-draw="ov-npl" data-source="sector_latest" data-field="npl_ratio_all" data-row="0">—</span>
+        <span class="ui-card-sub"><span data-draw="ov-npl-chg" data-source="sector_latest" data-field="npl_change_12" data-row="0">—</span> п.п. за год</span>
+      </div>
+      <div class="ui-card" id="ov-kpi-npl-amount">
+        <span class="ui-card-label">Проблемные кредиты</span>
+        <span class="ui-card-value dash-skeleton"><span data-draw="ov-npl-amt" data-source="sector_latest" data-field="npl_trln" data-row="0">—</span><small>трлн сум</small></span>
+      </div>
+      <div class="ui-card" id="ov-kpi-over5">
+        <span class="ui-card-label">Банков с долей NPL выше 5%</span>
+        <span class="ui-card-value dash-skeleton"><span data-draw="ov-over5" data-source="sector_latest" data-field="banks_over5" data-row="0">—</span><small>из <span data-draw="ov-banks" data-source="sector_latest" data-field="banks_total" data-row="0">—</span></small></span>
+      </div>
+    </div>
+
+    <div class="ui-cases" id="ov-cases">
+      <article class="ui-panel ui-case" id="case-inflation">
+        <span class="ui-case-tag">Прогнозирование</span>
+        <h2 class="ui-h2">Прогноз инфляции против прогнозов ЦБ</h2>
+        <p class="ui-case-fact">Средняя ошибка прогнозов на конец года: ЦБ <b data-draw="ov-mae-cbu" data-source="cbu_accuracy" data-field="mae_cbu" data-where="target=Всего">—</b>, модель <b data-draw="ov-mae-model" data-source="cbu_accuracy" data-field="mae_model" data-where="target=Всего">—</b>&nbsp;п.п.</p>
+        <div class="ui-legend">
+          <span><i class="ui-sw"></i>Инфляция</span>
+          <span><i class="ui-sw dashed" data-swatch="0"></i>Прогноз</span>
+        </div>
+        <div class="ui-spark dash-skeleton" id="spark-inflation" data-draw="ov-spark-infl" data-source="monthly forecast"></div>
+        <button class="ui-open" type="button" data-open="inflation">Открыть работу</button>
+      </article>
+      <article class="ui-panel ui-case" id="case-banks">
+        <span class="ui-case-tag">Кредитный риск</span>
+        <h2 class="ui-h2">Раннее предупреждение о росте проблемных кредитов</h2>
+        <p class="ui-case-fact">Наибольшая оценка риска: <b data-draw="ov-b1" data-source="risk_ranking" data-field="bank" data-row="0">—</b>, <b data-draw="ov-b2" data-source="risk_ranking" data-field="bank" data-row="1">—</b>, <b data-draw="ov-b3" data-source="risk_ranking" data-field="bank" data-row="2">—</b></p>
+        <div class="ui-legend">
+          <span><i class="ui-sw"></i>Доля NPL в системе</span>
+        </div>
+        <div class="ui-spark dash-skeleton" id="spark-banks" data-draw="ov-spark-bank" data-source="sector"></div>
+        <button class="ui-open" type="button" data-open="banks">Открыть работу</button>
+      </article>
+      <article class="ui-panel ui-case" id="case-rates">
+        <span class="ui-case-tag">Денежно-кредитная политика</span>
+        <h2 class="ui-h2">Передача ставки ЦБ и сигналы в пресс-релизах</h2>
+        <p class="ui-case-fact">UZONIA передаёт <b data-draw="ov-pt20" data-source="uzonia_passthrough" data-field="d20_pct" data-row="0">—</b> изменения ставки за 20 рабочих дней</p>
+        <div class="ui-legend">
+          <span><i class="ui-sw"></i>Основная ставка</span>
+          <span><i class="ui-sw" data-swatch="0"></i>UZONIA</span>
+        </div>
+        <div class="ui-spark dash-skeleton" id="spark-rates" data-draw="ov-spark-rate" data-source="uzonia_daily"></div>
+        <button class="ui-open" type="button" data-open="rates">Открыть работу</button>
+      </article>
+    </div>
+  </section>
