@@ -1,0 +1,68 @@
+{
+ "monthly": {
+  "title": "Инфляция, ожидания и ставка",
+  "description": "Месячные данные ЦБ Узбекистана: годовая и базовая инфляция, ожидания населения и бизнеса, основная ставка, курс USD.",
+  "link": "https://cbu.uz/ru/monetary-policy/annual-inflation/indicators/",
+  "source": {
+   "kind": "file",
+   "url": "/_blob/d4e4841f315f74de47295c83bfb07a03",
+   "name": "monthly.json",
+   "format": "json"
+  },
+  "updated": {
+   "at": "2026-12-01T14:30:46Z",
+   "by": "Claude"
+  },
+  "schedule": "Обновляется вручную после публикации ИПЦ ЦБ, раз в месяц: скрипты проекта uz-inflation-forecast",
+  "staleAfterHours": 1100
+ },
+ "cbu_vs_model": {
+  "title": "Прогнозы ЦБ и модели на декабрь",
+  "description": "Прогнозы ЦБ на конец года из пресс-релизов о ставке и прогнозы модели на те же даты.",
+  "link": "https://cbu.uz/ru/monetary-policy/publications/press-releases/",
+  "source": {
+   "kind": "file",
+   "url": "/_blob/2f845eb6d7cd510bcc7b47ea1fb7ba51",
+   "name": "cbu_vs_model.json",
+   "format": "json"
+  },
+  "updated": {
+   "at": "2026-12-01T14:30:46Z",
+   "by": "Claude"
+  },
+  "schedule": "Обновляется вручную после публикации ИПЦ ЦБ, раз в месяц: скрипты проекта uz-inflation-forecast",
+  "staleAfterHours": 1100
+ },
+ "accuracy": {
+  "title": "Точность моделей на истории",
+  "description": "Ошибки прогнозов годовой инфляции на горизонтах 1–12 месяцев, проверка на 2021–2026 гг.",
+  "source": {
+   "kind": "file",
+   "url": "/_blob/682794e31e8289417474d8f9d0dc9d10",
+   "name": "accuracy.json",
+   "format": "json"
+  },
+  "updated": {
+   "at": "2026-12-01T14:30:46Z",
+   "by": "Claude"
+  },
+  "schedule": "Обновляется вручную после публикации ИПЦ ЦБ, раз в месяц: скрипты проекта uz-inflation-forecast",
+  "staleAfterHours": 1100
+ },
+ "forecast": {
+  "title": "Прогноз модели на 12 месяцев",
+  "description": "Прогноз годовой инфляции итоговой моделью с интервалом 80%.",
+  "source": {
+   "kind": "file",
+   "url": "/_blob/4ecd03f534873bf855bebef047d36636",
+   "name": "forecast.json",
+   "format": "json"
+  },
+  "updated": {
+   "at": "2026-12-01T14:30:46Z",
+   "by": "Claude"
+  },
+  "schedule": "Обновляется вручную после публикации ИПЦ ЦБ, раз в месяц: скрипты проекта uz-inflation-forecast",
+  "staleAfterHours": 1100
+ }
+}
